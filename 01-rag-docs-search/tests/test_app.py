@@ -1,0 +1,157 @@
+"""Fast tests with stand-in models, so they need no downloads, keys or internet."""
+import json
+
+import httpx
+import numpy as np
+import pytest
+from fastapi.testclient import TestClient
+
+from app.answer import LLM, NOT_FOUND, LLMError, check_citations
+from app.ingest import MAX_CHARS, clean, split_long, split_page
+from app.main import Limiter, create_app
+from app.search import BM25, SearchEngine, fuse, words
+
+PAGE = """---
+title: "Time off"
+---
+Intro text that is long enough to be kept as a passage here.
+
+## Holiday
+You can take 25 days of holiday. See [the form](https://example.com/form).
+
+### Carry over
+Up to five unused days move into the next year.
+
+```bash
+# not a heading
+```
+## Sick time
+Call your manager before nine in the morning if you are ill.
+"""
+
+
+def fake_embed(texts):
+    out = np.zeros((len(texts), 64))
+    for row, text in enumerate(texts):
+        for w in words(text):
+            out[row, sum(map(ord, w)) % 64] += 1
+    return out / np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-9)
+
+
+def fake_rerank(query, texts):
+    return [len(set(words(query)) & set(words(t))) - 1.0 for t in texts]
+
+
+@pytest.fixture
+def engine():
+    return SearchEngine(split_page("hr/time-off.md", PAGE), fake_embed, fake_rerank)
+
+
+def fake_llm(reply=None, status=200):
+    def respond(request):
+        return httpx.Response(status, json={"choices": [{"message": {"content": reply}}]})
+    return LLM("http://llm/v1", "fake", "secret-key", httpx.Client(transport=httpx.MockTransport(respond)))
+
+
+def client(engine, llm=None, **options):
+    return TestClient(create_app(engine, llm, min_score=0, **{"limiter": Limiter(100, 100), **options}))
+
+
+def test_passages_keep_headings_and_links():
+    parts = split_page("hr/time-off.md", PAGE)
+    assert [p.heading for p in parts] == ["", "Holiday", "Holiday > Carry over", "Sick time"]
+    assert parts[1].url == "https://handbook.gitlab.com/handbook/hr/time-off/#holiday"
+    assert "the form" in parts[1].text and "example.com" not in parts[1].text
+    assert "# not a heading" in parts[2].text
+
+
+def test_index_page_url():
+    assert split_page("finance/_index.md", PAGE)[0].url == "https://handbook.gitlab.com/handbook/finance/"
+
+
+def test_shortcodes_removed_but_content_kept():
+    assert clean('{{% alert title="x" %}}Keep me{{% /alert %}}') == "Keep me"
+
+
+def test_long_text_is_split_without_losing_anything():
+    text = " ".join(f"Sentence number {i}." for i in range(400)) + "\n" + "x" * 3000
+    parts = split_long(text)
+    assert max(map(len, parts)) <= MAX_CHARS
+    assert "".join("".join(parts).split()) == "".join(text.split())
+
+
+def test_bm25_prefers_rare_word():
+    scores = BM25(["leave policy", "leave policy jury", "leave"]).scores("jury leave")
+    assert scores.argmax() == 1
+
+
+def test_fusion_rewards_agreement():
+    assert fuse([[1, 2, 3], [2, 4, 1]])[0] == 2
+
+
+@pytest.mark.parametrize("mode", ["bm25", "embeddings", "hybrid", "rerank"])
+def test_every_mode_finds_the_passage(engine, mode):
+    assert engine.search("unused days next year", mode=mode)[0][0].heading == "Holiday > Carry over"
+
+
+def test_vectors_are_cached_until_text_changes(tmp_path):
+    calls = []
+
+    def counting(texts):
+        calls.append(len(texts))
+        return fake_embed(texts)
+
+    parts, cache = split_page("a.md", PAGE), tmp_path / "index.npz"
+    SearchEngine(parts, counting, fake_rerank, cache)
+    SearchEngine(parts, counting, fake_rerank, cache)
+    assert calls == [4]
+    SearchEngine(parts[:2], counting, fake_rerank, cache)
+    assert calls == [4, 2]
+
+
+def test_citations_checked():
+    assert check_citations("25 days [1, 9]. Ask first [2].", 2) == ("25 days [1]. Ask first [2].", [1, 2])
+    assert check_citations("Trust me, 40 days.", 2) == (NOT_FOUND, [])
+    assert check_citations("40 days [7].", 2) == (NOT_FOUND, [])
+
+
+def test_ask_returns_cited_answer(engine):
+    data = client(engine, fake_llm("You get 25 days [1].")).post(
+        "/api/ask", json={"question": "holiday days"}).json()
+    assert data["answer"] == "You get 25 days [1]."
+    assert [s["n"] for s in data["sources"] if s["used"]] == [1]
+
+
+def test_off_topic_never_reaches_llm(engine):
+    class Forbidden:
+        model = "x"
+
+        def write(self, *_):
+            raise AssertionError("LLM should not be called")
+
+    data = client(engine, Forbidden()).post("/api/ask", json={"question": "volcano pizza"}).json()
+    assert data["answer"] == NOT_FOUND and data["sources"] == []
+
+
+def test_llm_failure_falls_back_to_passages_and_hides_key(engine, caplog):
+    llm = fake_llm(status=500)
+    with pytest.raises(LLMError) as error:
+        llm.write("q", engine.passages)
+    data = client(engine, llm).post("/api/ask", json={"question": "holiday days"}).json()
+    assert data["answer"] is None and data["sources"] and "not responding" in data["note"]
+    assert "secret-key" not in str(error.value) + caplog.text + json.dumps(data)
+
+
+def test_limits(engine):
+    c = client(engine, fake_llm("Yes [1]."), limiter=Limiter(2, 1))
+    ask = lambda: c.post("/api/ask", json={"question": "holiday days"})
+    assert ask().json()["answer"] == "Yes [1]."
+    assert "limit" in ask().json()["note"]        # daily LLM allowance used up
+    assert ask().status_code == 429               # too many from one visitor
+
+
+def test_bad_input_health_and_home(engine):
+    c = client(engine)
+    assert c.post("/api/ask", json={"question": "x" * 501}).status_code == 422
+    assert c.get("/health").json() == {"status": "ok", "passages": 4, "llm": None}
+    assert "Ask the company handbook" in c.get("/").text

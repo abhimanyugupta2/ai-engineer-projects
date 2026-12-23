@@ -1,0 +1,139 @@
+"""Step 4: the web server. Run with: uvicorn app.main:app"""
+import json
+import logging
+import os
+import threading
+import time
+from collections import defaultdict, deque
+from contextlib import asynccontextmanager
+from datetime import datetime, timezone
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse
+from pydantic import BaseModel, Field
+
+from .answer import LLM, NOT_FOUND, LLMError, check_citations
+from .ingest import load_passages
+from .search import SearchEngine, load_models
+
+ROOT = Path(__file__).resolve().parent.parent
+log = logging.getLogger("docs-search")
+logging.basicConfig(level=logging.INFO, format="%(message)s")
+
+
+class Limiter:
+    """At most `limit` requests per visitor per `window` seconds, plus a daily cap on LLM calls."""
+
+    def __init__(self, limit: int, daily: int, window: int = 60):
+        self.limit, self.daily, self.window = limit, daily, window
+        self.seen: dict[str, deque] = defaultdict(deque)
+        self.day, self.calls, self.lock = "", 0, threading.Lock()
+
+    def allow(self, who: str) -> bool:
+        now = time.monotonic()
+        with self.lock:
+            if len(self.seen) > 10_000:       # forget idle visitors so memory can't grow forever
+                self.seen = defaultdict(deque, {k: v for k, v in self.seen.items()
+                                                if v and v[-1] > now - self.window})
+            times = self.seen[who]
+            while times and times[0] <= now - self.window:
+                times.popleft()
+            if len(times) >= self.limit:
+                return False
+            times.append(now)
+            return True
+
+    def spend(self) -> bool:
+        today = datetime.now(timezone.utc).date().isoformat()
+        with self.lock:
+            if today != self.day:
+                self.day, self.calls = today, 0
+            if self.calls >= self.daily:
+                return False
+            self.calls += 1
+            return True
+
+
+def build_engine() -> SearchEngine:
+    embed, rerank = load_models()
+    return SearchEngine(load_passages(ROOT / "data" / "handbook"), embed, rerank,
+                        ROOT / "data" / "index.npz")
+
+
+def llm_from_env() -> LLM | None:
+    if not os.getenv("LLM_BASE_URL") or not os.getenv("LLM_MODEL"):
+        return None                          # the app still works as a search engine
+    return LLM(os.environ["LLM_BASE_URL"], os.environ["LLM_MODEL"], os.getenv("LLM_API_KEY", ""))
+
+
+class Question(BaseModel):
+    question: str = Field(min_length=3, max_length=500)
+
+
+def create_app(engine: SearchEngine | None = None, llm: LLM | None = None, *,
+               limiter: Limiter | None = None, min_score: float | None = None) -> FastAPI:
+    state = {"engine": engine, "llm": llm}
+    limiter = limiter or Limiter(int(os.getenv("RATE_LIMIT", "15")), int(os.getenv("DAILY_LLM_LIMIT", "500")))
+    # Reranker score below which we say "not found". Chosen on the dev questions; see eval/run.py.
+    cutoff = float(os.getenv("MIN_SCORE", "-9.25")) if min_score is None else min_score
+    behind_proxy = os.getenv("TRUST_PROXY") == "1"
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI):
+        if state["engine"] is None:
+            state["engine"], state["llm"] = build_engine(), llm_from_env()
+        yield
+
+    app = FastAPI(title="Handbook search", lifespan=lifespan)
+
+    @app.get("/health")
+    def health():
+        return {"status": "ok", "passages": len(state["engine"].passages),
+                "llm": state["llm"].model if state["llm"] else None}
+
+    @app.post("/api/ask")
+    def ask(body: Question, request: Request):
+        # Behind one hosting proxy, the last X-Forwarded-For entry is the address that proxy saw.
+        who = request.client.host if request.client else "unknown"
+        if behind_proxy and request.headers.get("x-forwarded-for"):
+            who = request.headers["x-forwarded-for"].split(",")[-1].strip()
+        if not limiter.allow(who):
+            raise HTTPException(429, "Too many questions. Please wait a minute.")
+
+        start = time.perf_counter()
+        hits = state["engine"].search(body.question.strip(), k=5)
+        searched = time.perf_counter()
+        good = [passage for passage, score in hits if score >= cutoff]
+        note, used = None, []
+        if not good:
+            text = NOT_FOUND
+        elif not state["llm"]:
+            text, note = None, "No AI model is connected, so here are the best matching passages."
+        elif not limiter.spend():
+            text, note = None, "Today's AI answer limit is used up, so here are the best matching passages."
+        else:
+            try:
+                text, used = check_citations(state["llm"].write(body.question, good), len(good))
+            except LLMError as error:
+                log.warning(json.dumps({"event": "llm_error", "error": str(error)}))
+                text, note = None, "The AI model is not responding, so here are the best matching passages."
+        end = time.perf_counter()
+        timing = {"search_ms": round((searched - start) * 1000), "answer_ms": round((end - searched) * 1000)}
+        # One JSON line per question. Project 4 reads these to build tests. No visitor address is stored.
+        log.info(json.dumps({"event": "ask", "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                             "question": body.question, "answer": text, "used": used,
+                             "top_score": round(hits[0][1], 3) if hits else None,
+                             "passages": [p.url for p in good], **timing}))
+        return {"answer": text, "note": note, "timing": timing, "sources": [
+            {"n": i, "title": p.title, "heading": p.heading, "url": p.url, "text": p.text, "used": i in used}
+            for i, p in enumerate(good, 1)]}
+
+    @app.get("/")
+    def home():
+        return FileResponse(ROOT / "app" / "static" / "index.html")
+
+    return app
+
+
+app = create_app()

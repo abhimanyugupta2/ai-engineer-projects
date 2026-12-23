@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handbook search</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#eaf4fb);--sky:light-dark(#4fb3e8,#17496b);--on:light-dark(#0b1a2d,#fff);--soft:light-dark(#e3f3fc,#12263d);--hot:#ff7a1a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+header{background:var(--sky);color:var(--on);padding:40px 16px}.in{max-width:800px;margin:auto}h1{margin:0 0 6px;font-size:34px;line-height:1.1}header p{margin:0 0 18px}
+form{display:flex;gap:8px;flex-wrap:wrap}input{flex:1 1 260px;min-width:0;padding:13px;border:2px solid #10223a;border-radius:8px;font:inherit;background:#fff;color:#10223a}
+button{min-height:44px;padding:0 18px;border:0;border-radius:8px;font:600 16px system-ui;cursor:pointer;background:var(--hot);color:#1c0d00}button:disabled{opacity:.6}
+#try{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#try button{background:transparent;color:inherit;border:1.5px solid currentColor;font-weight:400;font-size:15px}
+main{padding:24px 16px}#answer{font-size:20px;white-space:pre-wrap;overflow-wrap:anywhere}#note,#time,footer{font-size:14px}
+details{background:var(--soft);border-radius:8px;padding:12px 14px;margin:10px 0}summary{cursor:pointer}details p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}a{color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}footer{padding:16px}
+</style></head><body>
+<header><div class="in"><h1>Ask the company handbook</h1><p>Answers come only from GitLab's public handbook, with the page they came from.</p>
+<form id="form"><input id="q" aria-label="Your question" maxlength="500" minlength="3" required placeholder="How much can I spend on a hotel?"><button id="go">Ask</button></form><div id="try"></div></div></header>
+<main class="in"><div id="answer" aria-live="polite"></div><p id="note"></p><div id="sources"></div><p id="time"></p></main>
+<footer class="in">A learning project, not affiliated with GitLab. Handbook text is a saved copy and may be out of date. Questions are logged to improve the app, so don't enter personal details.</footer>
+<script>
+const $=id=>document.getElementById(id),el=(t,s)=>{const e=document.createElement(t);e.textContent=s;return e};
+for(const q of ['How long is parental leave?','What can I spend on meals while travelling?','Can I wipe my own laptop when I leave?']){const b=el('button',q);b.type='button';b.onclick=()=>{$('q').value=q;ask()};$('try').append(b)}
+let busy=false;
+async function ask(){if(busy||!$('form').reportValidity())return;busy=true;$('go').disabled=true;$('answer').textContent='Searching…';$('note').textContent=$('time').textContent='';$('sources').replaceChildren();
+try{const r=await fetch('api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:$('q').value})}),d=await r.json();
+if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Please type a question of 3 to 500 characters.');
+$('answer').textContent=d.answer||'';$('note').textContent=d.note||'';
+const cited=d.sources.filter(s=>s.used),show=d.answer?cited:d.sources;
+if(show.length)$('sources').append(el('h2',d.answer?'Sources':'Best matches'));
+for(const s of show){const x=document.createElement('details'),a=el('a','Open the page');a.href=s.url;a.target='_blank';a.rel='noopener';x.append(el('summary',`[${s.n}] ${s.title}${s.heading?' > '+s.heading:''}`),el('p',s.text),a);$('sources').append(x)}
+$('time').textContent=`Search ${d.timing.search_ms} ms, answer ${d.timing.answer_ms} ms`;
+}catch(e){$('answer').textContent=e instanceof TypeError?'The server could not be reached. Please try again.':e.message}finally{busy=false;$('go').disabled=false}}
+$('form').onsubmit=e=>{e.preventDefault();ask()};
+</script></body></html>

@@ -1,0 +1,156 @@
+{
+  "passages": 2228,
+  "modes": {
+    "bm25": {
+      "dev": {
+        "questions": 17,
+        "recall@1": 0.118,
+        "recall@5": 0.353,
+        "mrr@10": 0.24
+      },
+      "test": {
+        "questions": 17,
+        "recall@1": 0.412,
+        "recall@5": 0.588,
+        "mrr@10": 0.485
+      },
+      "all": {
+        "questions": 34,
+        "recall@1": 0.265,
+        "recall@5": 0.471,
+        "mrr@10": 0.362
+      },
+      "median_ms": 0.4,
+      "p95_ms": 0.6
+    },
+    "embeddings": {
+      "dev": {
+        "questions": 17,
+        "recall@1": 0.412,
+        "recall@5": 0.765,
+        "mrr@10": 0.578
+      },
+      "test": {
+        "questions": 17,
+        "recall@1": 0.412,
+        "recall@5": 0.647,
+        "mrr@10": 0.529
+      },
+      "all": {
+        "questions": 34,
+        "recall@1": 0.412,
+        "recall@5": 0.706,
+        "mrr@10": 0.554
+      },
+      "median_ms": 24.0,
+      "p95_ms": 42.0
+    },
+    "hybrid": {
+      "dev": {
+        "questions": 17,
+        "recall@1": 0.412,
+        "recall@5": 0.647,
+        "mrr@10": 0.515
+      },
+      "test": {
+        "questions": 17,
+        "recall@1": 0.471,
+        "recall@5": 0.706,
+        "mrr@10": 0.567
+      },
+      "all": {
+        "questions": 34,
+        "recall@1": 0.441,
+        "recall@5": 0.676,
+        "mrr@10": 0.541
+      },
+      "median_ms": 22.0,
+      "p95_ms": 40.0
+    },
+    "rerank": {
+      "dev": {
+        "questions": 17,
+        "recall@1": 0.588,
+        "recall@5": 0.647,
+        "mrr@10": 0.644
+      },
+      "test": {
+        "questions": 17,
+        "recall@1": 0.529,
+        "recall@5": 0.824,
+        "mrr@10": 0.644
+      },
+      "all": {
+        "questions": 34,
+        "recall@1": 0.559,
+        "recall@5": 0.735,
+        "mrr@10": 0.644
+      },
+      "median_ms": 551.8,
+      "p95_ms": 761.0
+    }
+  },
+  "misses": {
+    "bm25": [
+      "How many days can I be on holiday in a row before I need special sign-off?",
+      "I got the flu. How many paid days can I be ill each year?",
+      "How early should I tell my boss about a planned vacation?",
+      "How far back can I correct a mistake in my logged vacation?",
+      "We just had a baby. How long can I be away with pay?",
+      "If I sleep at a friend's place on a work trip, can I buy them a thank-you present?",
+      "How generous a tip will the company pay back?",
+      "What is the most I can be reimbursed in one month?",
+      "Can I claim my home broadband while I am on leave?",
+      "When is the deadline for handing in my expenses?",
+      "Do Americans need proof of purchase for small buys?",
+      "Who has to agree before I move to another country?",
+      "What pay rise comes with moving up a level?",
+      "What is the yearly budget for courses and training?",
+      "What present do I get after one year at the company?",
+      "How long does a stint in another team usually last?",
+      "How far ahead should we begin renewing a supplier contract?",
+      "How long is the trial period for new hires?"
+    ],
+    "embeddings": [
+      "How many days can I be on holiday in a row before I need special sign-off?",
+      "How far back can I correct a mistake in my logged vacation?",
+      "Can I claim my home broadband while I am on leave?",
+      "When is the deadline for handing in my expenses?",
+      "Who has to agree before I move to another country?",
+      "What is the yearly budget for courses and training?",
+      "Who signs off a 3,000 dollar course?",
+      "How long do I need to have worked here to be a newcomer's buddy?",
+      "What present do I get after one year at the company?",
+      "How long is the trial period for new hires?"
+    ],
+    "hybrid": [
+      "How many days can I be on holiday in a row before I need special sign-off?",
+      "How far back can I correct a mistake in my logged vacation?",
+      "We just had a baby. How long can I be away with pay?",
+      "If I sleep at a friend's place on a work trip, can I buy them a thank-you present?",
+      "Can I claim my home broadband while I am on leave?",
+      "When is the deadline for handing in my expenses?",
+      "Do Americans need proof of purchase for small buys?",
+      "Who has to agree before I move to another country?",
+      "What pay rise comes with moving up a level?",
+      "What is the yearly budget for courses and training?",
+      "Who signs off a 3,000 dollar course?"
+    ],
+    "rerank": [
+      "How many days can I be on holiday in a row before I need special sign-off?",
+      "What is the hotel budget for one night?",
+      "Can I claim my home broadband while I am on leave?",
+      "When is the deadline for handing in my expenses?",
+      "Who has to agree before I move to another country?",
+      "What pay rise comes with moving up a level?",
+      "What is the yearly budget for courses and training?",
+      "Who signs off a 3,000 dollar course?",
+      "How long does a stint in another team usually last?"
+    ]
+  },
+  "cutoff": {
+    "chosen_on_dev": -9.25,
+    "test_real_questions_accepted": "16/17",
+    "test_off_topic_refused": "5/5"
+  }
+}

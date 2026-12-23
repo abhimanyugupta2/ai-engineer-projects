@@ -1,1 +1,14 @@
-# ai-engineer-projects
+# AI engineer projects
+
+Six projects, one skill each. They connect: logs from the first apps feed the later ones.
+
+| # | Project | Skill | Status |
+|---|---|---|---|
+| 1 | [Handbook search](01-rag-docs-search) | RAG | Working locally, not deployed yet |
+| 2 | Loan follow-up agent | Agents | Planned |
+| 3 | Smart answer cache | LLMOps | Planned |
+| 4 | Test builder | Evals | Planned |
+| 5 | Specialist small model | Fine-tuning | Planned |
+| 6 | Safe database chat | Guardrails | Planned |
+
+`docs/roadmap.html` explains every project and skill in plain words, with flowcharts and starting prompts.
