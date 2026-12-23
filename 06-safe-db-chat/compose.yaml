@@ -1,0 +1,21 @@
+# Postgres + demo data + app, for your own PC only: docker compose up --build
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_PASSWORD: local-only }
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "postgres", "-h", "127.0.0.1"], interval: 2s, retries: 30 }
+  setup:
+    build: .
+    command: python -m app.setup
+    environment: { ADMIN_DATABASE_URL: "postgresql://postgres:local-only@db/postgres", READER_PASSWORD: local-reader }
+    depends_on: { db: { condition: service_healthy } }
+  app:
+    build: .
+    ports: ["7860:7860"]
+    environment:
+      DATABASE_URL: postgresql://chat_reader:local-reader@db/postgres
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://host.docker.internal:11434/v1}
+      LLM_MODEL: ${LLM_MODEL:-llama3.1:8b}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    depends_on: { setup: { condition: service_completed_successfully } }

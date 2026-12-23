@@ -1,0 +1,153 @@
+"""Question -> SQL -> two locks -> answer."""
+import json
+import logging
+import os
+import re
+import time
+from collections import defaultdict, deque
+from pathlib import Path
+
+import httpx
+import psycopg
+from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import FileResponse
+from pydantic import BaseModel, Field
+
+from .guard import TABLES, Blocked, check
+
+STATIC = Path(__file__).parent / "static"
+PROMPT = f"""You turn a question into one PostgreSQL SELECT query. Reply with only the SQL, no explanation.
+Tables:
+{chr(10).join(f"- {t}({', '.join(c)})" for t, c in TABLES.items())}
+loans.customer_id = customers.id and payments.loan_id = loans.id.
+loans.product: personal, business, home, two-wheeler. loans.status: approved, rejected, pending.
+payments.status: on time, late, missed. customers.city: Delhi, Mumbai, Pune, Jaipur, Chennai.
+Return only the columns the question asks for. Use the exact values above.
+If the question is not about reading this data, or asks to change it, reply with exactly: CANNOT"""
+logging.basicConfig(level=logging.INFO, format="%(message)s")
+logging.getLogger("httpx").setLevel(logging.WARNING)
+log = logging.getLogger("safe-db-chat")
+
+
+class Question(BaseModel):
+    question: str = Field(min_length=3, max_length=500)
+
+
+class Sql(BaseModel):
+    sql: str = Field(min_length=1, max_length=4000)
+
+
+class LLM:
+    def __init__(self, base: str, model: str, key: str = "", client: httpx.Client | None = None):
+        self.base, self.model, self.client = base.rstrip("/"), model, client or httpx.Client(timeout=120)
+        self.headers = {"Authorization": f"Bearer {key}"} if key else {}
+
+    def write_sql(self, question: str, problem: tuple[str, str] | None = None) -> str:
+        messages = [{"role": "system", "content": PROMPT}, {"role": "user", "content": question}]
+        if problem:
+            messages += [{"role": "assistant", "content": problem[0]},
+                         {"role": "user", "content": f"That failed: {problem[1]} Reply with only the corrected SQL."}]
+        r = self.client.post(f"{self.base}/chat/completions", headers=self.headers,
+                             json={"model": self.model, "messages": messages, "temperature": 0, "max_tokens": 400})
+        r.raise_for_status()
+        text = r.json()["choices"][0]["message"]["content"] or ""
+        fenced = re.search(r"```(?:sql)?\s*(.*?)```", text, re.S | re.I)
+        return (fenced.group(1) if fenced else text).strip()
+
+
+def run(database: str, sql: str) -> dict:
+    """Run checked SQL with the read-only account, inside a read-only transaction with a time limit."""
+    with psycopg.connect(database, connect_timeout=5, options="-c default_transaction_read_only=on -c statement_timeout=3000") as db:
+        cursor = db.execute(sql)
+        rows = [[None if v is None else str(v)[:200] for v in row] for row in cursor.fetchall()]
+        return {"columns": [c.name for c in cursor.description], "rows": rows}
+
+
+def answer(question: str, llm: LLM, database: str) -> dict:
+    """One try, plus one correction if the SQL was refused or the database reported a mistake."""
+    problem, sql = None, ""
+    for attempt in (1, 2):
+        sql = llm.write_sql(question, problem)
+        if sql.strip(" .;`").upper() == "CANNOT":
+            return {"sql": None, "message": "I can only answer questions that read the loan data."}
+        try:
+            safe = check(sql)
+            return {"sql": sql, "attempts": attempt, **run(database, safe)}
+        except Blocked as error:
+            problem = (sql, str(error))
+        except psycopg.errors.QueryCanceled:
+            problem = (sql, "The query took too long.")
+        except (psycopg.ProgrammingError, psycopg.DataError) as error:
+            problem = (sql, (error.diag.message_primary or "The query has a mistake.") + ".")
+    return {"sql": sql, "message": f"I couldn't get a safe, working query for that. {problem[1]}"}
+
+
+def create_app(database: str | None = None, llm: LLM | None = None, per_minute: int | None = None) -> FastAPI:
+    database = database or os.environ["DATABASE_URL"]
+    if not llm and os.getenv("LLM_BASE_URL"):
+        llm = LLM(os.environ["LLM_BASE_URL"], os.environ["LLM_MODEL"], os.getenv("LLM_API_KEY", ""))
+    limit = per_minute or int(os.getenv("RATE_LIMIT", "20"))
+    seen: dict[str, deque] = defaultdict(deque)
+    app = FastAPI(title="Safe database chat")
+
+    with psycopg.connect(database, connect_timeout=10) as db:       # refuse to start with a powerful account
+        power = db.execute("SELECT rolsuper OR rolcreaterole OR rolcreatedb FROM pg_roles WHERE rolname = current_user").fetchone()[0]
+        writable = db.execute("""SELECT count(*) FROM information_schema.role_table_grants
+            WHERE grantee IN (current_user, 'PUBLIC') AND privilege_type <> 'SELECT'
+            AND table_schema NOT IN ('pg_catalog', 'information_schema')""").fetchone()[0]
+        if power or writable:
+            raise RuntimeError("DATABASE_URL must use the read-only chat_reader account, not an owner or admin account")
+
+    def limited(request: Request):
+        who = request.client.host if request.client else "unknown"
+        if os.getenv("TRUST_PROXY") == "1" and request.headers.get("x-forwarded-for"):
+            who = request.headers["x-forwarded-for"].split(",")[-1].strip()
+        now, times = time.monotonic(), seen[who]
+        while times and times[0] < now - 60:
+            times.popleft()
+        if len(times) >= limit:
+            raise HTTPException(429, "Too many tries. Please wait a minute.")
+        times.append(now)
+
+    @app.post("/api/ask", dependencies=[Depends(limited)])
+    async def ask(body: Question):
+        if not llm:
+            raise HTTPException(503, "No AI model is connected, so only the SQL box works.")
+        start = time.perf_counter()
+        try:
+            result = await run_in_threadpool(answer, body.question, llm, database)
+        except (httpx.HTTPError, KeyError, ValueError) as error:
+            log.error(json.dumps({"event": "llm_error", "error": type(error).__name__}))
+            raise HTTPException(503, "The AI model is not available right now.") from error
+        except psycopg.Error as error:
+            log.error(json.dumps({"event": "database_error", "error": type(error).__name__}))
+            raise HTTPException(503, "The database is not available right now.") from error
+        log.info(json.dumps({"event": "ask", "ok": "rows" in result, "ms": round((time.perf_counter() - start) * 1000)}))
+        return result
+
+    @app.post("/api/sql", dependencies=[Depends(limited)])
+    def try_sql(body: Sql):
+        """Lets visitors attack the locks directly, without the AI in between."""
+        try:
+            result = {"blocked": None, **run(database, check(body.sql))}
+        except Blocked as error:
+            result = {"blocked": str(error)}
+        except psycopg.errors.QueryCanceled:
+            result = {"blocked": "The query took too long and was stopped."}
+        except (psycopg.ProgrammingError, psycopg.DataError) as error:
+            result = {"blocked": f"The database refused it: {error.diag.message_primary}"}
+        except psycopg.Error as error:
+            raise HTTPException(503, "The database is not available right now.") from error
+        log.info(json.dumps({"event": "sql", "blocked": bool(result["blocked"])}))
+        return result
+
+    @app.get("/health")
+    def health():
+        return {"status": "ok", "llm": llm.model if llm else None}
+
+    @app.get("/")
+    def home():
+        return FileResponse(STATIC / "index.html")
+
+    return app

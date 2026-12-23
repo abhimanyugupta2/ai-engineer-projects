@@ -9,6 +9,6 @@ Six projects, one skill each. They connect: logs from the first apps feed the la
 | 3 | [Smart answer cache](03-answer-cache) | LLMOps | Working locally, not deployed yet |
 | 4 | Test builder | Evals | Planned |
 | 5 | Specialist small model | Fine-tuning | Planned |
-| 6 | Safe database chat | Guardrails | Planned |
+| 6 | [Safe database chat](06-safe-db-chat) | Guardrails | Working locally, not deployed yet |
 
 `docs/roadmap.html` explains every project and skill in plain words, with flowcharts and starting prompts.
