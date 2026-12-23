@@ -12,7 +12,7 @@ flowchart LR
   F --> R[Rerank top 30<br/>cross-encoder]
   R --> G{Good enough<br/>match?}
   G -- no --> N[Not found]
-  G -- yes --> L[LLM writes answer<br/>from top 5]
+  G -- yes --> L[LLM writes answer<br/>from top 5 + neighbours]
   L --> C[Check citations]
   C --> A[Answer + sources]
 ```
@@ -25,10 +25,12 @@ flowchart LR
 |---|---|---|---|---|
 | Keywords (BM25) | 26% | 47% | 0.36 | 0.4 ms |
 | Meaning (embeddings) | 41% | 71% | 0.55 | 24 ms |
-| Both, merged | 44% | 68% | 0.54 | 22 ms |
-| **Both + reranker** | **56%** | **74%** | **0.64** | 552 ms |
+| Both, merged | 44% | 68% | 0.54 | 35 ms |
+| Both + reranker | 56% | 74% | 0.64 | 522 ms |
+| **Both + reranker + neighbours (used in the app)** | **59%** | **76%** | **0.67** | 510 ms |
 
 - Merging alone did not beat embeddings on top-5 here. The reranker is what helped, at the cost of about half a second.
+- "Neighbours" adds the passages just before and after each result. It returns more text, so part of the gain is simply that.
 - The "not found" cut-off was chosen on half of the questions. On the other half it accepted 16 of 17 real
   questions and refused 5 of 5 off-topic ones. Those off-topic questions are easy; near-miss questions will be harder.
 - The set is small, so differences of a few points between versions are not meaningful.

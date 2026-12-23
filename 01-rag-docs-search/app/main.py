@@ -104,7 +104,7 @@ def create_app(engine: SearchEngine | None = None, llm: LLM | None = None, *,
         start = time.perf_counter()
         hits = state["engine"].search(body.question.strip(), k=5)
         searched = time.perf_counter()
-        good = [passage for passage, score in hits if score >= cutoff]
+        good = [state["engine"].with_neighbours(p) for p, score in hits if score >= cutoff]
         note, used = None, []
         if not good:
             text = NOT_FOUND

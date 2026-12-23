@@ -3,6 +3,7 @@ import hashlib
 import math
 import re
 from collections import Counter, defaultdict
+from dataclasses import replace
 from pathlib import Path
 from typing import Callable
 
@@ -73,6 +74,7 @@ class SearchEngine:
         if not passages:
             raise ValueError("No passages to search")
         self.passages, self._embed, self._rerank = passages, embed, rerank
+        self.position = {p: i for i, p in enumerate(passages)}
         texts = [p.searchable for p in passages]
         self.bm25 = BM25(texts)
         self.vectors = self._load_vectors(texts, cache)
@@ -108,6 +110,15 @@ class SearchEngine:
         scores = self._rerank(query, [self.passages[i].searchable for i in pool])
         best = sorted(zip(pool, scores), key=lambda pair: -pair[1])[:k]
         return [(self.passages[i], float(s)) for i, s in best]
+
+
+    def with_neighbours(self, passage: Passage) -> Passage:
+        """Add the passages just before and after from the same section. Long sections are cut into
+        pieces, and the search often lands on the piece next to the one with the answer."""
+        i = self.position[passage]
+        near = [self.passages[j] for j in (i - 1, i, i + 1) if 0 <= j < len(self.passages)]
+        text = "\n".join(p.text for p in near if (p.page, p.heading) == (passage.page, passage.heading))
+        return replace(passage, text=text)
 
 
 def load_models(threads: int | None = None):

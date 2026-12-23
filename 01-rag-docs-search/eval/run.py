@@ -31,11 +31,13 @@ def main() -> None:
     engine = SearchEngine(passages, embed, rerank, ROOT / "data" / "index.npz")
     engine.search("warm up")
     report: dict = {"passages": len(passages), "modes": {}, "misses": {}}
-    for mode in MODES:
+    for mode in [*MODES, "rerank + neighbours"]:
         ranks, times = [], []
         for question, pages, evidence in ANSWERABLE:
             start = time.perf_counter()
-            hits = engine.search(question, k=10, mode=mode)
+            hits = engine.search(question, k=10, mode=mode.split()[0])
+            if "neighbours" in mode:
+                hits = [(engine.with_neighbours(p), s) for p, s in hits]
             times.append((time.perf_counter() - start) * 1000)
             ranks.append(next((i for i, (p, _) in enumerate(hits, 1) if is_right(p, pages, evidence)), None))
         report["modes"][mode] = {"dev": score(ranks[::2]), "test": score(ranks[1::2]), "all": score(ranks),

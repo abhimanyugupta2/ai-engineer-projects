@@ -155,3 +155,10 @@ def test_bad_input_health_and_home(engine):
     assert c.post("/api/ask", json={"question": "x" * 501}).status_code == 422
     assert c.get("/health").json() == {"status": "ok", "passages": 4, "llm": None}
     assert "Ask the company handbook" in c.get("/").text
+
+
+def test_neighbours_stay_inside_the_section():
+    page = "## A\n" + "\n".join("a" * 700 + str(i) for i in range(3)) + "\n## B\n" + "b" * 100
+    parts = split_page("x.md", page)
+    found = SearchEngine(parts, fake_embed, fake_rerank).with_neighbours(parts[2])
+    assert "a1" in found.text and "a2" in found.text and "a0" not in found.text and "b" not in found.text
