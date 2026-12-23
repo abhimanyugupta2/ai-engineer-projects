@@ -1,0 +1,4 @@
+-r requirements.txt
+fakeredis==2.42.0
+pyarrow==27.0.0
+pytest==9.2.0

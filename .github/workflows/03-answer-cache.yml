@@ -1,0 +1,35 @@
+name: 03 answer cache
+on:
+  push:
+    branches: [main]
+    paths: ["03-answer-cache/**", ".github/workflows/03-answer-cache.yml"]
+  pull_request:
+    paths: ["03-answer-cache/**", ".github/workflows/03-answer-cache.yml"]
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: 03-answer-cache
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: 03-answer-cache/requirements-dev.txt }
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+  image:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Start it with Redis and compare two questions
+        run: |
+          docker compose up -d --build
+          for i in $(seq 40); do curl -fs localhost:7860/health && break; sleep 1; done
+          curl -fs localhost:7860/health | grep RedisStore
+          curl -fs localhost:7860/api/stats
+          curl -fs localhost:7860/api/compare -H 'Content-Type: application/json' \
+            -d '{"first":"How do I reset my password?","second":"How can I reset my password?"}' | grep '"reuse":true' \
+            || { docker compose logs; exit 1; }

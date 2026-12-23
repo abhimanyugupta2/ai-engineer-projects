@@ -1,0 +1,17 @@
+# The app plus Redis: docker compose up --build
+services:
+  app:
+    build: .
+    ports: ["7860:7860"]
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://host.docker.internal:11434/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      CLIENT_KEYS: ${CLIENT_KEYS:-local-test-key}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    depends_on: [redis]
+  redis:
+    image: redis:8-alpine
+    volumes: ["redis:/data"]
+volumes:
+  redis:
