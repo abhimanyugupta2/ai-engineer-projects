@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loan application help</title><link rel="stylesheet" href="static/style.css"></head><body>
+<header><div class="in"><h1>Finish your loan application</h1><p>A demo assistant with invented customers. Choose who you are:</p><select id="who" aria-label="Customer"></select></div></header>
+<main class="in"><div id="chat" aria-live="polite"></div><p id="note"></p><form id="form"><input id="text" aria-label="Message" maxlength="1000" required placeholder="What do I still need to send?"><button id="send">Send</button></form><p><small>Not a real lender. Don't enter personal details. Call bookings wait for approval on the <a href="staff">staff page</a>.</small></p></main>
+<script>
+const $=id=>document.getElementById(id);let session='',busy=false,turn=0;
+async function api(path,body){const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Something went wrong.');return d}
+function draw(d,extra){$('chat').replaceChildren(...[...d.messages,...(extra?[{from:'customer',text:extra}]:[])].map(m=>{const e=document.createElement('div');e.className='msg '+m.from;e.textContent=m.text;return e}));last=d;$('note').textContent=d.waiting_for_staff?'Waiting for a colleague to approve your call…':'';lock()}
+let last={messages:[]};const lock=()=>{$('send').disabled=busy||!session||last.waiting_for_staff};
+async function open(){const t=++turn;session='';draw({messages:[]});try{const d=await api('api/chats',{customer:$('who').value});if(t===turn){session=d.session;lock()}}catch(e){$('note').textContent=e.message}}
+$('who').onchange=open;
+$('form').onsubmit=async e=>{e.preventDefault();if($('send').disabled)return;const text=$('text').value.trim();if(!text)return;const t=turn,before=last;busy=true;$('text').value='';draw(last,text);$('note').textContent='Thinking…';
+try{const d=await api('api/chats/'+session,{message:text});if(t===turn){busy=false;draw(d)}}catch(err){if(t===turn){busy=false;draw(before);$('text').value=text;$('note').textContent=err.message}}finally{busy=false;lock()}};
+setInterval(async()=>{if(!last.waiting_for_staff||busy)return;const t=turn;try{const d=await api('api/chats/'+session);if(t===turn&&!busy)draw(d)}catch{}},3000);
+api('api/customers').then(c=>{$('who').replaceChildren(...c.map(x=>new Option(x.name,x.id)));open()}).catch(e=>$('note').textContent=e.message);
+</script></body></html>

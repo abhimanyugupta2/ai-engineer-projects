@@ -62,7 +62,7 @@ With Docker: `docker build -t docs-search .` then `docker run -p 7860:7860 docs-
 
 ## Put it online
 
-Any host that runs a Dockerfile works. Give it at least 1 GB of memory. Set `LLM_BASE_URL`, `LLM_MODEL` and
+Step-by-step for Google Cloud Run: [DEPLOY.md](DEPLOY.md). Any host that runs a Dockerfile works. Give it at least 1 GB of memory. Set `LLM_BASE_URL`, `LLM_MODEL` and
 `LLM_API_KEY` in the host's **secrets** page, never in the code, and `TRUST_PROXY=1`. All settings are in `.env.example`.
 
 ## Files

@@ -5,7 +5,7 @@ Six projects, one skill each. They connect: logs from the first apps feed the la
 | # | Project | Skill | Status |
 |---|---|---|---|
 | 1 | [Handbook search](01-rag-docs-search) | RAG | Working locally, not deployed yet |
-| 2 | Loan follow-up agent | Agents | Planned |
+| 2 | [Loan follow-up agent](02-loan-agent) | Agents | Working locally, not deployed yet |
 | 3 | Smart answer cache | LLMOps | Planned |
 | 4 | Test builder | Evals | Planned |
 | 5 | Specialist small model | Fine-tuning | Planned |

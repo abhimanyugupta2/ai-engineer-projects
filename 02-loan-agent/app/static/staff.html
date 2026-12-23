@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Staff approvals</title><link rel="stylesheet" href="static/style.css"></head><body>
+<header><div class="in"><h1>Calls waiting for approval</h1><form id="form"><input id="key" type="password" aria-label="Staff key" placeholder="Staff key" autocomplete="off" required><button>Open</button></form></div></header>
+<main class="in"><p id="note" aria-live="polite">Enter the staff key to see requests.</p><div id="list"></div></main>
+<script>
+const $=id=>document.getElementById(id);let key='',busy=false;
+async function api(path,body){const r=await fetch(path,{method:body?'POST':'GET',headers:{'X-Staff-Key':key,'Content-Type':'application/json'},body:body&&JSON.stringify(body)}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.detail||'Something went wrong.');return d}
+const el=(t,s,c)=>{const e=document.createElement(t);e.textContent=s;if(c)e.className=c;return e};
+async function load(){if(!key||busy)return;try{const all=await api('api/staff/requests');if(busy)return;$('note').textContent=all.length?'':'Nothing is waiting.';$('list').replaceChildren(...all.map(r=>{const c=el('div','','card');for(const q of r.requests)c.append(el('p',`Customer ${r.customer}: call on ${q.day} at ${q.at}. Reason: ${q.reason}`));
+for(const [label,ok] of [['Approve',true],['Decline',false]]){const b=el('button',label,ok?'':'no');b.style.marginRight='8px';b.onclick=async()=>{busy=true;c.querySelectorAll('button').forEach(x=>x.disabled=true);$('note').textContent='Saving…';let m='';try{await api('api/staff/requests/'+r.session,{approve:ok})}catch(e){m=e.message}busy=false;await load();if(m)$('note').textContent=m};c.append(b)}return c}))}catch(e){$('note').textContent=e.message;$('list').replaceChildren()}}
+$('form').onsubmit=e=>{e.preventDefault();key=$('key').value;load()};setInterval(load,4000);
+</script></body></html>
