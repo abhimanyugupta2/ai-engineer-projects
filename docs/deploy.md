@@ -1,0 +1,99 @@
+# Put the projects online
+
+Every project is a Docker package, so any host that runs Docker works. These steps use Google Cloud Run because it lets
+you choose the memory and stops an app when nobody is using it, so small demos normally stay inside the free monthly
+allowance. It needs a Google account with a bank card. Check today's limits at https://cloud.google.com/run/pricing.
+
+GitHub builds and starts every package automatically. The Cloud Run steps themselves have not been tried yet.
+
+## Once
+
+1. Create a project at https://console.cloud.google.com and turn on billing.
+2. Set a budget alert: Billing > Budgets & alerts. It warns you but does not stop spending. `--max-instances 1` below
+   is what limits usage.
+3. Open Cloud Shell (the `>_` button at the top) and get the code:
+
+```bash
+git clone https://github.com/abhimanyugupta2/ai-engineer-projects && cd ai-engineer-projects
+```
+
+## Projects 1, 3, 4 and 5: no AI key needed
+
+Start with project 1. It shows matching passages without a key, and written answers once you add one.
+
+```bash
+gcloud run deploy handbook-search --source 01-rag-docs-search --region asia-south1 --memory 1Gi --cpu 2 \
+  --max-instances 1 --allow-unauthenticated --set-env-vars TRUST_PROXY=1
+```
+
+```bash
+gcloud run deploy answer-cache --source 03-answer-cache --region asia-south1 --memory 1Gi \
+  --max-instances 1 --allow-unauthenticated --set-env-vars TRUST_PROXY=1
+```
+
+```bash
+gcloud run deploy test-builder --source 04-test-builder --region asia-south1 --memory 1Gi \
+  --max-instances 1 --allow-unauthenticated
+```
+
+```bash
+gcloud run deploy bank-topics --source 05-lora-banking --region asia-south1 --memory 2Gi --cpu 2 \
+  --max-instances 1 --allow-unauthenticated --set-env-vars TRUST_PROXY=1
+```
+
+Each command prints the app's web address at the end.
+
+## Keys and passwords
+
+Keep them in Secret Manager, never in the code or in a command. This asks for the value without showing it:
+
+```bash
+save() { read -rsp "Value for $1: " V && printf %s "$V" | gcloud secrets create "$1" --data-file=- ; unset V; }
+```
+
+```bash
+save llm-key
+```
+
+```bash
+save staff-key
+```
+
+Let your apps read secrets:
+
+```bash
+gcloud projects add-iam-policy-binding "$(gcloud config get project)" --role roles/secretmanager.secretAccessor \
+  --member "serviceAccount:$(gcloud projects describe "$(gcloud config get project)" --format 'value(projectNumber)')-compute@developer.gserviceaccount.com"
+```
+
+## Project 2: needs an AI key
+
+The key can come from any service with an OpenAI-compatible address and a model that supports tools. **Every visitor
+spends from your key**, so set a spending limit with that service first.
+
+```bash
+gcloud run deploy loan-agent --source 02-loan-agent --region asia-south1 --memory 1Gi --max-instances 1 \
+  --allow-unauthenticated --set-secrets LLM_API_KEY=llm-key:latest,STAFF_KEY=staff-key:latest \
+  --set-env-vars TRUST_PROXY=1,LLM_BASE_URL=https://YOUR-PROVIDER/v1,LLM_MODEL=YOUR-MODEL
+```
+
+Cloud Run's disk is temporary, so chats are forgotten when the app stops. That is fine for a demo.
+
+## Project 6: needs a Postgres database, and an AI key for questions
+
+1. Create an empty Postgres 16 database with any provider and copy its owner address.
+2. From your own PC, in `06-safe-db-chat`, set `ADMIN_DATABASE_URL` (that address) and `READER_PASSWORD` (a long one you
+   choose), then run `python -m app.setup`. It recreates the schemas `chat` and `private`.
+3. In Cloud Shell, run `save reader-url` and enter the address with the user `chat_reader` and that password. Never put the
+   owner address on the server.
+
+```bash
+gcloud run deploy safe-db-chat --source 06-safe-db-chat --region asia-south1 --memory 512Mi --max-instances 1 \
+  --allow-unauthenticated --set-secrets DATABASE_URL=reader-url:latest,LLM_API_KEY=llm-key:latest \
+  --set-env-vars TRUST_PROXY=1,LLM_BASE_URL=https://YOUR-PROVIDER/v1,LLM_MODEL=YOUR-MODEL
+```
+
+## After each one
+
+Open the address on your phone, try a normal and a silly input, and check **Logs** in the Cloud Run console. To take an
+app offline: `gcloud run services delete NAME --region asia-south1`.

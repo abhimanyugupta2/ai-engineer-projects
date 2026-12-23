@@ -7,3 +7,4 @@ index.npz
 02-loan-agent/data/
 03-answer-cache/eval/qqp.parquet
 *.db
+05-lora-banking/data/
