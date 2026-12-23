@@ -66,7 +66,7 @@ def create_app(embed=None, path: str | None = None, key: str | None = None) -> F
         with lock:
             empty = db.execute("SELECT count(*) FROM cases").fetchone()[0] == 0
         if empty and os.getenv("LOAD_SAMPLE", "1") == "1":
-            add((HERE.parent / "sample" / "handbook-search.log").read_text())
+            add((HERE.parent / "sample" / "handbook-search-log.jsonl").read_text())
         yield
 
     app = FastAPI(title="Test builder", lifespan=start)

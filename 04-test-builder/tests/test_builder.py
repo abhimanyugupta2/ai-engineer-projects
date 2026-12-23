@@ -80,3 +80,8 @@ def test_review_flow(tmp_path, monkeypatch):
     assert c.post("/api/logs", content=log, headers=KEY).json()["new_drafts"] == 0
     assert c.post("/api/logs", content=b"x" * 5_000_001, headers=KEY).status_code == 413
     assert c.get("/").status_code == c.get("/health").status_code == 200
+
+
+def test_starts_with_the_sample_log():
+    with TestClient(create_app(embed, ":memory:", "k")) as c:
+        assert c.get("/api/drafts", headers=KEY).json()
