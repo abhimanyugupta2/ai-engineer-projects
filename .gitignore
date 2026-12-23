@@ -6,3 +6,4 @@ index.npz
 *.log
 02-loan-agent/data/
 03-answer-cache/eval/qqp.parquet
+*.db

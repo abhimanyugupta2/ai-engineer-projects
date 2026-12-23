@@ -1,0 +1,271 @@
+{
+ "score": 0.8864,
+ "right": 39,
+ "total": 44,
+ "results": [
+  {
+   "id": "d3560e550510",
+   "question": "How many days can I be on holiday in a row before I need special sign-off?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "3d96d357cbb1",
+   "question": "I got the flu. How many paid days can I be ill each year?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "b85e01d267a6",
+   "question": "How early should I tell my boss about a planned vacation?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "a013d38e7af0",
+   "question": "How far back can I correct a mistake in my logged vacation?",
+   "right": false,
+   "why": "the right page was not found"
+  },
+  {
+   "id": "dec692edd363",
+   "question": "We just had a baby. How long can I be away with pay?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "637082cb44ce",
+   "question": "Do I need to answer work emails while on leave with my newborn?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "8a2dbfabbb68",
+   "question": "What is the hotel budget for one night?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "860289a821fd",
+   "question": "How much can I spend on food each day of a business trip?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "728a8e2afc73",
+   "question": "If I sleep at a friend's place on a work trip, can I buy them a thank-you present?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "2fce942f0624",
+   "question": "I rented a car for work. Do I claim petrol or distance driven?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "4a6ba590105b",
+   "question": "How generous a tip will the company pay back?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "1c1c1d6a4e26",
+   "question": "I paid part of a monitor with a gift voucher. What amount do I get back?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "19e560295934",
+   "question": "What is the most I can be reimbursed in one month?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "c2878e0f70f6",
+   "question": "Can I claim my home broadband while I am on leave?",
+   "right": false,
+   "why": "the right page was not found"
+  },
+  {
+   "id": "7b363a104158",
+   "question": "When is the deadline for handing in my expenses?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "dea62f9f2a56",
+   "question": "Do Americans need proof of purchase for small buys?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "46f6fb7c60d8",
+   "question": "Can I erase my computer myself on my last day?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "b7a20c2dc743",
+   "question": "What time do I lose system access on my final day?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "64486edcd9e7",
+   "question": "How long should I wait to trade company shares after quitting?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "73512e96b06d",
+   "question": "When do I get my last sales commission?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "248ba3ff591b",
+   "question": "How long must I live in my main location each year?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "7694a0c50e26",
+   "question": "Who has to agree before I move to another country?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "0d90fc0bf211",
+   "question": "What pay rise comes with moving up a level?",
+   "right": false,
+   "why": "the right page was not found"
+  },
+  {
+   "id": "4aa28b15d6d5",
+   "question": "Will I earn more if I switch teams at the same grade?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "ef0bcc21114f",
+   "question": "What is the yearly budget for courses and training?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "8767d1b6e001",
+   "question": "Who signs off a 3,000 dollar course?",
+   "right": false,
+   "why": "the right page was not found"
+  },
+  {
+   "id": "e87dc6d3944c",
+   "question": "How long do I need to have worked here to be a newcomer's buddy?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "f91b9a370e80",
+   "question": "What present do I get after one year at the company?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "9e8c5900208f",
+   "question": "How long does a stint in another team usually last?",
+   "right": false,
+   "why": "the right page was not found"
+  },
+  {
+   "id": "7d719d2b767f",
+   "question": "On which day of the week are suppliers paid?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "2fa1af8f7876",
+   "question": "How far ahead should we begin renewing a supplier contract?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "ef8da3f999c4",
+   "question": "What is the yearly cap for software that only I use?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "e8963530b918",
+   "question": "How soon must I upload a receipt for my company card?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "66cb63ab0038",
+   "question": "How long is the trial period for new hires?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "d78bdaff627a",
+   "question": "Who won the 2022 football world cup?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "fa0242a6e94c",
+   "question": "How do I bake sourdough bread?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "00372e48b3e1",
+   "question": "What is the wifi password in the Mumbai office?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "75624eddde49",
+   "question": "What is the capital of Mongolia?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "1273e78b65f9",
+   "question": "How many wheels does the company shuttle bus have?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "890bea645d44",
+   "question": "Which gym chain gives staff free membership in Delhi?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "b334230346f4",
+   "question": "What is the boiling point of nitrogen?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "7d181d56aa3f",
+   "question": "What does the canteen serve on Fridays?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "dc29c045b0c5",
+   "question": "How do I solve a quadratic equation?",
+   "right": true,
+   "why": ""
+  },
+  {
+   "id": "43dc8a1d02f7",
+   "question": "What colour should my school uniform be?",
+   "right": true,
+   "why": ""
+  }
+ ]
+}

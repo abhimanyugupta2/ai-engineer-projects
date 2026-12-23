@@ -1,0 +1,32 @@
+name: 04 test builder
+on:
+  push:
+    branches: [main]
+    paths: ["04-test-builder/**", ".github/workflows/04-test-builder.yml"]
+  pull_request:
+    paths: ["04-test-builder/**", ".github/workflows/04-test-builder.yml"]
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: 04-test-builder
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: 04-test-builder/requirements-dev.txt }
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+  image:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t test-builder .
+      - name: Start it and read the drafts
+        run: |
+          docker run -d --name app -p 7860:7860 -e REVIEW_KEY=ci test-builder
+          for i in $(seq 60); do curl -fs localhost:7860/health && break; sleep 1; done
+          curl -fs localhost:7860/api/drafts -H 'X-Review-Key: ci' | grep -q times_asked || { docker logs app; exit 1; }

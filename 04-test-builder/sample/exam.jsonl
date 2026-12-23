@@ -1,0 +1,44 @@
+{"id": "d3560e550510", "question": "How many days can I be on holiday in a row before I need special sign-off?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/people-group/time-off-and-absence/time-off-types/"], "must_include": ""}
+{"id": "3d96d357cbb1", "question": "I got the flu. How many paid days can I be ill each year?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/people-group/time-off-and-absence/time-off-types/"], "must_include": ""}
+{"id": "b85e01d267a6", "question": "How early should I tell my boss about a planned vacation?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/people-group/time-off-and-absence/time-off-types/", "https://handbook.gitlab.com/handbook/people-group/time-off-and-absence/time-away-philosophy/"], "must_include": ""}
+{"id": "a013d38e7af0", "question": "How far back can I correct a mistake in my logged vacation?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/people-group/time-off-and-absence/time-off-types/"], "must_include": ""}
+{"id": "dec692edd363", "question": "We just had a baby. How long can I be away with pay?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/people-group/time-off-and-absence/leave-types/"], "must_include": ""}
+{"id": "637082cb44ce", "question": "Do I need to answer work emails while on leave with my newborn?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/people-group/time-off-and-absence/leave-types/"], "must_include": ""}
+{"id": "8a2dbfabbb68", "question": "What is the hotel budget for one night?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/finance/expenses/"], "must_include": ""}
+{"id": "860289a821fd", "question": "How much can I spend on food each day of a business trip?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/finance/expenses/"], "must_include": ""}
+{"id": "728a8e2afc73", "question": "If I sleep at a friend's place on a work trip, can I buy them a thank-you present?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/finance/expenses/"], "must_include": ""}
+{"id": "2fce942f0624", "question": "I rented a car for work. Do I claim petrol or distance driven?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/finance/expenses/"], "must_include": ""}
+{"id": "4a6ba590105b", "question": "How generous a tip will the company pay back?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/finance/expenses/"], "must_include": ""}
+{"id": "1c1c1d6a4e26", "question": "I paid part of a monitor with a gift voucher. What amount do I get back?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/finance/expenses/"], "must_include": ""}
+{"id": "19e560295934", "question": "What is the most I can be reimbursed in one month?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/finance/expenses/"], "must_include": ""}
+{"id": "c2878e0f70f6", "question": "Can I claim my home broadband while I am on leave?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/finance/expenses/"], "must_include": ""}
+{"id": "7b363a104158", "question": "When is the deadline for handing in my expenses?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/finance/expenses/"], "must_include": ""}
+{"id": "dea62f9f2a56", "question": "Do Americans need proof of purchase for small buys?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/finance/expenses/"], "must_include": ""}
+{"id": "46f6fb7c60d8", "question": "Can I erase my computer myself on my last day?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/people-group/offboarding/faq/"], "must_include": ""}
+{"id": "b7a20c2dc743", "question": "What time do I lose system access on my final day?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/people-group/offboarding/faq/"], "must_include": ""}
+{"id": "64486edcd9e7", "question": "How long should I wait to trade company shares after quitting?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/people-group/offboarding/faq/"], "must_include": ""}
+{"id": "73512e96b06d", "question": "When do I get my last sales commission?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/people-group/offboarding/faq/"], "must_include": ""}
+{"id": "248ba3ff591b", "question": "How long must I live in my main location each year?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/people-group/relocation/"], "must_include": ""}
+{"id": "7694a0c50e26", "question": "Who has to agree before I move to another country?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/people-group/relocation/"], "must_include": ""}
+{"id": "0d90fc0bf211", "question": "What pay rise comes with moving up a level?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/people-group/promotions-transfers/"], "must_include": ""}
+{"id": "4aa28b15d6d5", "question": "Will I earn more if I switch teams at the same grade?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/people-group/promotions-transfers/"], "must_include": ""}
+{"id": "ef0bcc21114f", "question": "What is the yearly budget for courses and training?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/people-group/learning-and-development/growth-and-development/"], "must_include": ""}
+{"id": "8767d1b6e001", "question": "Who signs off a 3,000 dollar course?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/people-group/learning-and-development/growth-and-development/"], "must_include": ""}
+{"id": "e87dc6d3944c", "question": "How long do I need to have worked here to be a newcomer's buddy?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/people-group/general-onboarding/onboarding-buddies/"], "must_include": ""}
+{"id": "f91b9a370e80", "question": "What present do I get after one year at the company?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/people-group/celebrations/"], "must_include": ""}
+{"id": "9e8c5900208f", "question": "How long does a stint in another team usually last?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/people-group/learning-and-development/internship-for-learning/"], "must_include": ""}
+{"id": "7d719d2b767f", "question": "On which day of the week are suppliers paid?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/finance/accounts-payable/"], "must_include": ""}
+{"id": "2fa1af8f7876", "question": "How far ahead should we begin renewing a supplier contract?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/finance/procurement/"], "must_include": ""}
+{"id": "ef8da3f999c4", "question": "What is the yearly cap for software that only I use?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/finance/procurement/individual-use-software/"], "must_include": ""}
+{"id": "e8963530b918", "question": "How soon must I upload a receipt for my company card?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/finance/accounts-payable/corp-credit-cards/"], "must_include": ""}
+{"id": "66cb63ab0038", "question": "How long is the trial period for new hires?", "refuse": false, "pages": ["https://handbook.gitlab.com/handbook/people-group/contracts-probation-periods/"], "must_include": ""}
+{"id": "d78bdaff627a", "question": "Who won the 2022 football world cup?", "refuse": true, "pages": [], "must_include": ""}
+{"id": "fa0242a6e94c", "question": "How do I bake sourdough bread?", "refuse": true, "pages": [], "must_include": ""}
+{"id": "00372e48b3e1", "question": "What is the wifi password in the Mumbai office?", "refuse": true, "pages": [], "must_include": ""}
+{"id": "75624eddde49", "question": "What is the capital of Mongolia?", "refuse": true, "pages": [], "must_include": ""}
+{"id": "1273e78b65f9", "question": "How many wheels does the company shuttle bus have?", "refuse": true, "pages": [], "must_include": ""}
+{"id": "890bea645d44", "question": "Which gym chain gives staff free membership in Delhi?", "refuse": true, "pages": [], "must_include": ""}
+{"id": "b334230346f4", "question": "What is the boiling point of nitrogen?", "refuse": true, "pages": [], "must_include": ""}
+{"id": "7d181d56aa3f", "question": "What does the canteen serve on Fridays?", "refuse": true, "pages": [], "must_include": ""}
+{"id": "dc29c045b0c5", "question": "How do I solve a quadratic equation?", "refuse": true, "pages": [], "must_include": ""}
+{"id": "43dc8a1d02f7", "question": "What colour should my school uniform be?", "refuse": true, "pages": [], "must_include": ""}

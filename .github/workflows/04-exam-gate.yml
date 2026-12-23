@@ -1,0 +1,24 @@
+name: 04 exam gate for project 1
+on:
+  push:
+    branches: [main]
+    paths: ["01-rag-docs-search/**", "04-test-builder/**", ".github/workflows/04-exam-gate.yml"]
+  pull_request:
+    paths: ["01-rag-docs-search/**", "04-test-builder/**", ".github/workflows/04-exam-gate.yml"]
+permissions:
+  contents: read
+jobs:
+  exam:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13" }
+      - run: docker build -t docs-search 01-rag-docs-search
+      - run: pip install httpx==0.29.0
+      - name: Project 1 sits the exam
+        working-directory: 04-test-builder
+        run: |
+          docker run -d --name app -p 7860:7860 -e RATE_LIMIT=1000 docs-search
+          for i in $(seq 60); do curl -fs localhost:7860/health && break; sleep 1; done
+          python -m app.exam sample/exam.jsonl http://localhost:7860 --baseline sample/baseline.json
