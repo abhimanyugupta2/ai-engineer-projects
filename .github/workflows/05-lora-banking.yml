@@ -25,10 +25,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Build the package
-        if: hashFiles('05-lora-banking/adapter/topics.json') != ''     # needs the trained add-on
         run: docker build -t bank-topics .
       - name: Start it and sort one message
-        if: hashFiles('05-lora-banking/adapter/topics.json') != ''     # needs the trained add-on
         run: |
           docker run -d --name app -p 7860:7860 bank-topics
           for i in $(seq 60); do curl -fs localhost:7860/health && break; sleep 1; done

@@ -5,5 +5,18 @@
   "ms_per_message": 0.01,
   "C": 30,
   "train_rows": 8984
+ },
+ "SmolLM2-135M-Instruct LoRA": {
+  "accuracy": 0.9142,
+  "macro_f1": 0.914,
+  "validation_accuracy": 0.9228,
+  "ms_per_message": 43.14,
+  "device": "cpu",
+  "minutes": 33.3,
+  "trained_numbers": 1887552,
+  "all_numbers": 136446912,
+  "epochs": 3,
+  "lr": 0.001,
+  "seed": 7
  }
 }

@@ -114,7 +114,7 @@ def create_app(engine: SearchEngine | None = None, llm: LLM | None = None, *,
             text, note = None, "Today's AI answer limit is used up, so here are the best matching passages."
         else:
             try:
-                text, used = check_citations(state["llm"].write(body.question, good), len(good))
+                text, used = check_citations(state["llm"].write(body.question, good), good)
             except LLMError as error:
                 log.warning(json.dumps({"event": "llm_error", "error": str(error)}))
                 text, note = None, "The AI model is not responding, so here are the best matching passages."

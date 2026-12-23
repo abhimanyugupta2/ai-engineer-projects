@@ -7,7 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.answer import LLM, NOT_FOUND, LLMError, check_citations
-from app.ingest import MAX_CHARS, clean, split_long, split_page
+from app.ingest import MAX_CHARS, Passage, clean, split_long, split_page
 from app.main import Limiter, create_app
 from app.search import BM25, SearchEngine, fuse, words
 
@@ -110,9 +110,14 @@ def test_vectors_are_cached_until_text_changes(tmp_path):
 
 
 def test_citations_checked():
-    assert check_citations("25 days [1, 9]. Ask first [2].", 2) == ("25 days [1]. Ask first [2].", [1, 2])
-    assert check_citations("Trust me, 40 days.", 2) == (NOT_FOUND, [])
-    assert check_citations("40 days [7].", 2) == (NOT_FOUND, [])
+    two = [Passage("p", "Leave", "Holiday", "u", "Staff may take 25 days of holiday each year."),
+           Passage("p", "Travel", "Hotels", "u", "A hotel room may cost up to $300 per night.")]
+    assert check_citations("25 days [1, 9]. Ask first [2].", two) == ("25 days [1]. Ask first [2].", [1, 2])
+    assert check_citations("40 days [7].", two) == (NOT_FOUND, [])
+    # A forgotten source is added only if a passage really backs the answer.
+    assert check_citations("A hotel room may cost up to $300.", two) == ("A hotel room may cost up to $300. [2]", [2])
+    assert check_citations("A hotel room may cost up to $400.", two) == (NOT_FOUND, [])
+    assert check_citations("Bananas contain potassium.", two) == (NOT_FOUND, [])
 
 
 def test_ask_returns_cited_answer(engine):

@@ -39,14 +39,31 @@ class LLM:
             raise LLMError(type(error).__name__) from error   # never includes the key
 
 
-def check_citations(text: str, count: int) -> tuple[str, list[int]]:
-    """Remove references to passages that don't exist; an answer with no valid source is refused."""
+def find_source(text: str, passages: list[Passage]) -> int | None:
+    """Small models often answer correctly but forget the source number. Find the passage that backs the answer:
+    it must contain every number in the answer and at least 60% of its longer words."""
+    words = set(re.findall(r"[a-z]{4,}", text.lower()))
+    numbers = set(re.findall(r"\d+(?:[.,]\d+)*", text))
+    best, share = None, 0.6
+    for i, p in enumerate(passages, 1):
+        body = f"{p.heading} {p.text}".lower()
+        if words and numbers <= set(re.findall(r"\d+(?:[.,]\d+)*", body)):
+            found = len(words & set(re.findall(r"[a-z]{4,}", body))) / len(words)
+            if found >= share and (best is None or found > share):
+                best, share = i, found
+    return best
+
+
+def check_citations(text: str, passages: list[Passage]) -> tuple[str, list[int]]:
+    """Remove references to passages that don't exist; an answer that no passage backs is refused."""
     def tidy(match: re.Match) -> str:
-        real = [n for n in re.findall(r"\d+", match[0]) if 1 <= int(n) <= count]
+        real = [n for n in re.findall(r"\d+", match[0]) if 1 <= int(n) <= len(passages)]
         return "".join(f"[{n}]" for n in real)
 
     text = re.sub(r"\[\d+(?:\s*,\s*\d+)*\]", tidy, text).strip()
     used = sorted({int(n) for n in re.findall(r"\[(\d+)\]", text)})
+    if text and NOT_FOUND not in text and not used and (source := find_source(text, passages)):
+        text, used = f"{text} [{source}]", [source]
     if NOT_FOUND in text or not used:
         return NOT_FOUND, []
     return text, used

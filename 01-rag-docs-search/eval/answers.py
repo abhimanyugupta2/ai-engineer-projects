@@ -35,7 +35,7 @@ def main() -> None:
         hits = [engine.with_neighbours(p) for p, s in engine.search(question) if s >= CUTOFF]
         start = time.perf_counter()
         try:
-            text, used = check_citations(llm.write(question, hits), len(hits)) if hits else (NOT_FOUND, [])
+            text, used = check_citations(llm.write(question, hits), hits) if hits else (NOT_FOUND, [])
         except LLMError as error:
             sys.exit(f"The LLM has a problem ({error}). Fix it and run again to continue.")
         case = {"question": question, "answer": text, "seconds": round(time.perf_counter() - start, 1)}
