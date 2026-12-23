@@ -17,6 +17,21 @@ GitHub builds and starts every package automatically. The Cloud Run steps themse
 git clone https://github.com/abhimanyugupta2/ai-engineer-projects && cd ai-engineer-projects
 ```
 
+4. Turn on the services Cloud Run needs:
+
+```bash
+gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com secretmanager.googleapis.com
+```
+
+5. Let Google's builder build your code, then wait about two minutes for it to take effect:
+
+```bash
+gcloud projects add-iam-policy-binding "$(gcloud config get project)" --role roles/run.builder --condition None \
+  --member "serviceAccount:$(gcloud projects describe "$(gcloud config get project)" --format 'value(projectNumber)')-compute@developer.gserviceaccount.com"
+```
+
+Building and storing the packages is billed separately from Cloud Run, with its own small free allowances.
+
 ## Projects 1, 3, 4 and 5: no AI key needed
 
 Start with project 1. It shows matching passages without a key, and written answers once you add one.
@@ -62,7 +77,7 @@ save staff-key
 Let your apps read secrets:
 
 ```bash
-gcloud projects add-iam-policy-binding "$(gcloud config get project)" --role roles/secretmanager.secretAccessor \
+gcloud projects add-iam-policy-binding "$(gcloud config get project)" --role roles/secretmanager.secretAccessor --condition None \
   --member "serviceAccount:$(gcloud projects describe "$(gcloud config get project)" --format 'value(projectNumber)')-compute@developer.gserviceaccount.com"
 ```
 
