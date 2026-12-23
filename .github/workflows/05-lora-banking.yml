@@ -1,0 +1,36 @@
+name: 05 fine-tuned bank topics
+on:
+  push:
+    branches: [main]
+    paths: ["05-lora-banking/**", ".github/workflows/05-lora-banking.yml"]
+  pull_request:
+    paths: ["05-lora-banking/**", ".github/workflows/05-lora-banking.yml"]
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: 05-lora-banking
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: 05-lora-banking/requirements-dev.txt }
+      - run: pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+  image:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the package
+        if: hashFiles('05-lora-banking/adapter/topics.json') != ''     # needs the trained add-on
+        run: docker build -t bank-topics .
+      - name: Start it and sort one message
+        if: hashFiles('05-lora-banking/adapter/topics.json') != ''     # needs the trained add-on
+        run: |
+          docker run -d --name app -p 7860:7860 bank-topics
+          for i in $(seq 60); do curl -fs localhost:7860/health && break; sleep 1; done
+          curl -fs localhost:7860/api/classify -H 'Content-Type: application/json' -d '{"text":"I forgot my passcode"}' \
+            | grep passcode_forgotten || { docker logs app; exit 1; }

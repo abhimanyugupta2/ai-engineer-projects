@@ -1,0 +1,9 @@
+{
+ "tfidf_logistic_regression": {
+  "accuracy": 0.8904,
+  "macro_f1": 0.8908,
+  "ms_per_message": 0.01,
+  "C": 30,
+  "train_rows": 8984
+ }
+}
