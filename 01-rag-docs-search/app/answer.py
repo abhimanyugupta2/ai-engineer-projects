@@ -1,4 +1,5 @@
 """Step 3: let an LLM write the answer, using only the passages found, and check its sources."""
+import os
 import re
 
 import httpx
@@ -23,7 +24,7 @@ class LLM:
     def __init__(self, base_url: str, model: str, key: str = "", client: httpx.Client | None = None):
         self.url, self.model = base_url.rstrip("/") + "/chat/completions", model
         self.headers = {"Authorization": f"Bearer {key}"} if key else {}
-        self.client = client or httpx.Client(timeout=60)
+        self.client = client or httpx.Client(timeout=float(os.getenv("LLM_TIMEOUT", "120")))
 
     def write(self, question: str, passages: list[Passage]) -> str:
         context = "\n\n".join(f"[{i}] {p.title} > {p.heading}\n{p.text}" for i, p in enumerate(passages, 1))

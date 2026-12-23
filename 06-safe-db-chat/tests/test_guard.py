@@ -55,7 +55,8 @@ def test_database_account_alone_protects_data(reader):
 
 @pytest.mark.parametrize("question,sql", QUESTIONS)
 def test_normal_questions_are_not_blocked(reader, question, sql):
-    assert run(reader, check(sql))["rows"]
+    rows = run(reader, check(sql))["rows"]
+    assert rows and all(v not in (None, "0") for v in rows[0]), "this question would test nothing on this data"
 
 
 def test_row_limit(reader):
