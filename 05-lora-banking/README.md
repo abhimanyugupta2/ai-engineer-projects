@@ -17,10 +17,13 @@ flowchart LR
 | Method | Right topic | Time per message (CPU) |
 |---|---|---|
 | Word counting (TF-IDF + logistic regression) | 89.0% | 0.01 ms |
+| SmolLM2 135M, only its last layer trained | 64.8% | about the same as below |
 | **SmolLM2 135M + LoRA (used in the app)** | **91.4%** | 43 ms |
 
 - LoRA trained 1.9 million of the model's 136 million numbers (1.4%), in 33 minutes on a shared 4-core CPU.
 - **The gain is 2.4 points, and each message takes thousands of times longer to process.** For many real jobs, the simple method would do.
+- LoRA is what made the difference: the same model without it gets 64.8%. Both used the same settings; more training
+  would probably lift the 64.8% somewhat.
 - This is one training run. Another run could land a little higher or lower.
 - **It is confident even when it shouldn't be:** "What is the weather today?" gets "card delivery estimate" at 92%.
 

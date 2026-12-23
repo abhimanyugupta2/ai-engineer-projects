@@ -18,5 +18,18 @@
   "epochs": 3,
   "lr": 0.001,
   "seed": 7
+ },
+ "SmolLM2-135M-Instruct frozen": {
+  "accuracy": 0.6476,
+  "macro_f1": 0.64,
+  "validation_accuracy": 0.6503,
+  "ms_per_message": 58.08,
+  "device": "cpu",
+  "minutes": 13.7,
+  "trained_numbers": 44352,
+  "all_numbers": 134559360,
+  "epochs": 3,
+  "lr": 0.001,
+  "seed": 7
  }
 }

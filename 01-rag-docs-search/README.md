@@ -34,9 +34,21 @@ flowchart LR
 - The "not found" cut-off was chosen on half of the questions. On the other half it accepted 16 of 17 real
   questions and refused 5 of 5 off-topic ones. Those off-topic questions are easy; near-miss questions will be harder.
 - The set is small, so differences of a few points between versions are not meaningful.
-- The table measures search only. The quality of LLM-written answers has not been measured yet.
+- The table measures search only. Written answers are measured below.
 
-Repeat it with `python -m eval.run`. Details are in `eval/results.json`.
+**Written answers**, with a small free model (Qwen2.5 3B). Right means it states the key fact and cites a passage that contains it:
+
+| | First version | Current version |
+|---|---|---|
+| Real questions answered right | 11 of 34 | **19 of 34** |
+| ...when search had found the right passage | 11 of 25 | **19 of 25** |
+| Off-topic questions refused | 10 of 10 | 10 of 10 |
+
+The small model often answered correctly but forgot the source number, and the app refused those answers. Now the app
+looks for a passage that contains every number and most words of the answer, and adds it as the source. The biggest
+remaining problem is search: for 9 of the 34 questions the right passage never reached the model.
+
+Repeat these with `python -m eval.run` and `python -m eval.answers`. Details are in `eval/results.json` and `eval/answers.json`.
 
 ## Run it on your PC
 

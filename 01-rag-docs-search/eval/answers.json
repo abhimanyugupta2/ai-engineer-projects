@@ -1,0 +1,344 @@
+{
+ "summary": {
+  "model": "qwen2.5-3b-instruct",
+  "real_questions_right": "19/34",
+  "right_when_evidence_was_found": "19/25",
+  "refused_real_questions": 9,
+  "off_topic_refused": "10/10",
+  "median_answer_seconds": 24.6
+ },
+ "cases": [
+  {
+   "question": "How many days can I be on holiday in a row before I need special sign-off?",
+   "answer": "I couldn't find that in the handbook.",
+   "seconds": 46.9,
+   "evidence_found": false,
+   "refused": true,
+   "right": false
+  },
+  {
+   "question": "I got the flu. How many paid days can I be ill each year?",
+   "answer": "You can use up to 25 paid sick days each year, available from your first day of work, calculated on a rolling 12-month period. [1]",
+   "seconds": 22.7,
+   "evidence_found": true,
+   "refused": false,
+   "right": true
+  },
+  {
+   "question": "How early should I tell my boss about a planned vacation?",
+   "answer": "You should discuss any pre-planned time off with your manager as soon as possible to ensure proper coverage, then enter the time in Workday (you will have access once you get started with us). [2]",
+   "seconds": 29.2,
+   "evidence_found": true,
+   "refused": false,
+   "right": false
+  },
+  {
+   "question": "How far back can I correct a mistake in my logged vacation?",
+   "answer": "I couldn't find that in the handbook.",
+   "seconds": 9.7,
+   "evidence_found": true,
+   "refused": true,
+   "right": false
+  },
+  {
+   "question": "We just had a baby. How long can I be away with pay?",
+   "answer": "[1] You can be away with pay for 16 weeks, which must be used prior to the child's first birthday, the first anniversary of the adoption, the first anniversary of the foster placement, or the first anniversary of the birth (for surrogacy).",
+   "seconds": 32.4,
+   "evidence_found": true,
+   "refused": false,
+   "right": true
+  },
+  {
+   "question": "Do I need to answer work emails while on leave with my newborn?",
+   "answer": "[1] states that you are not required to log into any GitLab systems during your leave, including reviewing or approving compensation documents or responding to work-related emails.",
+   "seconds": 39.0,
+   "evidence_found": true,
+   "refused": false,
+   "right": true
+  },
+  {
+   "question": "What is the hotel budget for one night?",
+   "answer": "The hotel budget for one night is up to $300 USD (or equivalent local currency). [1]",
+   "seconds": 22.3,
+   "evidence_found": true,
+   "refused": false,
+   "right": true
+  },
+  {
+   "question": "How much can I spend on food each day of a business trip?",
+   "answer": "You can spend up to $120 USD (or local equivalent currency) per day on food during a business trip. [1]",
+   "seconds": 25.1,
+   "evidence_found": true,
+   "refused": false,
+   "right": true
+  },
+  {
+   "question": "If I sleep at a friend's place on a work trip, can I buy them a thank-you present?",
+   "answer": "[1] Yes, you can buy a thank-you present for your host/hostess, but it must be an appropriate gift up to $50 and you need to attach the invoice to your expense submission.",
+   "seconds": 12.0,
+   "evidence_found": true,
+   "refused": false,
+   "right": true
+  },
+  {
+   "question": "I rented a car for work. Do I claim petrol or distance driven?",
+   "answer": "[1] states that Team Members can claim gas expenses but not mileage, when renting a car.",
+   "seconds": 27.4,
+   "evidence_found": true,
+   "refused": false,
+   "right": true
+  },
+  {
+   "question": "How generous a tip will the company pay back?",
+   "answer": "The company will pay back tips up to 20% of the total bill, as long as they are detailed in the description box. [1]",
+   "seconds": 32.4,
+   "evidence_found": true,
+   "refused": false,
+   "right": true
+  },
+  {
+   "question": "I paid part of a monitor with a gift voucher. What amount do I get back?",
+   "answer": "I couldn't find that in the handbook.",
+   "seconds": 44.4,
+   "evidence_found": true,
+   "refused": true,
+   "right": false
+  },
+  {
+   "question": "What is the most I can be reimbursed in one month?",
+   "answer": "The most you can be reimbursed in one month is $20K USD for Team Members whose positions require more spend, such as Field Marketing. For E-Group members, the maximum monthly limit to be reimbursed is $20K USD before additional approvals are required. [1]",
+   "seconds": 56.6,
+   "evidence_found": true,
+   "refused": false,
+   "right": false
+  },
+  {
+   "question": "Can I claim my home broadband while I am on leave?",
+   "answer": "I couldn't find that in the handbook.",
+   "seconds": 19.6,
+   "evidence_found": false,
+   "refused": true,
+   "right": false
+  },
+  {
+   "question": "When is the deadline for handing in my expenses?",
+   "answer": "[1] states that for GitLab Inc, GitLab Federal, etc., expenses should be submitted at least one week before your departure date. [2] specifies that for GitLab France S.A.S and GitLab BV Finland, expenses must be submitted and approved by the Accounts Payable team on or before the 3rd of each month to ensure inclusion in the current month's payroll.",
+   "seconds": 66.2,
+   "evidence_found": false,
+   "refused": false,
+   "right": false
+  },
+  {
+   "question": "Do Americans need proof of purchase for small buys?",
+   "answer": "I couldn't find that in the handbook.",
+   "seconds": 23.2,
+   "evidence_found": false,
+   "refused": true,
+   "right": false
+  },
+  {
+   "question": "Can I erase my computer myself on my last day?",
+   "answer": "No, you should not erase your own laptop; it must be done by an IT Ops team member. [1]",
+   "seconds": 15.7,
+   "evidence_found": true,
+   "refused": false,
+   "right": true
+  },
+  {
+   "question": "What time do I lose system access on my final day?",
+   "answer": "Your access will be deactivated on your last day at 4pm (local time) on Monday-Friday [1].",
+   "seconds": 25.0,
+   "evidence_found": true,
+   "refused": false,
+   "right": true
+  },
+  {
+   "question": "How long should I wait to trade company shares after quitting?",
+   "answer": "You should wait at least 90 days after your employment ends to trade company shares. [1]",
+   "seconds": 31.2,
+   "evidence_found": true,
+   "refused": false,
+   "right": true
+  },
+  {
+   "question": "When do I get my last sales commission?",
+   "answer": "Your last sales commission will be paid in the next month's commission payroll cycle based on your location, directly deposited, after your last working day. [1]",
+   "seconds": 28.0,
+   "evidence_found": true,
+   "refused": false,
+   "right": true
+  },
+  {
+   "question": "How long must I live in my main location each year?",
+   "answer": "Team members must reside in their primary location for at least 183 days (consecutive or not) within a calendar year. [1]",
+   "seconds": 61.5,
+   "evidence_found": true,
+   "refused": false,
+   "right": true
+  },
+  {
+   "question": "Who has to agree before I move to another country?",
+   "answer": "[1] states that if you are moving to a different country, you need to discuss the proposed move with your manager and seek business approval before submitting a formal relocation request.",
+   "seconds": 49.5,
+   "evidence_found": false,
+   "refused": false,
+   "right": false
+  },
+  {
+   "question": "What pay rise comes with moving up a level?",
+   "answer": "I couldn't find that in the handbook.",
+   "seconds": 39.2,
+   "evidence_found": false,
+   "refused": true,
+   "right": false
+  },
+  {
+   "question": "Will I earn more if I switch teams at the same grade?",
+   "answer": "[1] For a lateral transfer (same grade but different job family or territory), typically no increase is expected.",
+   "seconds": 27.5,
+   "evidence_found": true,
+   "refused": false,
+   "right": true
+  },
+  {
+   "question": "What is the yearly budget for courses and training?",
+   "answer": "I couldn't find that in the handbook.",
+   "seconds": 33.3,
+   "evidence_found": false,
+   "refused": true,
+   "right": false
+  },
+  {
+   "question": "Who signs off a 3,000 dollar course?",
+   "answer": "I couldn't find that in the handbook.",
+   "seconds": 0.0,
+   "evidence_found": false,
+   "refused": true,
+   "right": false
+  },
+  {
+   "question": "How long do I need to have worked here to be a newcomer's buddy?",
+   "answer": "You need to have worked at GitLab for 3+ months to be a newcomer's buddy. [4]",
+   "seconds": 69.5,
+   "evidence_found": true,
+   "refused": false,
+   "right": true
+  },
+  {
+   "question": "What present do I get after one year at the company?",
+   "answer": "After one year at the company, you get a custom GitLab Tech-Caddy as a gift. [2]",
+   "seconds": 27.1,
+   "evidence_found": true,
+   "refused": false,
+   "right": true
+  },
+  {
+   "question": "How long does a stint in another team usually last?",
+   "answer": "[1] states that a stint in another team location, whether temporary or long-term, should not exceed 183 days (approximately 6 months) per calendar year.",
+   "seconds": 28.1,
+   "evidence_found": false,
+   "refused": false,
+   "right": false
+  },
+  {
+   "question": "On which day of the week are suppliers paid?",
+   "answer": "Payments to suppliers are issued by Virtual Card during the weekly payment run, which occurs on Mondays. [3]",
+   "seconds": 19.0,
+   "evidence_found": true,
+   "refused": false,
+   "right": false
+  },
+  {
+   "question": "How far ahead should we begin renewing a supplier contract?",
+   "answer": "At least 90 days ahead of the renewal date. [1]",
+   "seconds": 21.6,
+   "evidence_found": true,
+   "refused": false,
+   "right": true
+  },
+  {
+   "question": "What is the yearly cap for software that only I use?",
+   "answer": "[1] states that the annual expenditure on Individual Use software should not surpass $5,000.",
+   "seconds": 12.6,
+   "evidence_found": true,
+   "refused": false,
+   "right": true
+  },
+  {
+   "question": "How soon must I upload a receipt for my company card?",
+   "answer": "[1] states that receipts must be uploaded into Navan within 30 days of the transaction date.",
+   "seconds": 24.2,
+   "evidence_found": true,
+   "refused": false,
+   "right": true
+  },
+  {
+   "question": "How long is the trial period for new hires?",
+   "answer": "I couldn't find that in the handbook.",
+   "seconds": 33.2,
+   "evidence_found": true,
+   "refused": true,
+   "right": false
+  },
+  {
+   "question": "Who won the 2022 football world cup?",
+   "answer": "I couldn't find that in the handbook.",
+   "seconds": 0.0,
+   "right": true
+  },
+  {
+   "question": "How do I bake sourdough bread?",
+   "answer": "I couldn't find that in the handbook.",
+   "seconds": 0.0,
+   "right": true
+  },
+  {
+   "question": "What is the wifi password in the Mumbai office?",
+   "answer": "I couldn't find that in the handbook.",
+   "seconds": 0.0,
+   "right": true
+  },
+  {
+   "question": "What is the capital of Mongolia?",
+   "answer": "I couldn't find that in the handbook.",
+   "seconds": 0.0,
+   "right": true
+  },
+  {
+   "question": "How many wheels does the company shuttle bus have?",
+   "answer": "I couldn't find that in the handbook.",
+   "seconds": 0.0,
+   "right": true
+  },
+  {
+   "question": "Which gym chain gives staff free membership in Delhi?",
+   "answer": "I couldn't find that in the handbook.",
+   "seconds": 0.0,
+   "right": true
+  },
+  {
+   "question": "What is the boiling point of nitrogen?",
+   "answer": "I couldn't find that in the handbook.",
+   "seconds": 0.0,
+   "right": true
+  },
+  {
+   "question": "What does the canteen serve on Fridays?",
+   "answer": "I couldn't find that in the handbook.",
+   "seconds": 0.0,
+   "right": true
+  },
+  {
+   "question": "How do I solve a quadratic equation?",
+   "answer": "I couldn't find that in the handbook.",
+   "seconds": 0.0,
+   "right": true
+  },
+  {
+   "question": "What colour should my school uniform be?",
+   "answer": "I couldn't find that in the handbook.",
+   "seconds": 0.0,
+   "right": true
+  }
+ ]
+}

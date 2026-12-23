@@ -12,3 +12,5 @@ Six projects, one skill each. They connect: logs from the first apps feed the la
 | 6 | [Safe database chat](06-safe-db-chat) | Guardrails | Working locally, not deployed yet |
 
 `docs/roadmap.html` explains every project and skill in plain words, with flowcharts and starting prompts.
+
+[docs/Six_AI_Projects.pptx](docs/Six_AI_Projects.pptx) presents all six with results, and [docs/deploy.md](docs/deploy.md) explains how to put them online.
