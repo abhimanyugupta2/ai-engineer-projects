@@ -1,51 +1,46 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Staff approvals</title><meta name="description" content="Staff approve or decline the calls that the loan assistant wants to book.">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<title>The loan counter, bank's side</title><meta name="description" content="Staff approve or decline the calls that the loan assistant wants to book.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@80..125,400..900&family=Courier+Prime:wght@400;700&display=swap">
 <style>
-:root{color-scheme:light;--ink:#062b2a;--field:#00756f;--on:#ffffff;--act:#ff6a3d;--acton:#2b0d02;--tint:#e9f6f4;--line:#a9cfca}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(5vw,18px)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;font-weight:600}.top a{padding-block:10px}
-a{color:inherit;text-underline-offset:3px}h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,5vw,56px);font-weight:800}h2{font-size:clamp(27px,3.4vw,38px);font-weight:800}h3{font-size:19px;letter-spacing:0;line-height:1.3}
-p{margin:0;text-wrap:pretty}.hero{background:var(--field);color:var(--on);padding-bottom:clamp(36px,6vw,72px)}
-.split{display:grid;gap:clamp(28px,4vw,64px);padding-top:clamp(12px,3vw,40px)}@media(min-width:900px){.split{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
-.lead{font-size:19px;margin-top:16px;max-width:34em}
-label{display:block;font-weight:600;margin-bottom:6px}
-input,select,textarea{width:100%;min-height:52px;padding:12px 16px;border:0;border-radius:12px;font:inherit;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
-button{min-height:48px;padding:0 22px;border:0;border-radius:12px;font:700 17px Figtree,system-ui,sans-serif;cursor:pointer;background:var(--act);color:var(--acton)}
-button:hover{filter:brightness(1.08)}button:disabled{opacity:.55;cursor:default}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips button{min-height:44px;padding:8px 16px;border-radius:22px;font-weight:500;font-size:15px;text-align:left;background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
-:focus-visible{outline:3px solid var(--act);outline-offset:3px}
-.sheet{background:#fff;color:var(--ink);border-radius:16px;padding:clamp(20px,3vw,32px);box-shadow:0 18px 40px -18px rgb(0 0 0/.45)}
-.small{font-size:14.5px}.band{padding-block:clamp(44px,7vw,88px)}.tint{background:var(--tint)}
-.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:22px}.steps li{position:relative;padding-left:34px}
-.steps li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--act)}
-.steps li:not(:last-child)::after{content:"";position:absolute;left:6.5px;top:21px;bottom:-27px;width:3px;background:var(--act)}
-@media(min-width:900px){.steps{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:28px}.steps li{padding:34px 0 0}.steps li:not(:last-child)::after{left:16px;top:11.5px;bottom:auto;right:-28px;width:auto;height:3px}}
-.bars{display:grid;gap:14px;margin-top:28px}.bars div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.2em;gap:14px;align-items:center}
-.bars i{display:block;height:26px;border-radius:0 6px 6px 0;background:var(--line)}.bars .hi i{background:var(--act)}.bars b{text-align:right;font-variant-numeric:tabular-nums}
-@media(max-width:560px){.bars div{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.bars i{grid-row:2;grid-column:1/-1;height:18px}}
-.two{display:grid;gap:36px}@media(min-width:900px){.two{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:72px}}
-footer{background:var(--ink);color:#fff;padding-block:36px;font-size:15px}footer p+p{margin-top:10px}
-@media(prefers-reduced-motion:no-preference){.move{transition:all .5s cubic-bezier(.2,.8,.2,1)}}
-#form{display:flex;gap:10px;flex-wrap:wrap;max-width:560px;margin-top:24px}#form input{flex:1 1 220px}.card{padding:22px 0;border-bottom:1.5px solid var(--line);display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between}.card p{flex:1 1 320px}
-.card b{font-size:21px;display:block}.no{background:var(--tint);color:var(--ink)}.do{display:flex;gap:10px}main{min-height:38vh}#done h2{font-size:26px;margin:44px 0 4px}#done p{padding:12px 0;border-bottom:1.5px solid var(--line)}
+:root{color-scheme:light;--wall:#ffe9ca;--counter:#f79238;--lit:#ffa955;--blot:#6b1a2a;--brass:#e8b04a;--paper:#fffbf1;--ink:#3b1208;--wine:#5a1521;--sh:rgb(96 30 0/.32);--type:"Courier Prime","Courier New",monospace;--sans:Archivo,"Arial Narrow",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:var(--counter);color:var(--ink);font:17px/1.45 var(--sans);overflow-x:clip}
+h1,h2,p,dl,dd{margin:0}a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}.in{max-width:1180px;margin-inline:auto;padding-inline:clamp(14px,3vw,32px)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ink)!important;border-radius:4px}
+.wall{background:var(--wall);box-shadow:0 8px 0 #c4632a,0 18px 0 var(--sh);position:relative}.wall .in{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;justify-content:space-between;padding-block:14px}
+h1{font:900 clamp(28px,3.4vw,44px)/1 var(--sans);font-stretch:112%;letter-spacing:-.025em;color:var(--wine);text-shadow:1px 1px 0 #f3b468,2px 2px 0 #f3b468,3px 3px 0 #f3b468}nav{display:flex;gap:20px;font-weight:650}nav a{display:inline-flex;align-items:center;min-height:44px}
+main{background:linear-gradient(108deg,transparent 18%,var(--lit) 18% 36%,transparent 36% 39%,var(--lit) 39% 54%,transparent 54%);padding-block:46px 60px;min-height:64vh}
+.desk{position:relative;background:var(--blot);color:var(--wall);border-radius:6px;box-shadow:inset 5px 6px 0 #8c2c3d,9px 11px 0 var(--sh);padding:clamp(22px,4vw,40px)}.desk i{position:absolute;width:30px;height:30px;background:var(--brass);clip-path:polygon(0 0,100% 0,0 100%)}
+#form{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;max-width:560px}label{font-weight:700;width:100%}input{flex:1 1 200px;min-height:50px;border:0;border-radius:0;padding:8px 14px;font:18px var(--type);background:#fff0b0;color:var(--ink);box-shadow:3px 4px 0 #3f0a16}
+button{font:750 17px/1.15 var(--sans);cursor:pointer;border:0;color:inherit;background:none}.key{min-height:50px;padding:6px 18px;background:#ffd552;color:var(--ink);box-shadow:3px 4px 0 #3f0a16}.key:hover{background:#ffe07d}#note{margin-top:18px;font-weight:700;font-size:19px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:26px;margin-top:18px}#list:empty{display:none}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) 106px;gap:16px}.sheet{position:relative;background:var(--paper);color:var(--ink);padding:14px 18px 18px;font:16px/1.36 var(--type);box-shadow:5px 6px 0 #3f0a16;rotate:-.8deg;min-height:270px;overflow:hidden}.sheet h2{font:700 18px/1.2 var(--type);border-bottom:2px solid;padding-bottom:6px;margin-bottom:8px}
+dl{display:grid;grid-template-columns:4em 1fr;gap:3px 6px}dt{color:#6d4a37}dd{font-weight:700;overflow-wrap:anywhere}.stamps{display:grid;align-content:start;gap:6px}.st{padding:0;min-height:120px;font-weight:800}.st svg{width:98px;display:block;margin:auto;overflow:visible}.st .up{transition:transform .2s cubic-bezier(.3,1.6,.5,1)}.st:hover:enabled .up{transform:translateY(-9px) rotate(-3deg)}.st:disabled{opacity:.6;cursor:default}.yes{color:#d6f5c8}.yes svg{color:#17603f}.nope{color:#ffd3c8}.nope svg{color:#b3201b}
+.mark{position:absolute;left:50%;bottom:22px;margin-left:-104px;width:208px;rotate:-7deg;mix-blend-mode:multiply;animation:hit .16s ease-in}@keyframes hit{from{transform:scale(1.7);opacity:0}}
+.log{display:grid;gap:26px;margin-top:34px}@media(min-width:800px){.log{grid-template-columns:1fr 1fr;align-items:start}}.log:empty{display:none}.log section{background:var(--paper);box-shadow:6px 8px 0 var(--sh);padding:18px 20px}.log h2{font-size:22px;font-weight:850;line-height:1.15;margin-bottom:8px}.log p{font:16px/1.4 var(--type);padding:8px 0;border-top:2px solid #e2d3b8;overflow-wrap:anywhere}
+footer{background:var(--wall);padding-block:26px;font-size:16px}footer p+p{margin-top:8px}@media(max-width:719px){.sheet{padding-inline:12px}.ask{grid-template-columns:minmax(0,1fr) 92px;gap:10px}.st svg{width:86px}.mark{width:170px;margin-left:-85px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header class="hero"><div class="wrap"><nav class="top"><span>Loan follow-up agent, staff page</span><a href="https://github.com/abhimanyugupta2/ai-engineer-projects/tree/main/02-loan-agent">See the code</a></nav>
-<h1 style="padding-top:20px">Calls waiting for your yes</h1><p class="lead">The assistant can only ask. Nothing is booked until you approve it here.</p><form id="form"><input id="key" type="password" aria-label="Staff key" placeholder="Staff key" autocomplete="off" required><button>Open requests</button></form>
-</div></header>
-<main><section class="wrap" style="padding-block:32px"><p id="note" role="status">Enter the staff key to see requests.</p><div id="list"></div><div id="done"></div></section></main>
-<footer><div class="wrap"><p>Not a real lender: every customer and loan here is invented. Messages go to an outside AI service, so don't enter personal details. The assistant can be wrong.</p><p>One of <a href="https://github.com/abhimanyugupta2/ai-engineer-projects">six AI engineering projects</a>.</p></div></footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="tin" viewBox="0 0 104 46"><path d="M10 18L98 24 104 40 92 46 14 44Z" fill="#2b0409" opacity=".6"/><rect x="2" y="8" width="96" height="32" rx="6" fill="#f3cf94"/><path d="M2 26h96v8q0 6-6 6H8q-6 0-6-6Z" fill="#c98f3c"/><rect x="9" y="11" width="82" height="17" rx="3" fill="currentColor"/></symbol>
+<symbol id="stamp" viewBox="0 0 104 124"><path d="M42 34Q46 58 34 74H70Q58 58 62 34Z" fill="#8d4a1f"/><path d="M54 34h8Q58 58 70 74H56Q50 54 54 34Z" fill="#5f2c0e"/><ellipse cx="52" cy="22" rx="24" ry="20" fill="currentColor"/><path d="M56 3Q77 8 76 24T54 42Q70 28 56 3Z" fill="#200" opacity=".3"/><ellipse cx="43" cy="14" rx="9" ry="5" fill="#fff" opacity=".55" transform="rotate(-20 43 14)"/><path d="M18 72H86L95 88H9Z" fill="#d08a4c"/><path d="M9 88H95V108Q95 111 92 111H12Q9 111 9 108Z" fill="#a35f28"/><path d="M76 88H95V108Q95 111 92 111H74Z" fill="#7a4015"/><path d="M12 111H92V118H12Z" fill="currentColor"/></symbol></defs></svg>
+<header class="wall"><div class="in"><h1>The bank's side</h1><nav><a href="./">Customer's side</a><a href="https://github.com/abhimanyugupta2/ai-engineer-projects/tree/main/02-loan-agent">See the code</a></nav></div></header>
+<main><div class="in"><section class="desk"><i style="left:0;top:0"></i><i style="right:0;top:0;rotate:90deg"></i><i style="right:0;bottom:0;rotate:180deg"></i><i style="left:0;bottom:0;rotate:270deg"></i>
+<p>The AI can only ask. No call is booked until someone here stamps it.</p><form id="form"><label for="key">Staff key</label><input id="key" type="password" autocomplete="off" required><button class="key">Open requests</button></form>
+<p id="note" role="status">Enter the staff key to see requests.</p><div id="list"></div></section><div id="done" class="log"></div></div></main>
+<footer><div class="in"><p>Not a real lender: every customer and loan here is invented, and nobody will really phone. Messages go to an outside AI service, so don't enter personal details. The assistant can be wrong.</p><p>One of <a href="https://github.com/abhimanyugupta2/ai-engineer-projects">six AI engineering projects</a>.</p></div></footer>
 <script>
-const $=id=>document.getElementById(id);let key='',busy=false;
-async function api(path,body){const r=await fetch(path,{method:body?'POST':'GET',headers:{'X-Staff-Key':key,'Content-Type':'application/json'},body:body&&JSON.stringify(body)}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.detail||'Something went wrong.');return d}
-const el=(t,s,c)=>{const e=document.createElement(t);e.textContent=s;if(c)e.className=c;return e};
-async function load(){if(!key||busy)return;try{const [all,d]=await Promise.all([api('api/staff/requests'),api('api/staff/done')]);if(busy)return;
-$('done').replaceChildren(...[['Customers who asked for a person',d.handovers.map(h=>`Customer ${h.customer}: ${h.reason}`)],['Booked calls',d.callbacks.map(c=>`${c.slot.replace('T',' at ')}: customer ${c.customer}. ${c.reason}`)]].flatMap(([t,x])=>x.length?[el('h2',t),...x.map(y=>el('p',y))]:[]));
-$('note').textContent=all.length?`${all.length} waiting`:'Nothing is waiting.';$('list').replaceChildren(...all.map(r=>{const c=el('div','','card'),act=el('div','','do');for(const q of r.requests){const p=el('p','');p.append(el('b',`${q.day} at ${q.at}`),`Customer ${r.customer}. Reason: ${q.reason}`);c.append(p)}
-for(const [label,ok] of [['Approve',true],['Decline',false]]){const b=el('button',label,ok?'':'no');b.onclick=async()=>{busy=true;c.querySelectorAll('button').forEach(x=>x.disabled=true);$('note').textContent='Saving…';let m='';try{await api('api/staff/requests/'+r.session,{approve:ok})}catch(e){m=e.message}busy=false;await load();if(m)$('note').textContent=m};act.append(b)}c.append(act);return c}))}catch(e){$('note').textContent=e.message;$('list').replaceChildren();$('done').replaceChildren()}}
-$('form').onsubmit=e=>{e.preventDefault();key=$('key').value;load()};setInterval(load,4000);
+const $=id=>document.getElementById(id);let key='',busy=false,shown='';
+async function api(path,body){const r=await fetch(path,{method:body?'POST':'GET',headers:{'X-Staff-Key':key,'Content-Type':'application/json'},body:body&&JSON.stringify(body)}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Something went wrong.');return d}
+const el=(t,s,c)=>{const e=document.createElement(t);if(s!=null)e.textContent=s;if(c)e.className=c;return e};
+const day=d=>{const t=new Date(d+'T00:00');return isNaN(t)?String(d):t.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})};
+function ask(r){const c=el('div',null,'ask'),s=el('div',null,'sheet'),dl=el('dl'),st=el('div',null,'stamps');s.append(el('h2','May I book this call?'),dl);
+for(const [k,v] of [['Who','customer '+r.customer],...r.requests.flatMap(q=>[['When',`${day(q.day)}, ${q.at}`],['About',q.reason]]),['From','the AI']])dl.append(el('dt',k),el('dd',v));
+for(const [label,ok] of [['Approve',true],['Decline',false]]){const b=el('button',null,'st '+(ok?'yes':'nope'));b.type='button';b.innerHTML='<svg viewBox="0 0 104 124" aria-hidden="true"><use href="#tin" y="82" width="104" height="46"/><use class="up" href="#stamp" width="104" height="112" y="-6"/></svg>';b.append(label);
+b.onclick=async()=>{busy=true;c.querySelectorAll('button').forEach(x=>x.disabled=true);s.insertAdjacentHTML('beforeend',`<svg class="mark" viewBox="0 0 220 84" aria-hidden="true" style="color:${ok?'#17603f':'#b3201b'}"><rect x="6" y="6" width="208" height="72" rx="8" fill="none" stroke="currentColor" stroke-width="7"/><text x="110" y="56" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="Archivo,Arial" font-weight="900" font-size="38" fill="currentColor">${ok?'APPROVED':'DECLINED'}</text></svg>`);
+$('note').textContent='Stamped. The AI is writing to the customer…';let m='';try{await api('api/staff/requests/'+r.session,{approve:ok})}catch(e){m=e.message}busy=false;shown='';await load();if(m)$('note').textContent=m};st.append(b)}c.append(s,st);return c}
+async function load(){if(!key||busy||document.hidden)return;try{const [all,d]=await Promise.all([api('api/staff/requests'),api('api/staff/done')]);if(busy)return;const now=JSON.stringify([all,d]);if(now===shown)return;shown=now;     // redraw only when something changed, so the focus stays
+$('done').replaceChildren(...[['Customers who asked for a person',d.handovers.map(h=>`Customer ${h.customer}: ${h.reason}`)],['Booked calls',d.callbacks.map(c=>`${c.slot.replace('T',' at ')}: customer ${c.customer}. ${c.reason}`)]].flatMap(([t,x])=>{if(!x.length)return [];const s=el('section');s.append(el('h2',t),...x.map(y=>el('p',y)));return [s]}));
+$('note').textContent=all.length?`${all.length} waiting for your stamp`:'Nothing is waiting.';$('list').replaceChildren(...all.map(ask))}catch(e){shown='';$('note').textContent=e.message;$('list').replaceChildren();$('done').replaceChildren()}}
+$('form').onsubmit=e=>{e.preventDefault();key=$('key').value;shown='';load()};setInterval(load,4000);
 </script></body></html>

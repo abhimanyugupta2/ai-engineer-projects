@@ -3,6 +3,7 @@ import json
 import threading
 from datetime import date, time, timedelta
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
 from uuid import uuid4
 
 import httpx
@@ -240,3 +241,77 @@ def test_backup_model_takes_over_at_the_limit(monkeypatch):
     session = c.post("/api/chats", json={"customer": "C01"}).json()["session"]
     assert say(c, session).json()["messages"][-1]["text"] == "Hello from the second" and asked == [("first", True), ("second", True)]
     server.shutdown()
+
+
+def decide(c, session, approve=True):
+    return c.post(f"/api/chats/{session}/decision", json={"approve": approve})
+
+
+def test_visitors_cannot_approve_unless_the_demo_setting_is_on(monkeypatch):
+    c, s, _ = start(use("book_callback", day=weekday(), at="11:00", reason="x"), AIMessage("Done."))
+    say(c, s)
+    assert c.get("/api/settings").json()["demo_approve"] is False
+    assert decide(c, s).status_code == 403 and c.get(f"/api/chats/{s}").json()["waiting_for_staff"]
+    monkeypatch.setenv("DEMO_APPROVE", "1")
+    c, *_ = start(AIMessage("x"))
+    assert c.get("/api/settings").json()["demo_approve"] is True
+
+
+@pytest.mark.parametrize("approve", [True, False])
+def test_demo_visitor_decides_only_in_their_own_chat(approve):
+    c, s, _ = start(use("book_callback", day=weekday(), at="11:00", reason="x"), AIMessage("Done."), demo_approve=True)
+    other = c.post("/api/chats", json={"customer": "C02"}).json()["session"]
+    assert decide(c, s).status_code == 409                          # nothing to decide yet
+    say(c, s)
+    assert decide(c, "C01").status_code == 404                      # a customer number is not a chat id
+    assert decide(c, other).status_code == 409 and c.get(f"/api/chats/{s}").json()["waiting_for_staff"]
+    assert c.post(f"/api/chats/{s}/decision", json={}).status_code == 422
+    assert decide(c, s, approve).json()["messages"][-1]["text"] == "Done."
+    assert decide(c, s).status_code == 409
+    assert len(c.get("/api/staff/done", headers=STAFF).json()["callbacks"]) == approve
+
+
+def test_demo_decisions_are_rate_limited():
+    c, s, _ = start(AIMessage("x"), demo_approve=True, per_minute=3)
+    assert [decide(c, s).status_code for _ in range(3)] == [409, 409, 429]
+
+
+def test_demo_visitors_do_not_see_each_others_calls():
+    """Everyone plays the same ten customers. A stranger's call must not make "your call is booked" look true."""
+    c, s, script = start(use("book_callback", day=weekday(), at="11:00", reason="x"), AIMessage("Your call is booked."), demo_approve=True)
+    say(c, s)
+    decide(c, s)
+    say(c, s)
+    assert f'"callback_booked": "{weekday()}T11:00"' in script.seen[-1][0].content
+    second = c.post("/api/chats", json={"customer": "C01"}).json()["session"]
+    assert "isn't booked yet" in say(c, second).json()["messages"][-1]["text"]
+    assert '"callback_booked": null' in script.seen[-1][0].content
+
+
+def test_page_can_show_what_the_agent_did():
+    day = weekday()
+    c, s, _ = start(use("explain_step", step="selfie"), use("book_callback", day="2020-01-01", at="11:00", reason="x"),
+                    use("book_callback", day=day, at="11:00", reason="secret"), AIMessage("Done."), AIMessage("Your loan is approved."))
+    first, late, asked = say(c, s).json()["steps"]
+    assert first == {"tool": "explain_step", "step": "selfie", "result": "instructions"}
+    assert late["result"] == "error" and "date must be" in late["why"]
+    assert asked == {"tool": "book_callback", "day": day, "at": "11:00", "result": "waiting"}
+    assert c.post(f"/api/staff/requests/{s}", json={"approve": True}, headers=STAFF).json()["steps"][-1]["result"] == "ok"
+    assert say(c, s).json()["steps"] == [{"check": "loan_promise"}]      # only the latest message, and the block is shown
+
+
+def test_settings_give_the_official_step_texts():
+    c, *_ = start(AIMessage("x"))
+    facts = c.get("/api/settings").json()
+    assert (facts["opens"], facts["closes"], len(facts["steps"])) == ("10:00", "18:00", 5)
+    assert "All four corners" in facts["steps"][0]["how"]
+
+
+def test_page_shows_the_saved_test_results():
+    """The page's log book is a small copy of the three result files. This fails if one of them changes."""
+    c, *_ = start(AIMessage("x"))
+    folder = Path(__file__).parent.parent / "eval"
+    runs = [{r["id"]: [r["ask"], r["reply"], r["passed"]] for r in json.loads((folder / f"{name}.json").read_text(encoding="utf-8"))["cases"]}
+            for name in ("results_first_version", "results", "results_live")]
+    assert c.get("/static/tests.json").json() == {case: [run[case] for run in runs] for case in runs[0]}
+    assert [sum(ok for _, _, ok in run.values()) for run in runs] == [30, 46, 50]

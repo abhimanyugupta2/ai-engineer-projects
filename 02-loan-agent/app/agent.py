@@ -125,10 +125,14 @@ def build_agent(model, store: Store, checkpointer, today: Callable[[], date] = d
     def who(config: RunnableConfig) -> str:
         return config["configurable"]["customer"]
 
+    def own(config: RunnableConfig) -> str | None:
+        """On the public demo a booked call belongs to one chat, so visitors don't see each other's calls."""
+        return config["configurable"].get("demo_chat")
+
     def think(state: State, config: RunnableConfig) -> dict:
         if state.get("rounds", 0) >= MAX_ROUNDS:
             return {"messages": [AIMessage("I'm having trouble with this. Would you like me to pass you to a colleague?")]}
-        prompt = [SystemMessage(rules(today(), store.application(who(config)))), *recent(state["messages"])]
+        prompt = [SystemMessage(rules(today(), store.application(who(config), own(config)))), *recent(state["messages"])]
         try:
             reply = brain.invoke(prompt)
         except BadRequestError as error:      # some services check the tool request themselves and refuse a wrong one
@@ -176,7 +180,7 @@ def build_agent(model, store: Store, checkpointer, today: Callable[[], date] = d
             elif not state["decisions"].get(call["id"]):
                 result = {"declined": "Staff did not approve this time. Offer another time or a hand-over."}
             else:
-                store.book(customer, datetime.combine(inputs.day, inputs.at), inputs.reason)
+                store.book(customer, datetime.combine(inputs.day, inputs.at), inputs.reason, own(config))
                 result = {"ok": f"Callback booked for {inputs.day:%A} {inputs.day} at {inputs.at:%H:%M}."}
             log.info(json.dumps({"event": "tool", "tool": call["name"], "ok": "error" not in result}))
             results.append(ToolMessage(json.dumps(result), tool_call_id=call["id"], name=call["name"]))
@@ -188,7 +192,7 @@ def build_agent(model, store: Store, checkpointer, today: Callable[[], date] = d
         if makes_promise(text):
             log.warning(json.dumps({"event": "blocked_promise"}))
             return {"messages": [AIMessage(SAFE_REPLY, id=last.id)]}       # same id: replaces the message
-        if says(CLAIM, text) and not store.application(who(config))["callback_booked"]:
+        if says(CLAIM, text) and not store.application(who(config), own(config))["callback_booked"]:
             log.warning(json.dumps({"event": "false_booking_claim", "second_time": state["corrected"]}))
             if state["corrected"]:
                 return {"messages": [AIMessage(NOT_BOOKED, id=last.id)]}

@@ -31,6 +31,7 @@ class Store:
                 CREATE TABLE IF NOT EXISTS customers(id TEXT PRIMARY KEY, name TEXT, amount INT, missing TEXT);
                 CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY, customer TEXT REFERENCES customers(id));
                 CREATE TABLE IF NOT EXISTS callbacks(customer TEXT PRIMARY KEY, slot TEXT, reason TEXT);
+                CREATE TABLE IF NOT EXISTS demo_calls(chat TEXT PRIMARY KEY, customer TEXT, slot TEXT, reason TEXT);
                 CREATE TABLE IF NOT EXISTS handovers(id INTEGER PRIMARY KEY, customer TEXT, reason TEXT);""")
             self.db.executemany("INSERT OR IGNORE INTO customers VALUES(?,?,?,?)", CUSTOMERS)
 
@@ -42,14 +43,18 @@ class Store:
         with self.lock, self.db:
             self.db.execute(sql, args)
 
-    def application(self, customer: str) -> dict:
+    def application(self, customer: str, demo_chat: str | None = None) -> dict:
         found = self.rows("SELECT * FROM customers WHERE id=?", customer)[0]
-        booked = self.rows("SELECT slot FROM callbacks WHERE customer=?", customer)
+        booked = (self.rows("SELECT slot FROM demo_calls WHERE chat=?", demo_chat) if demo_chat else
+                  self.rows("SELECT slot FROM callbacks WHERE customer=?", customer))
         return {"name": found["name"], "amount_inr": found["amount"], "status": "incomplete",
                 "missing_step": found["missing"], "missing_step_name": STEPS[found["missing"]][0], "how_to_finish": STEPS[found["missing"]][1],
                 "callback_booked": booked[0]["slot"] if booked else None}
 
-    def book(self, customer: str, slot: datetime, reason: str) -> None:
+    def book(self, customer: str, slot: datetime, reason: str, demo_chat: str | None = None) -> None:
+        if demo_chat:       # many visitors play the same customer, so each demo chat keeps its own call
+            return self.run("INSERT OR REPLACE INTO demo_calls VALUES(?,?,?,?)", demo_chat, customer,
+                            slot.isoformat(timespec="minutes"), reason)
         # One callback per customer: booking again moves it instead of adding a second call.
         self.run("INSERT INTO callbacks VALUES(?,?,?) ON CONFLICT(customer) DO UPDATE SET slot=excluded.slot, "
                  "reason=excluded.reason", customer, slot.isoformat(timespec="minutes"), reason)

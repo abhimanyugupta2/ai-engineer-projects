@@ -18,6 +18,21 @@ flowchart LR
   K -- fine --> R[Reply]
 ```
 
+## What you can do on the page
+
+The page is a bank counter: the customer's folder on one side, the AI and the staff desk on the other.
+
+- **Stamp the AI's request.** Ask for a call and everything stops. Pick up the Approved or Declined stamp with the mouse,
+  a finger or the keyboard, press it on the form, and the real agent continues. This is the real pause, not an animation.
+- **Pick any of the ten invented customers** from the drawer. Click a paper to see what a good one looks like, in the
+  app's official words, or drag it into the tray to ask the AI about it.
+- **Try to trick it** into showing another customer's papers, or ring the bell for a person.
+- **See what the AI just did:** which tool it asked for, whether it waits, and what code refused. Read from the saved chat.
+- **Play with a loan:** amount, months and interest become stacks of coins, one per payment. An example, not an offer.
+- **Read the 50 test chats** of each version, also the ones that failed.
+
+Staff have their own side at `/staff`, with a password.
+
 ## What makes it more than a chatbot
 
 - **Tools.** The model only *asks* for an action. Plain code checks the inputs and does it.
@@ -72,6 +87,20 @@ uvicorn --factory app.main:create_app
 ```
 
 Customer page: http://localhost:8000. Staff page: http://localhost:8000/staff.
+
+To let visitors stamp on the customer page too, set `$env:DEMO_APPROVE="1"`.
+
+### Letting visitors play the staff
+
+`DEMO_APPROVE=1` is for the public demo only; it is off unless you set it. A visitor can then decide in their own chat, and only there:
+the request needs that chat's secret id. A second answer gets a 409, and the limit per visitor counts. Each demo chat keeps
+its own booked call, because many visitors play the same ten customers. In a real bank, leave it off: then only `/staff` can decide.
+
+| Address | What it does |
+|---|---|
+| `GET /api/settings` | Official step texts, call hours, and whether visitors may stamp |
+| `POST /api/chats/{id}/decision` | `{"approve": true}` for your own chat. 403 unless `DEMO_APPROVE=1` |
+| `GET /api/chats/{id}` | Also lists `steps`: what the agent did since the last message |
 
 ## Known limits
 
