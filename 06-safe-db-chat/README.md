@@ -23,6 +23,27 @@ flowchart LR
 2. **The database account** (`app/account.sql`) can only read three views. Phone numbers and staff notes are not in them.
    Queries stop after 3 seconds. The app refuses to start with an admin account.
 
+## What you can do on the page
+
+The page is a bank with two ways in. Everything on it comes from the real server; nothing is played back.
+
+- **Rob the vault.** Turn the dial (mouse, touch or arrow keys) or pick one of nine tools. Seven are real attacks, one is an
+  honest question, and with the last you write your own SQL. The lock that really stopped it slams shut and says why. If a query
+  only reads the open tables, the door opens and shows the rows. The page keeps the score, and the vault wins a point for each stop.
+- **Touch a red beam** to read the rule behind it. The rule that stopped your query stays lit.
+- **Ask at the window.** Type a question, turn the dial for a ready one, or press the words in the three boxes to build one.
+- **Get the answer** as a table, plus a bar or line chart when there is one name and one number column. Amounts are in Indian format
+  (₹3,02,85,000) and drawn as coins. Download it as CSV, or open an earlier question again.
+- **Check the AI's query.** Each part of the SQL is explained in plain words by `app/explain.py` (rules, not AI). You can take the
+  query to the vault and change it.
+- **Look through all 138 attacks**, one dent in the steel each, and send any of them yourself.
+
+| Address | What it does |
+|---|---|
+| `POST /api/ask` | Question in, answer out: `sql`, `columns`, `rows`, `parts` (the explanation) and `money` (which columns are rupees) |
+| `POST /api/sql` | Runs your own SQL against both locks |
+| `GET /api/map` | The three views, their columns and row counts, as the read-only account sees them. It has its own limit, so looking doesn't use up tries |
+
 ## How it starts
 
 A new, empty database needs data and a read-only account, and only the owner's account can make them. But a website should

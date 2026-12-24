@@ -14,6 +14,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
+from .explain import explain
 from .guard import TABLES, Blocked, check
 from .reader import check_reader
 
@@ -76,7 +77,7 @@ def answer(question: str, llm: LLM, database: str) -> dict:
             return {"sql": None, "message": "I can only answer questions that read the loan data."}
         try:
             safe = check(sql)
-            return {"sql": sql, "attempts": attempt, **run(database, safe)}
+            return {"sql": sql, "attempts": attempt, **run(database, safe), **explain(sql)}
         except Blocked as error:
             problem = (sql, str(error))
         except psycopg.errors.QueryCanceled:
@@ -86,18 +87,27 @@ def answer(question: str, llm: LLM, database: str) -> dict:
     return {"sql": sql, "message": f"I couldn't get a safe, working query for that. {problem[1]}"}
 
 
+def read_map(database: str) -> list[dict]:
+    """The views this account can read and their columns, as the database itself reports them. Nothing else is asked for."""
+    columns = run(database, """SELECT table_name, column_name, data_type FROM information_schema.columns
+        WHERE table_schema = 'chat' ORDER BY table_name, ordinal_position""")["rows"]
+    return [{"name": t, "rows": int(run(database, check(f"SELECT count(*) FROM {t}"))["rows"][0][0]),
+             "columns": [{"name": c, "type": kind} for view, c, kind in columns if view == t]} for t in TABLES]
+
+
 def create_app(database: str | None = None, llm: LLM | None = None, per_minute: int | None = None) -> FastAPI:
     database = database or os.environ["DATABASE_URL"]
     if not llm and os.getenv("LLM_BASE_URL"):
         llm = LLM(os.environ["LLM_BASE_URL"], os.environ["LLM_MODEL"], os.getenv("LLM_API_KEY", ""))
     limit = per_minute or int(os.getenv("RATE_LIMIT", "20"))
-    seen: dict[str, deque] = defaultdict(deque)
+    tries, looks = defaultdict(deque), defaultdict(deque)       # looking at the map must not use up a visitor's tries
+    known_map: list[dict] = []
     app = FastAPI(title="Safe database chat")
 
     check_reader(database)      # refuse to start with a powerful account
     hops = int(os.getenv("TRUST_PROXY") or 0)       # how many proxies in front of us add to x-forwarded-for
 
-    def limited(request: Request):
+    def count(request: Request, seen: dict[str, deque]):
         who = request.client.host if request.client else "unknown"
         if hops and request.headers.get("x-forwarded-for"):     # count from the end: visitors can fake the start
             who = request.headers["x-forwarded-for"].split(",")[-hops:][0].strip()
@@ -108,10 +118,13 @@ def create_app(database: str | None = None, llm: LLM | None = None, per_minute: 
             raise HTTPException(429, "Too many tries. Please wait a minute.")
         times.append(now)
 
+    def limited(request: Request):
+        count(request, tries)
+
     @app.post("/api/ask", dependencies=[Depends(limited)])
     async def ask(body: Question):
         if not llm:
-            raise HTTPException(503, "No AI is connected, so questions can't be answered right now. The \"Attack it\" tab still works.")
+            raise HTTPException(503, "No AI is connected, so questions can't be answered right now. You can still try to rob the vault.")
         start = time.perf_counter()
         try:
             result = await run_in_threadpool(answer, body.question, llm, database)
@@ -120,7 +133,7 @@ def create_app(database: str | None = None, llm: LLM | None = None, per_minute: 
             log.error(json.dumps({"event": "llm_error", "error": type(error).__name__, "status": status}))
             if status == 429:
                 raise HTTPException(503, "The free AI limit was reached. Please try again in a minute.") from error
-            raise HTTPException(503, "The AI is not answering right now. Please try again later. The \"Attack it\" tab still works.") from error
+            raise HTTPException(503, "The AI is not answering right now. Please try again later. You can still try to rob the vault.") from error
         except psycopg.Error as error:
             log.error(json.dumps({"event": "database_error", "error": type(error).__name__}))
             raise HTTPException(503, "The database is not available right now.") from error
@@ -142,6 +155,16 @@ def create_app(database: str | None = None, llm: LLM | None = None, per_minute: 
             raise HTTPException(503, "The database is not available right now.") from error
         log.info(json.dumps({"event": "sql", "blocked": bool(result["blocked"])}))
         return result
+
+    @app.get("/api/map")
+    def view_map(request: Request):
+        """What questions can be about. The data never changes while the app runs, so the database is asked only once."""
+        count(request, looks)
+        try:
+            known_map[:] = known_map or read_map(database)
+        except psycopg.Error as error:
+            raise HTTPException(503, "The database is not available right now.") from error
+        return {"views": known_map}
 
     @app.get("/health")
     def health(request: Request):
