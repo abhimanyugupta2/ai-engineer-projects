@@ -1,5 +1,7 @@
 # Project 1: Handbook search (RAG)
 
+**Live demo: https://handbook-search.onrender.com** (the first visit can take a minute). It has no AI model connected, so it shows the best passages instead of a written answer, in about 5 seconds.
+
 Ask a question in plain English and get an answer from a company handbook, with the page it came from.
 If the handbook doesn't say, the app says so. It searches 110 pages of GitLab's public handbook.
 

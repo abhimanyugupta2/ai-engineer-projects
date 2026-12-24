@@ -1,5 +1,7 @@
 # Project 3: Smart answer cache (LLMOps)
 
+**Live demo: https://answer-cache.onrender.com** (the first visit can take a minute). It shows whether two questions would share a saved answer. No AI service is connected.
+
 AI services charge for every question, even when somebody asked the same thing a minute ago. This sits between
 an app and the AI service, remembers answers, and reuses one when a new question means the same thing. An app
 starts using it by changing one address, because it speaks the same format as OpenAI's API.

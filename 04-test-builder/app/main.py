@@ -66,6 +66,9 @@ def create_app(embed=None, path: str | None = None, key: str | None = None) -> F
         with lock:
             empty = db.execute("SELECT count(*) FROM cases").fetchone()[0] == 0
         if empty and os.getenv("LOAD_SAMPLE", "1") == "1":
+            sample = [json.loads(x) for x in (HERE.parent / "sample" / "exam.jsonl").read_text().splitlines() if x.strip()]
+            with lock, db:
+                db.executemany("INSERT INTO cases VALUES (?, 'approved', ?)", [(c["id"], json.dumps(c)) for c in sample])
             add((HERE.parent / "sample" / "handbook-search-log.jsonl").read_text())
         yield
 

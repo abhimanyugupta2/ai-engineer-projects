@@ -1,5 +1,7 @@
 # Project 4: Test builder (evals)
 
+**Live demo: https://test-builder-p2h5.onrender.com** (the first visit can take a minute). It shows the approved exam. Reviewing drafts needs a key.
+
 Reads the questions people really asked an AI app and turns them into an exam. Whenever the app changes, it sits the
 exam again. If the score drops, the change is blocked.
 

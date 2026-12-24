@@ -18,8 +18,8 @@ after that takes about a minute. I measured the apps with a processor slowed to 
 | 1 Handbook search with `CANDIDATES=10` | 397 MB | 5 s | Yes, but slow |
 | 5 Bank message topics | 1.5 GB | | No |
 
-Projects 2 and 6 were not measured. They also need an AI key, and project 6 a database. These steps have not been tried
-on Render itself.
+Projects 2 and 6 were not measured. They also need an AI key, and project 6 a database. Projects 1, 3
+and 4 are live on Render now.
 
 1. Sign up at https://render.com with your GitHub account.
 2. **New > Web Service**, then choose the `ai-engineer-projects` repository.

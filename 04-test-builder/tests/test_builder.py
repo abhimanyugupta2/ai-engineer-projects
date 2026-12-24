@@ -85,3 +85,4 @@ def test_review_flow(tmp_path, monkeypatch):
 def test_starts_with_the_sample_log():
     with TestClient(create_app(embed, ":memory:", "k")) as c:
         assert c.get("/api/drafts", headers=KEY).json()
+        assert len(c.get("/api/cases").json()["approved"]) == len(c.get("/exam.jsonl").text.splitlines()) == 44
