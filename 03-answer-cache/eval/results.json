@@ -4,137 +4,147 @@
  "target_precision_met_on_dev": true,
  "dev_by_cut_off": {
   "0.8": {
-   "reused": 1276,
-   "correct": 767,
-   "precision": 0.601,
-   "caught": 0.854
+   "reused": 1371,
+   "correct": 787,
+   "precision": 0.574,
+   "caught": 0.876
   },
   "0.81": {
-   "reused": 1236,
-   "correct": 751,
-   "precision": 0.608,
-   "caught": 0.836
+   "reused": 1320,
+   "correct": 775,
+   "precision": 0.587,
+   "caught": 0.863
   },
   "0.82": {
-   "reused": 1177,
-   "correct": 728,
-   "precision": 0.619,
-   "caught": 0.811
+   "reused": 1271,
+   "correct": 765,
+   "precision": 0.602,
+   "caught": 0.852
   },
   "0.83": {
-   "reused": 1127,
-   "correct": 710,
-   "precision": 0.63,
-   "caught": 0.791
+   "reused": 1220,
+   "correct": 741,
+   "precision": 0.607,
+   "caught": 0.825
   },
   "0.84": {
-   "reused": 1064,
-   "correct": 689,
-   "precision": 0.648,
-   "caught": 0.767
+   "reused": 1156,
+   "correct": 719,
+   "precision": 0.622,
+   "caught": 0.801
   },
   "0.85": {
-   "reused": 1012,
-   "correct": 669,
-   "precision": 0.661,
-   "caught": 0.745
+   "reused": 1098,
+   "correct": 699,
+   "precision": 0.637,
+   "caught": 0.778
   },
   "0.86": {
-   "reused": 932,
-   "correct": 632,
-   "precision": 0.678,
-   "caught": 0.704
+   "reused": 1028,
+   "correct": 673,
+   "precision": 0.655,
+   "caught": 0.749
   },
   "0.87": {
-   "reused": 858,
-   "correct": 597,
-   "precision": 0.696,
-   "caught": 0.665
+   "reused": 953,
+   "correct": 644,
+   "precision": 0.676,
+   "caught": 0.717
   },
   "0.88": {
-   "reused": 785,
-   "correct": 566,
-   "precision": 0.721,
-   "caught": 0.63
+   "reused": 873,
+   "correct": 603,
+   "precision": 0.691,
+   "caught": 0.671
   },
   "0.89": {
-   "reused": 715,
-   "correct": 525,
-   "precision": 0.734,
-   "caught": 0.585
+   "reused": 795,
+   "correct": 560,
+   "precision": 0.704,
+   "caught": 0.624
   },
   "0.9": {
-   "reused": 645,
-   "correct": 483,
-   "precision": 0.749,
-   "caught": 0.538
+   "reused": 710,
+   "correct": 518,
+   "precision": 0.73,
+   "caught": 0.577
   },
   "0.91": {
-   "reused": 566,
-   "correct": 440,
-   "precision": 0.777,
-   "caught": 0.49
+   "reused": 626,
+   "correct": 475,
+   "precision": 0.759,
+   "caught": 0.529
   },
   "0.92": {
-   "reused": 493,
-   "correct": 394,
-   "precision": 0.799,
-   "caught": 0.439
+   "reused": 550,
+   "correct": 424,
+   "precision": 0.771,
+   "caught": 0.472
   },
   "0.93": {
-   "reused": 418,
-   "correct": 344,
-   "precision": 0.823,
-   "caught": 0.383
+   "reused": 463,
+   "correct": 372,
+   "precision": 0.803,
+   "caught": 0.414
   },
   "0.94": {
-   "reused": 354,
-   "correct": 300,
-   "precision": 0.847,
-   "caught": 0.334
+   "reused": 370,
+   "correct": 313,
+   "precision": 0.846,
+   "caught": 0.349
   },
   "0.95": {
-   "reused": 281,
-   "correct": 242,
+   "reused": 303,
+   "correct": 261,
    "precision": 0.861,
-   "caught": 0.269
+   "caught": 0.291
   },
   "0.96": {
-   "reused": 222,
-   "correct": 199,
-   "precision": 0.896,
-   "caught": 0.222
+   "reused": 231,
+   "correct": 206,
+   "precision": 0.892,
+   "caught": 0.229
   },
   "0.97": {
-   "reused": 164,
-   "correct": 153,
-   "precision": 0.933,
-   "caught": 0.17
+   "reused": 175,
+   "correct": 162,
+   "precision": 0.926,
+   "caught": 0.18
   },
   "0.98": {
-   "reused": 114,
-   "correct": 108,
-   "precision": 0.947,
-   "caught": 0.12
+   "reused": 123,
+   "correct": 116,
+   "precision": 0.943,
+   "caught": 0.129
   },
   "0.99": {
-   "reused": 63,
-   "correct": 62,
+   "reused": 62,
+   "correct": 61,
    "precision": 0.984,
-   "caught": 0.069
+   "caught": 0.068
   }
  },
  "test": {
-  "reused": 173,
-  "correct": 159,
-  "precision": 0.919,
-  "caught": 0.169
+  "reused": 182,
+  "correct": 169,
+  "precision": 0.929,
+  "caught": 0.18
  },
  "test_without_detail_check": {
-  "reused": 178,
-  "correct": 162,
-  "precision": 0.91,
-  "caught": 0.172
+  "reused": 185,
+  "correct": 170,
+  "precision": 0.919,
+  "caught": 0.181
+ },
+ "own_support_pairs": {
+  "pairs": 60,
+  "same_meaning": 30,
+  "reused": 0,
+  "correct": 0,
+  "precision": null,
+  "caught": 0.0,
+  "wrongly_reused": [],
+  "wrongly_reused_without_detail_check": 0
  },
  "traffic": {
   "low repetition": {
@@ -153,8 +163,8 @@
     "wrong_answers": "0.0%"
    },
    "with_meaning": {
-    "calls_saved": "50.8%",
-    "wrong_answers": "0.1%"
+    "calls_saved": "50.7%",
+    "wrong_answers": "0.0%"
    }
   },
   "high repetition": {
@@ -164,7 +174,7 @@
    },
    "with_meaning": {
     "calls_saved": "73.5%",
-    "wrong_answers": "0.1%"
+    "wrong_answers": "0.0%"
    }
   }
  }

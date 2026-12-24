@@ -9,11 +9,25 @@ import time
 import numpy as np
 
 EMBED_MODEL = "BAAI/bge-small-en-v1.5"
-NEGATIVE = re.compile(r"\b(not|no|never|without|don't|doesn't|didn't|can't|cannot|won't|isn't|aren't|shouldn't)\b", re.I)
+NEGATIVE = re.compile(r"\b(not|no|never|without|cannot|(do|does|did|is|are|was|were|has|have|had|ca|wo|could|would|should)n'?t)\b", re.I)
+SHORT = [("can't", "can not"), ("cannot", "can not"), ("won't", "will not"), ("n't", " not"), ("i'm", "i am"), ("'re", " are"),
+         ("'ll", " will"), ("'ve", " have"), ("'d", " would"), *((f"{w}'s", f"{w} is") for w in ("what", "how", "where", "who", "it"))]
+HOW_TO = re.compile(r"\bhow (?:do|does|can|could|would|should|shall|will|may|might|must) "
+                    r"(?:i|you|we|one|someone|somebody|a person|anyone|people)\b")
 
 
 def clean(text: str) -> str:
     return " ".join(text.lower().replace("’", "'").split()).rstrip("?!. ")
+
+
+def plain(text: str) -> str:
+    """Remove wording that does not change the meaning, before comparing: capitals, "please", short forms and the
+    many ways to start "how to". So "How do I reset it?" and "how will i reset it" become the same text."""
+    text = text.lower().replace("’", "'")
+    for short, full in SHORT:
+        text = text.replace(short, full)
+    text = " ".join(re.sub(r"[^\w\s.,+#%$&/'-]|,(?!\d)", " ", text).split()).rstrip(". ")
+    return HOW_TO.sub("how to", re.sub(r"^(?:please |hi |hello |hey )+", "", text)) or "?"
 
 
 def same_details(a: str, b: str) -> bool:
@@ -98,7 +112,7 @@ class Embedder:
         self.model = TextEmbedding(EMBED_MODEL)
 
     def __call__(self, texts: list[str]) -> np.ndarray:
-        v = np.array(list(self.model.embed(texts)), dtype=np.float32)
+        v = np.array(list(self.model.embed([plain(t) for t in texts])), dtype=np.float32)
         return v / np.linalg.norm(v, axis=1, keepdims=True)
 
 

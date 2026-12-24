@@ -1,0 +1,82 @@
+{
+ "pairs": 2500,
+ "same_meaning": 898,
+ "tried": {
+  "meaning: BAAI/bge-small-en-v1.5": {
+   "caught_when_92_right": 0.187,
+   "caught_when_88_right": 0.243
+  },
+  "meaning: snowflake/snowflake-arctic-embed-xs": {
+   "caught_when_92_right": 0.121,
+   "caught_when_88_right": 0.193
+  },
+  "meaning: snowflake/snowflake-arctic-embed-s": {
+   "caught_when_92_right": 0.143,
+   "caught_when_88_right": 0.234
+  },
+  "meaning: jinaai/jina-embeddings-v2-small-en": {
+   "caught_when_92_right": 0.138,
+   "caught_when_88_right": 0.18
+  },
+  "meaning: ibm-granite/granite-embedding-small-english-r2": {
+   "caught_when_92_right": 0.117,
+   "caught_when_88_right": 0.215
+  },
+  "meaning: minishlab/potion-base-8M": {
+   "caught_when_92_right": 0,
+   "caught_when_88_right": 0
+  },
+  "meaning after clean-up: BAAI/bge-small-en-v1.5": {
+   "caught_when_92_right": 0.185,
+   "caught_when_88_right": 0.257
+  },
+  "learned: meaning + word facts": {
+   "caught_when_92_right": 0.086,
+   "caught_when_88_right": 0.165
+  },
+  "second look alone: search (ms-marco-MiniLM-L6-v2)": {
+   "caught_when_92_right": 0,
+   "caught_when_88_right": 0
+  },
+  "learned: meaning + word facts + search (ms-marco-MiniLM-L6-v2)": {
+   "caught_when_92_right": 0.09,
+   "caught_when_88_right": 0.104
+  },
+  "second look alone: similarity (stsb-TinyBERT-L4)": {
+   "caught_when_92_right": 0,
+   "caught_when_88_right": 0.073
+  },
+  "learned: meaning + word facts + similarity (stsb-TinyBERT-L4)": {
+   "caught_when_92_right": 0.084,
+   "caught_when_88_right": 0.122
+  },
+  "second look alone: similarity (stsb-distilroberta-base)": {
+   "caught_when_92_right": 0.096,
+   "caught_when_88_right": 0.206
+  },
+  "learned: meaning + word facts + similarity (stsb-distilroberta-base)": {
+   "caught_when_92_right": 0.07,
+   "caught_when_88_right": 0.19
+  },
+  "second look alone: logic (nli-MiniLM2-L6-H768)": {
+   "caught_when_92_right": 0.085,
+   "caught_when_88_right": 0.216
+  },
+  "learned: meaning + word facts + logic (nli-MiniLM2-L6-H768)": {
+   "caught_when_92_right": 0.057,
+   "caught_when_88_right": 0.208
+  },
+  "second look alone: logic (nli-deberta-v3-xsmall)": {
+   "caught_when_92_right": 0,
+   "caught_when_88_right": 0.153
+  },
+  "learned: meaning + word facts + logic (nli-deberta-v3-xsmall)": {
+   "caught_when_92_right": 0.053,
+   "caught_when_88_right": 0.239
+  },
+  "learned: everything": {
+   "caught_when_92_right": 0.072,
+   "caught_when_88_right": 0.089
+  }
+ }
+}

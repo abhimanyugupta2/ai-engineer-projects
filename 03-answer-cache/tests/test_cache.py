@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
-from app.cache import MemoryStore, RedisStore, same_details
+from app.cache import MemoryStore, RedisStore, plain, same_details
 from app.main import create_app
 
 VECTORS = {"reset": [1, 0, 0], "change": [0.98, 0.2, 0], "weather": [0, 0, 1]}
@@ -21,16 +21,16 @@ def embed(texts):
 
 
 class Upstream:
-    def __init__(self, status=200, finish="stop", wait=0):
-        self.calls, self.status, self.finish, self.wait = [], status, finish, wait
+    def __init__(self, status=200, finish="stop", wait=0, text="answer {}", full=None):
+        self.calls, self.status, self.finish, self.wait, self.text, self.full = [], status, finish, wait, text, full
 
     def client(self):
         def handle(request):
             self.calls.append(json.loads(request.content))
             time.sleep(self.wait)
-            if self.status != 200:
-                return httpx.Response(self.status, json={"error": "busy"})
-            return httpx.Response(200, json={"choices": [{"message": {"content": f"answer {len(self.calls)}"}, "finish_reason": self.finish}],
+            if self.status != 200 or self.calls[-1]["model"] == self.full:
+                return httpx.Response(429 if self.full else self.status, json={"error": "busy"})
+            return httpx.Response(200, json={"choices": [{"message": {"content": self.text.format(len(self.calls))}, "finish_reason": self.finish}],
                                              "usage": {"total_tokens": 100}})
         return httpx.Client(transport=httpx.MockTransport(handle), base_url="http://ai/v1/")
 
@@ -68,9 +68,15 @@ def test_answers_are_never_shared_across_callers_or_settings():
 
 @pytest.mark.parametrize("a,b,same", [
     ("refund after 30 days", "refund after 60 days", False), ("Can I travel?", "Can I not travel?", False),
-    ("Why doesn’t it work", "why doesn't it work", True), ("Pay 1,000 now", "pay now 1,000", True)])
+    ("Why doesn’t it work", "why doesn't it work", True), ("Why dont you ship", "Why do you ship", False), ("Pay 1,000 now", "pay now 1,000", True)])
 def test_details(a, b, same):
     assert same_details(a, b) is same
+
+
+def test_wording_that_does_not_matter_is_removed():
+    assert plain("How do I reset my password?") == plain("  how will I reset my PASSWORD") == "how to reset my password"
+    assert plain("What’s the fee, please?") == "what is the fee please" and plain("?!") == "?"
+    assert plain("I can't pay 1,000.50") == "i can not pay 1,000.50" != plain("I can pay 1,000.50")
 
 
 def test_chats_and_tools_skip_the_cache():
@@ -123,3 +129,85 @@ def test_keys_compare_page_and_limit():
     c.post("/api/compare", json=body)
     assert c.post("/api/compare", json=body).status_code == 429
     assert c.get("/").status_code == c.get("/health").status_code == 200
+
+
+def demo(c, question):
+    return c.post("/api/demo", json={"question": question})
+
+
+def test_demo_answers_from_memory_and_keeps_other_questions_private(store):
+    up = Upstream()
+    c = app(up, store, demo_model="m")
+    first, again, other = [demo(c, q).json() for q in ("How do I reset my password?", "I must change my password", "What is the weather?")]
+    assert (first["from"], first["match"], first["saved"]) == ("ai", "none", True)
+    assert (again["from"], again["match"], again["answer"]) == ("memory", "similar", "answer 1") and other["from"] == "ai"
+    assert set(again) == {"answer", "from", "match", "saved", "ms"} and len(up.calls) == 2      # no trace of the first question
+    assert up.calls[0]["model"] == "m" and up.calls[0]["max_tokens"] <= 300 and up.calls[0]["messages"][0]["role"] == "system"
+    assert c.get("/api/stats").json()["hit_rate"] is None                                       # not mixed with real customers
+
+
+def test_demo_answers_expire_after_an_hour():
+    class Spy(MemoryStore):
+        def save(self, scope, key, entry, ttl, limit):
+            self.ttl = ttl
+    store = Spy()
+    demo(app(Upstream(), store, demo_model="m"), "reset")
+    assert store.ttl == 3600
+
+
+def test_demo_limits():
+    up = Upstream()
+    c = app(up, demo_model="m", demo_per_minute=4, demo_daily=1)
+    assert demo(c, "reset").status_code == 200
+    r = demo(c, "weather")
+    assert r.status_code == 429 and "today" in r.json()["detail"] and len(up.calls) == 1
+    assert demo(c, "reset").json()["from"] == "memory"                     # saved answers still work
+    assert demo(c, " ?! ").status_code == 400
+    assert demo(c, "reset").status_code == 429
+
+
+@pytest.mark.parametrize("up,status,words", [(Upstream(status=429), 429, "free AI limit was reached"), (Upstream(status=500), 502, "did not answer"),
+                                             (Upstream(text=""), 502, "did not answer")])
+def test_demo_says_what_went_wrong(up, status, words):
+    c = app(up, demo_model="m")
+    r = demo(c, "reset")
+    assert r.status_code == status and words in r.json()["detail"]
+    demo(c, "reset")
+    assert len(up.calls) == 2                                              # and nothing was saved
+
+
+def test_demo_with_a_model_that_thinks_and_a_cut_off_answer(monkeypatch):
+    monkeypatch.setenv("LLM_REASONING_EFFORT", "low")
+    up = Upstream(finish="length")
+    r = demo(app(up, demo_model="m"), "reset").json()
+    assert (r["from"], r["saved"]) == ("ai", False)
+    assert up.calls[0]["reasoning_effort"] == "low" and up.calls[0]["max_tokens"] > 1000
+
+
+def test_page_shows_the_demo_only_when_an_ai_is_connected():
+    on, off = app(Upstream(), demo_model="m"), app(Upstream())
+    assert 'data-demo="on"' in on.get("/").text and on.get("/health").json()["demo"] is True
+    assert 'data-demo="off"' in off.get("/").text and demo(off, "reset").status_code == 503
+
+
+@pytest.mark.parametrize("proxies,way", [("1", "9.9.9.{n}, {visitor}"), ("3", "9.9.9.{n}, {visitor}, 6.6.6.6, 10.0.0.{n}")])
+def test_limit_is_per_visitor_behind_proxies(monkeypatch, proxies, way):
+    monkeypatch.setenv("TRUST_PROXY", proxies)
+    c = app(Upstream(), demo_model="m", demo_per_minute=1)
+
+    def ask_from(visitor, n):
+        return c.post("/api/demo", json={"question": "reset"}, headers={"X-Forwarded-For": way.format(visitor=visitor, n=n)}).status_code
+    assert [ask_from("1.1.1.1", 1), ask_from("1.1.1.1", 2), ask_from("2.2.2.2", 3)] == [200, 429, 200]     # a made-up start doesn't help
+    assert c.get("/health", headers={"X-Forwarded-For": "a, b, c"}).json()["proxies"] == 3 and c.get("/health").json()["proxies"] == 0
+
+
+def test_backup_model_takes_over_at_the_limit(monkeypatch):
+    monkeypatch.setenv("LLM_REASONING_EFFORT", "low")
+    monkeypatch.setenv("LLM_BACKUP_MODEL", "second")
+    up = Upstream(full="first")
+    c = app(up, demo_model="first", demo_daily=1)
+    assert demo(c, "reset").json()["from"] == "ai" and demo(c, "reset").json()["from"] == "memory"
+    assert [(b["model"], b.get("reasoning_effort")) for b in up.calls] == [("first", "low"), ("second", None)]
+    up.full = "second"
+    monkeypatch.setenv("LLM_BACKUP_MODEL", "first")
+    assert demo(app(up, demo_model="second"), "reset").status_code == 200 and len(up.calls) == 4
