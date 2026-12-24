@@ -8,8 +8,8 @@ Six projects, one skill each. They connect: logs from the first apps feed the la
 | 2 | [Loan follow-up agent](02-loan-agent) | Agents | **[Live](https://loan-agent-9dsw.onrender.com)** |
 | 3 | [Smart answer cache](03-answer-cache) | LLMOps | **[Live](https://answer-cache.onrender.com)** |
 | 4 | [Test builder](04-test-builder) | Evals | **[Live](https://test-builder-p2h5.onrender.com)** |
-| 5 | [Bank message topics](05-lora-banking) | Fine-tuning | Working locally, not deployed yet |
-| 6 | [Safe database chat](06-safe-db-chat) | Guardrails | Working locally, not deployed yet |
+| 5 | [Bank message topics](05-lora-banking) | Fine-tuning | **[Live](https://bank-topics.onrender.com)** |
+| 6 | [Safe database chat](06-safe-db-chat) | Guardrails | **[Live](https://safe-db-chat.onrender.com)** |
 
 ![All six apps being used](docs/all-six-apps.png)
 

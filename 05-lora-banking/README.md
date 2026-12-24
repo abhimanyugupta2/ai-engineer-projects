@@ -1,5 +1,7 @@
 # Project 5: Bank message topics (fine-tuning)
 
+**Live demo: https://bank-topics.onrender.com** (the first visit can take a minute).
+
 Reads a bank customer's message and picks one of 77 topics, such as "card arrival". It compares a simple word-counting
 method with a small AI model fine-tuned using LoRA, which trains a small add-on and leaves the original model unchanged.
 
