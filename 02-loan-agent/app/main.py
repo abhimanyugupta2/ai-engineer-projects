@@ -93,10 +93,12 @@ def create_app(model=None, data: str | None = None, staff_key: str | None = None
         if not secrets.compare_digest(x_staff_key.encode(), key.encode()):
             raise HTTPException(401, "Wrong staff key")
 
+    proxies = int(os.getenv("TRUST_PROXY") or 0)       # how many proxies in front of us add to x-forwarded-for
+
     def limited(request: Request):
         who = request.client.host if request.client else "unknown"
-        if os.getenv("TRUST_PROXY") == "1" and request.headers.get("x-forwarded-for"):
-            who = request.headers["x-forwarded-for"].split(",")[-1].strip()
+        if proxies and request.headers.get("x-forwarded-for"):     # count from the end: visitors can fake the start
+            who = request.headers["x-forwarded-for"].split(",")[-proxies:][0].strip()
         now, times = time.monotonic(), seen[who]
         while times and times[0] < now - 60:
             times.popleft()
@@ -105,8 +107,11 @@ def create_app(model=None, data: str | None = None, staff_key: str | None = None
         times.append(now)
 
     @app.get("/health")
-    def health():
-        return {"status": "ok"}
+    def health(request: Request):
+        # Without a made-up header, "proxies" is the right number for TRUST_PROXY.
+        seen_by = request.headers.get("x-forwarded-for")
+        near = len(seen_by.split(",")) if seen_by else 0
+        return {"status": "ok", "proxies": near}
 
     @app.get("/api/customers")
     def customers():

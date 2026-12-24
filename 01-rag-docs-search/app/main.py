@@ -78,7 +78,7 @@ def create_app(engine: SearchEngine | None = None, llm: LLM | None = None, *,
     limiter = limiter or Limiter(int(os.getenv("RATE_LIMIT", "15")), int(os.getenv("DAILY_LLM_LIMIT", "500")))
     # Reranker score below which we say "not found". Chosen on the dev questions; see eval/run.py.
     cutoff = float(os.getenv("MIN_SCORE", "-9.25")) if min_score is None else min_score
-    behind_proxy = os.getenv("TRUST_PROXY") == "1"
+    proxies = int(os.getenv("TRUST_PROXY") or 0)       # how many proxies in front of us add to x-forwarded-for
     rewording = os.getenv("REWORD") == "1" if reword is None else reword
 
     @asynccontextmanager
@@ -90,16 +90,18 @@ def create_app(engine: SearchEngine | None = None, llm: LLM | None = None, *,
     app = FastAPI(title="Handbook search", lifespan=lifespan)
 
     @app.get("/health")
-    def health():
+    def health(request: Request):
+        # Without a made-up header, "proxies" is the right number for TRUST_PROXY.
+        seen_by = request.headers.get("x-forwarded-for")
+        near = len(seen_by.split(",")) if seen_by else 0
         return {"status": "ok", "passages": len(state["engine"].passages),
-                "llm": state["llm"].model if state["llm"] else None}
+                "llm": state["llm"].model if state["llm"] else None, "proxies": near}
 
     @app.post("/api/ask")
     def ask(body: Question, request: Request):
-        # Behind one hosting proxy, the last X-Forwarded-For entry is the address that proxy saw.
         who = request.client.host if request.client else "unknown"
-        if behind_proxy and request.headers.get("x-forwarded-for"):
-            who = request.headers["x-forwarded-for"].split(",")[-1].strip()
+        if proxies and request.headers.get("x-forwarded-for"):     # count from the end: visitors can fake the start
+            who = request.headers["x-forwarded-for"].split(",")[-proxies:][0].strip()
         if not limiter.allow(who):
             raise HTTPException(429, "Too many questions. Please wait a minute.")
 

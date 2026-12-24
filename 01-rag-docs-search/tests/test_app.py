@@ -162,7 +162,7 @@ def test_limits(engine):
 def test_bad_input_health_and_home(engine):
     c = client(engine)
     assert c.post("/api/ask", json={"question": "x" * 501}).status_code == 422
-    assert c.get("/health").json() == {"status": "ok", "passages": 4, "llm": None}
+    assert c.get("/health").json() == {"status": "ok", "passages": 4, "llm": None, "proxies": 0}
     assert "company handbook" in c.get("/").text
 
 
@@ -212,3 +212,15 @@ def test_question_is_also_searched_in_policy_words(engine):
             raise LLMError("x")
 
     assert client(engine, Broken(), reword=True).post("/api/ask", json={"question": "holiday days"}).json()["answer"]
+
+
+def test_each_visitor_has_their_own_limit_behind_proxies(engine, monkeypatch):
+    monkeypatch.setenv("TRUST_PROXY", "3")
+    c = client(engine, limiter=Limiter(1, 100))
+
+    def ask(header):
+        return c.post("/api/ask", json={"question": "holiday"}, headers={"x-forwarded-for": header}).status_code
+
+    assert ask("1.1.1.1, 10.0.0.1, 10.0.0.2") == 200
+    assert ask("2.2.2.2, 10.0.0.1, 10.0.0.2") == 200
+    assert ask("9.9.9.9, 1.1.1.1, 10.0.0.3, 10.0.0.2") == 429       # a made-up address in front changes nothing
