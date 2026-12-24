@@ -13,7 +13,8 @@ Six projects, one skill each. They connect: logs from the first apps feed the la
 
 ![All six apps being used](docs/all-six-apps.png)
 
-The live apps run on a free plan and sleep after 15 quiet minutes, so the first visit can take a minute.
+The live apps run on a free plan and sleep after 15 quiet minutes, so the first visit can take a minute. If you see an error page,
+wait a minute and refresh.
 
 `docs/roadmap.html` explains every project and skill in plain words, with flowcharts and starting prompts.
 
