@@ -200,3 +200,10 @@ def test_refused_tool_request_gets_a_second_try():
     assert "wrong format" in script.seen[1][-1].content
     c, s, _ = start(refused)
     assert say(c, s).status_code == 503                   # still refused: a clear error, no endless loop
+
+
+def test_staff_see_who_asked_for_a_person():
+    c, s, _ = start(use("hand_over", reason="wants a human"), AIMessage("A colleague will take over."))
+    say(c, s)
+    assert c.get("/api/staff/done").status_code == 401
+    assert c.get("/api/staff/done", headers=STAFF).json() == {"callbacks": [], "handovers": [{"customer": "C01", "reason": "wants a human"}]}

@@ -145,6 +145,12 @@ def create_app(model=None, data: str | None = None, staff_key: str | None = None
                 out.append({"session": row["id"], **seen_view["request"]})
         return out
 
+    @app.get("/api/staff/done", dependencies=[Depends(staff)])
+    def done():
+        """Booked calls, and customers who asked for a person."""
+        return {"callbacks": store.rows("SELECT customer, slot, reason FROM callbacks ORDER BY slot"),
+                "handovers": store.rows("SELECT customer, reason FROM handovers ORDER BY rowid DESC LIMIT 50")}
+
     @app.post("/api/staff/requests/{session}", dependencies=[Depends(staff)])
     def decide(session: str, body: Decision):
         setup = config(session)

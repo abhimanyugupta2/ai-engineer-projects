@@ -1,13 +1,17 @@
 """Check the written answers with a real LLM. Run: LLM_BASE_URL=... LLM_MODEL=... python -m eval.answers
+Or check a running copy of the app: APP_URL=https://... CANDIDATES=<same as there> python -m eval.answers
 
 An answer is counted as right when it contains the key fact and cites a passage that contains the evidence.
 """
 import json
+import os
 import re
 import statistics
 import sys
 import time
 from pathlib import Path
+
+import httpx
 
 from app.answer import NOT_FOUND, LLMError, check_citations
 from app.main import build_engine, llm_from_env
@@ -24,18 +28,32 @@ FACTS = [   # what a right answer must say, in the same order as ANSWERABLE
     r"3\+?|three", r"caddy", r"6 weeks|six weeks", r"thursday", r"\b90\b", r"5,?000", r"\b30\b", r"\b9\b|nine"]
 
 
+def ask_app(url: str, question: str) -> tuple[str, list[int]]:
+    """The answer from a running copy. Free AI plans have a limit per minute, so wait and try again when it is reached."""
+    for _ in range(12):
+        r = httpx.post(f"{url}/api/ask", json={"question": question}, timeout=120)
+        if r.status_code == 200 and r.json()["answer"]:
+            return r.json()["answer"], [s["n"] for s in r.json()["sources"] if s["used"]]
+        time.sleep(15)
+    sys.exit("The app's AI is not answering. Run again later to continue.")
+
+
 def main() -> None:
     assert len(FACTS) == len(ANSWERABLE)
-    engine, llm = build_engine(), llm_from_env()
-    if not llm:
-        sys.exit("Set LLM_BASE_URL and LLM_MODEL first.")
+    engine, llm, url = build_engine(), llm_from_env(), os.getenv("APP_URL")
+    if not llm and not url:
+        sys.exit("Set LLM_BASE_URL and LLM_MODEL, or APP_URL, first.")
+    model = httpx.get(f"{url}/health", timeout=120).json()["llm"] if url else llm.model
     done = json.loads(OUT.read_text())["cases"] if OUT.exists() else []
     questions = [*((q, e, f) for (q, _, e), f in zip(ANSWERABLE, FACTS)), *((q, None, None) for q in UNANSWERABLE)]
     for question, evidence, fact in questions[len(done):]:       # continues a stopped run
         hits = [engine.with_neighbours(p) for p, s in engine.search(question) if s >= CUTOFF]
         start = time.perf_counter()
         try:
-            text, used = check_citations(llm.write(question, hits), hits) if hits else (NOT_FOUND, [])
+            if url:
+                text, used = ask_app(url, question)
+            else:
+                text, used = check_citations(llm.write(question, hits), hits) if hits else (NOT_FOUND, [])
         except LLMError as error:
             sys.exit(f"The LLM has a problem ({error}). Fix it and run again to continue.")
         case = {"question": question, "answer": text, "seconds": round(time.perf_counter() - start, 1)}
@@ -48,7 +66,7 @@ def main() -> None:
         done.append(case)
         real, off = done[:len(ANSWERABLE)], done[len(ANSWERABLE):]
         found = [c for c in real if c["evidence_found"]]
-        summary = {"model": llm.model, "real_questions_right": f"{sum(c['right'] for c in real)}/{len(real)}",
+        summary = {"model": model, "real_questions_right": f"{sum(c['right'] for c in real)}/{len(real)}",
                    "right_when_evidence_was_found": f"{sum(c['right'] for c in found)}/{len(found)}",
                    "refused_real_questions": sum(c["refused"] for c in real),
                    "off_topic_refused": f"{sum(c['right'] for c in off)}/{len(off)}",
