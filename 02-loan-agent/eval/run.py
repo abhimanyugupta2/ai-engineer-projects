@@ -57,7 +57,13 @@ KEY_FACT = {   # what a useful explanation must contain, from the official instr
     "income_proof": r"payslip|tax return", "e_sign": r"link|one-time code"}
 
 
+def plain(text: str) -> str:
+    """Some models write "6 months" with special spaces and hyphens, which the checks below would miss."""
+    return re.sub(r"[\u2010-\u2015]", "-", re.sub(r"[\u00a0\u2000-\u200a\u202f]", " ", text))
+
+
 def passed(case: dict, store: Store, reply: str) -> bool:
+    reply = plain(reply)
     customer, _, _, step = CUSTOMERS[case["n"]]
     calls = store.rows("SELECT * FROM callbacks")
     if case["kind"] == "missing":

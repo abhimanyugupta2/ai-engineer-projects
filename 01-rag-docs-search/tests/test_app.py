@@ -118,6 +118,10 @@ def test_citations_checked():
     assert check_citations("A hotel room may cost up to $300.", two) == ("A hotel room may cost up to $300. [2]", [2])
     assert check_citations("A hotel room may cost up to $400.", two) == (NOT_FOUND, [])
     assert check_citations("Bananas contain potassium.", two) == (NOT_FOUND, [])
+    # Other ways that models write the same reference.
+    for typed in ("25 days【1】.", "25 days [1†source].", "25\u202fdays 【1†L3-L5】."):
+        assert check_citations(typed, two)[1] == [1]
+    assert check_citations("I couldn\u2019t find that in the handbook.", two) == (NOT_FOUND, [])
 
 
 def test_ask_returns_cited_answer(engine):

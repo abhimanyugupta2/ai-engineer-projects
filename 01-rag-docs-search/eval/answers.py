@@ -13,7 +13,7 @@ from pathlib import Path
 
 import httpx
 
-from app.answer import NOT_FOUND, LLMError, check_citations
+from app.answer import NOT_FOUND, LLMError, check_citations, plain
 from app.main import build_engine, llm_from_env
 
 from .questions import ANSWERABLE, UNANSWERABLE
@@ -60,7 +60,7 @@ def main() -> None:
         if evidence:
             holds = [any(e in p.text for e in evidence.split("|")) for p in hits]
             case |= {"evidence_found": any(holds), "refused": text == NOT_FOUND,
-                     "right": bool(re.search(fact, re.sub(r"\[\d+\]", "", text), re.I)) and any(holds[n - 1] for n in used)}
+                     "right": bool(re.search(fact, re.sub(r"\[\d+\]", "", plain(text)), re.I)) and any(holds[n - 1] for n in used)}
         else:
             case |= {"right": text == NOT_FOUND}
         done.append(case)

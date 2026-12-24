@@ -1,4 +1,6 @@
 """Step 3: let an LLM write the answer, using only the passages found, and check its sources."""
+import json
+import logging
 import os
 import re
 
@@ -6,6 +8,7 @@ import httpx
 
 from .ingest import Passage
 
+log = logging.getLogger("docs-search")
 NOT_FOUND = "I couldn't find that in the handbook."
 RULES = f"""You answer questions about a company handbook using ONLY the numbered passages.
 - Put the passage number after every fact, like [2].
@@ -41,6 +44,13 @@ class LLM:
             raise LLMError(type(error).__name__) from error   # never includes the key
 
 
+def plain(text: str) -> str:
+    """Models differ in typing: some write 【1】 or [1†source] for [1], and special spaces, hyphens and apostrophes."""
+    text = re.sub(r"[【\[](\d+)†[^】\]]*[】\]]", r"[\1]", text)
+    text = re.sub(r"【([\d,\s]+)】", r"[\1]", text)
+    return re.sub(r"[\u2010-\u2012]", "-", re.sub(r"[\u00a0\u2000-\u200a\u202f]", " ", text)).replace("\u2019", "'")
+
+
 def find_source(text: str, passages: list[Passage]) -> int | None:
     """Small models often answer correctly but forget the source number. Find the passage that backs the answer:
     it must contain every number in the answer and at least 60% of its longer words."""
@@ -62,10 +72,13 @@ def check_citations(text: str, passages: list[Passage]) -> tuple[str, list[int]]
         real = [n for n in re.findall(r"\d+", match[0]) if 1 <= int(n) <= len(passages)]
         return "".join(f"[{n}]" for n in real)
 
+    written = text = plain(text)
     text = re.sub(r"\[\d+(?:\s*,\s*\d+)*\]", tidy, text).strip()
     used = sorted({int(n) for n in re.findall(r"\[(\d+)\]", text)})
     if text and NOT_FOUND not in text and not used and (source := find_source(text, passages)):
         text, used = f"{text} [{source}]", [source]
+    if NOT_FOUND not in text and not used:
+        log.warning(json.dumps({"event": "answer_dropped", "why": "no passage backs it", "answer": written[:300]}))
     if NOT_FOUND in text or not used:
         return NOT_FOUND, []
     return text, used
