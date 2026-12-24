@@ -1,14 +1,16 @@
 # Project 1: Handbook search (RAG)
 
-**Live demo: https://handbook-search.onrender.com** (the first visit can take a minute). It has no AI model connected, so it shows the best passages instead of a written answer, in about 5 seconds.
+**Live demo: https://handbook-search.onrender.com** (the first visit can take a minute). An answer takes about 6 seconds, nearly all of it for the search, because the free server is slow. When the
+free AI limit is used up, it shows the best passages instead of a written answer.
 
 Ask a question in plain English and get an answer from a company handbook, with the page it came from.
 If the handbook doesn't say, the app says so. It searches 110 pages of GitLab's public handbook.
 
 ```mermaid
 flowchart LR
-  Q[Question] --> K[Keyword search<br/>BM25]
-  Q --> M[Meaning search<br/>bge-small]
+  Q[Question] --> W[AI adds the same question<br/>in policy words, optional]
+  W --> K[Keyword search<br/>BM25]
+  W --> M[Meaning search<br/>bge-small]
   K --> F[Merge<br/>Reciprocal Rank Fusion]
   M --> F
   F --> R[Rerank top 30<br/>cross-encoder]
@@ -38,19 +40,31 @@ flowchart LR
 - The set is small, so differences of a few points between versions are not meaningful.
 - The table measures search only. Written answers are measured below.
 
-**Written answers**, with a small free model (Qwen2.5 3B). Right means it states the key fact and cites a passage that contains it:
+**Written answers.** Right means it states the key fact and cites a passage that contains it:
 
-| | First version | Current version |
+| | First version, small AI | After one fix, small AI | Live site, bigger AI |
+|---|---|---|---|
+| Real questions answered right | 11 of 34 | 19 of 34 | **24 of 34** |
+| ...when search had found the right passage | 11 of 25 | 19 of 25 | **24 of 24** |
+| Off-topic questions refused | 10 of 10 | 10 of 10 | 10 of 10 |
+
+The small AI is Qwen2.5 3B on a CPU; the live site used gpt-oss-20b on Groq. The fix: the small model often forgot the source
+number and the app refused those answers, so the app now looks for a passage that contains every number and most words of the
+answer.
+
+**Then search was the only problem left:** all 10 misses were questions whose passage was never found. "We just had a baby" shares
+no words with "parental leave". So the AI now first puts the question into policy words, and both versions are searched
+(`REWORD=1`):
+
+| | Without | With policy words |
 |---|---|---|
-| Real questions answered right | 11 of 34 | **19 of 34** |
-| ...when search had found the right passage | 11 of 25 | **19 of 25** |
-| Off-topic questions refused | 10 of 10 | 10 of 10 |
+| Right passage found, live site | 24 of 34 | **28 of 34** |
+| First half / second half of the questions | 12 / 12 of 17 | 14 / 14 of 17 |
+| Off-topic questions stopped by the search alone | 10 of 10 | 9 of 10; the AI then has to refuse the tenth |
 
-The small model often answered correctly but forgot the source number, and the app refused those answers. Now the app
-looks for a passage that contains every number and most words of the answer, and adds it as the source. The biggest
-remaining problem is search: for 9 of the 34 questions the right passage never reached the model.
+I have not scored the written answers again since adding this. It costs one more short AI call per question.
 
-Repeat these with `python -m eval.run` and `python -m eval.answers`. Details are in `eval/results.json` and `eval/answers.json`.
+Repeat these with `python -m eval.run`, `python -m eval.answers` and `python -m eval.reworded`. Every answer is in the `eval` folder.
 
 ## Run it on your PC
 
@@ -77,7 +91,7 @@ With Docker: `docker build -t docs-search .` then `docker run -p 7860:7860 docs-
 ## Put it online
 
 Step by step: [docs/deploy.md](../docs/deploy.md). Any host that runs a Dockerfile works. Give it at least 1 GB of memory. Set `LLM_BASE_URL`, `LLM_MODEL` and
-`LLM_API_KEY` in the host's **secrets** page, never in the code, and `TRUST_PROXY=1`. All settings are in `.env.example`.
+`LLM_API_KEY` in the host's **secrets** page, never in the code, and `TRUST_PROXY` to the number of proxies that `/health` shows. All settings are in `.env.example`.
 
 ## Files
 

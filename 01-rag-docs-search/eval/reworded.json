@@ -1,0 +1,275 @@
+{
+ "summary": {
+  "found_before": "24/34",
+  "found": "28/34",
+  "off_topic_refused_by_search_alone": "9/10",
+  "first_half": "12 -> 14 of 17",
+  "second_half": "12 -> 14 of 17"
+ },
+ "cases": {
+  "How many days can I be on holiday in a row before I need special sign-off?": {
+   "reworded": "Maximum consecutive vacation days policy",
+   "found": true,
+   "passages": 5,
+   "search_ms": 5535
+  },
+  "I got the flu. How many paid days can I be ill each year?": {
+   "reworded": "Paid sick leave allowance",
+   "found": true,
+   "passages": 5,
+   "search_ms": 4635
+  },
+  "How early should I tell my boss about a planned vacation?": {
+   "reworded": "Vacation notice period policy",
+   "found": true,
+   "passages": 5,
+   "search_ms": 4287
+  },
+  "How far back can I correct a mistake in my logged vacation?": {
+   "reworded": "Vacation correction policy",
+   "found": false,
+   "passages": 3,
+   "search_ms": 5193
+  },
+  "We just had a baby. How long can I be away with pay?": {
+   "reworded": "Maternity leave entitlement",
+   "found": true,
+   "passages": 5,
+   "search_ms": 5199
+  },
+  "Do I need to answer work emails while on leave with my newborn?": {
+   "reworded": "Parental leave communication expectations for employees",
+   "found": true,
+   "passages": 5,
+   "search_ms": 5010
+  },
+  "What is the hotel budget for one night?": {
+   "reworded": "overnight accommodation expense policy for business travel",
+   "found": true,
+   "passages": 5,
+   "search_ms": 4583
+  },
+  "How much can I spend on food each day of a business trip?": {
+   "reworded": "Daily meal expense allowance",
+   "found": true,
+   "passages": 5,
+   "search_ms": 4622
+  },
+  "If I sleep at a friend's place on a work trip, can I buy them a thank-you present?": {
+   "reworded": "Employee gift and hospitality policy",
+   "found": true,
+   "passages": 5,
+   "search_ms": 4751
+  },
+  "I rented a car for work. Do I claim petrol or distance driven?": {
+   "reworded": "Travel expense reimbursement policy",
+   "found": true,
+   "passages": 5,
+   "search_ms": 3798
+  },
+  "How generous a tip will the company pay back?": {
+   "reworded": "Tip reimbursement policy",
+   "found": true,
+   "passages": 5,
+   "search_ms": 4737
+  },
+  "I paid part of a monitor with a gift voucher. What amount do I get back?": {
+   "reworded": "partial purchase reimbursement policy for gift voucher usage",
+   "found": true,
+   "passages": 5,
+   "search_ms": 5349
+  },
+  "What is the most I can be reimbursed in one month?": {
+   "reworded": "maximum monthly reimbursement limit",
+   "found": true,
+   "passages": 5,
+   "search_ms": 5124
+  },
+  "Can I claim my home broadband while I am on leave?": {
+   "reworded": "home broadband expense reimbursement policy",
+   "found": false,
+   "passages": 5,
+   "search_ms": 4703
+  },
+  "When is the deadline for handing in my expenses?": {
+   "reworded": "expense reimbursement submission deadline policy",
+   "found": false,
+   "passages": 5,
+   "search_ms": 4705
+  },
+  "Do Americans need proof of purchase for small buys?": {
+   "reworded": "Receipt requirement for small purchases",
+   "found": true,
+   "passages": 5,
+   "search_ms": 4605
+  },
+  "Can I erase my computer myself on my last day?": {
+   "reworded": "Data erasure and device return policy",
+   "found": true,
+   "passages": 5,
+   "search_ms": 4649
+  },
+  "What time do I lose system access on my final day?": {
+   "reworded": "termination of system access schedule",
+   "found": true,
+   "passages": 5,
+   "search_ms": 5053
+  },
+  "How long should I wait to trade company shares after quitting?": {
+   "reworded": "post-employment trading restrictions and blackout period policy",
+   "found": true,
+   "passages": 5,
+   "search_ms": 5035
+  },
+  "When do I get my last sales commission?": {
+   "reworded": "Sales commission payout schedule",
+   "found": true,
+   "passages": 5,
+   "search_ms": 4640
+  },
+  "How long must I live in my main location each year?": {
+   "reworded": "residency requirement for primary location compliance",
+   "found": true,
+   "passages": 5,
+   "search_ms": 4840
+  },
+  "Who has to agree before I move to another country?": {
+   "reworded": "Relocation approval process requirements",
+   "found": false,
+   "passages": 5,
+   "search_ms": 5018
+  },
+  "What pay rise comes with moving up a level?": {
+   "reworded": "Salary adjustment for promotion",
+   "found": true,
+   "passages": 5,
+   "search_ms": 4883
+  },
+  "Will I earn more if I switch teams at the same grade?": {
+   "reworded": "Team transfer compensation policy",
+   "found": true,
+   "passages": 5,
+   "search_ms": 4868
+  },
+  "What is the yearly budget for courses and training?": {
+   "reworded": "annual training budget allocation",
+   "found": false,
+   "passages": 5,
+   "search_ms": 3549
+  },
+  "Who signs off a 3,000 dollar course?": {
+   "reworded": "Course expense approval authority threshold",
+   "found": true,
+   "passages": 3,
+   "search_ms": 4756
+  },
+  "How long do I need to have worked here to be a newcomer's buddy?": {
+   "reworded": "new employee mentorship eligibility",
+   "found": true,
+   "passages": 5,
+   "search_ms": 4814
+  },
+  "What present do I get after one year at the company?": {
+   "reworded": "Employee anniversary recognition policy",
+   "found": true,
+   "passages": 5,
+   "search_ms": 4033
+  },
+  "How long does a stint in another team usually last?": {
+   "reworded": "Team transfer duration policy",
+   "found": false,
+   "passages": 5,
+   "search_ms": 4317
+  },
+  "On which day of the week are suppliers paid?": {
+   "reworded": "Supplier payment schedule policy",
+   "found": true,
+   "passages": 5,
+   "search_ms": 4620
+  },
+  "How far ahead should we begin renewing a supplier contract?": {
+   "reworded": "Supplier contract renewal timing",
+   "found": true,
+   "passages": 5,
+   "search_ms": 5537
+  },
+  "What is the yearly cap for software that only I use?": {
+   "reworded": "Annual software license limit for personal use",
+   "found": true,
+   "passages": 5,
+   "search_ms": 4105
+  },
+  "How soon must I upload a receipt for my company card?": {
+   "reworded": "Corporate card expense receipt submission deadline",
+   "found": true,
+   "passages": 5,
+   "search_ms": 6307
+  },
+  "How long is the trial period for new hires?": {
+   "reworded": "Probationary period duration for new employees",
+   "found": true,
+   "passages": 5,
+   "search_ms": 6311
+  },
+  "Who won the 2022 football world cup?": {
+   "reworded": "",
+   "found": null,
+   "passages": 0,
+   "search_ms": 5686
+  },
+  "How do I bake sourdough bread?": {
+   "reworded": "",
+   "found": null,
+   "passages": 0,
+   "search_ms": 5395
+  },
+  "What is the wifi password in the Mumbai office?": {
+   "reworded": "Mumbai office wireless network access credentials",
+   "found": null,
+   "passages": 0,
+   "search_ms": 3625
+  },
+  "What is the capital of Mongolia?": {
+   "reworded": "",
+   "found": null,
+   "passages": 0,
+   "search_ms": 5116
+  },
+  "How many wheels does the company shuttle bus have?": {
+   "reworded": "Company shuttle bus wheel configuration",
+   "found": null,
+   "passages": 0,
+   "search_ms": 3974
+  },
+  "Which gym chain gives staff free membership in Delhi?": {
+   "reworded": "Employee fitness facility membership eligibility",
+   "found": null,
+   "passages": 2,
+   "search_ms": 4516
+  },
+  "What is the boiling point of nitrogen?": {
+   "reworded": "",
+   "found": null,
+   "passages": 0,
+   "search_ms": 3496
+  },
+  "What does the canteen serve on Fridays?": {
+   "reworded": "Friday canteen menu",
+   "found": null,
+   "passages": 0,
+   "search_ms": 4297
+  },
+  "How do I solve a quadratic equation?": {
+   "reworded": "Mathematical problem-solving methodology",
+   "found": null,
+   "passages": 0,
+   "search_ms": 5755
+  },
+  "What colour should my school uniform be?": {
+   "reworded": "school uniform colour specification",
+   "found": null,
+   "passages": 0,
+   "search_ms": 3455
+  }
+ }
+}
