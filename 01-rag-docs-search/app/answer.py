@@ -19,7 +19,8 @@ RULES = f"""You answer questions about a company handbook using ONLY the numbere
 
 REWORD = """You prepare searches in a company's handbook for its employees. Reply with one line of at most 12 words:
 the topic of the question in the formal words a company policy would use, for example "paid sick leave allowance" for
-"I got the flu, how long can I be ill?". Do not answer the question. Do not add facts, numbers or names."""
+"I got the flu, how long can I be ill?". Do not answer the question. Do not add facts, numbers or names.
+If the question is not about working at a company, reply exactly: NONE"""
 
 
 class LLMError(Exception):
@@ -40,7 +41,9 @@ class LLM:
 
     def reword(self, question: str) -> str:
         """The question in policy words, so "we just had a baby" also finds "parental leave"."""
-        return " ".join(plain(self.chat(REWORD, question)).split())[:150].strip(' ".')
+        words = " ".join(plain(self.chat(REWORD, question)).split())[:150].strip(' ".')
+        # A remark such as "this is outside company policy" would match real policies, so it must not be searched.
+        return "" if re.search(r"\bnone\b|\bquestion\b|\bcannot\b|\bcan't\b|outside the scope", words, re.I) else words
 
     def post(self, body: dict, effort: str | None) -> httpx.Response:
         if effort:                                          # its thinking counts as output, so leave room for both
