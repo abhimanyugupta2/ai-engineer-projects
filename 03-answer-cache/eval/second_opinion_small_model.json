@@ -1,0 +1,2593 @@
+{
+ "choosing": [
+  {
+   "first": "What are the best books on algorithms and data structures?",
+   "second": "What are the best algorithm books for beginners?",
+   "same": 1,
+   "score": 0.89,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What is the best gift to gift for a girlfriend on her birthday?",
+   "second": "What is the best gift for a friend on her birthday?",
+   "same": 0,
+   "score": 0.902,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How can I change my profile pic on Quora?",
+   "second": "How can I upload my profile picture in Quora?",
+   "same": 1,
+   "score": 0.901,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What type of government does Turkey have? How does it compare to the one in Brazil?",
+   "second": "What type of government does Turkey have? How does it compare to the one in Colombia?",
+   "same": 0,
+   "score": 0.951,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How can I become strong mentally?",
+   "second": "How can one become emotionally and mentally strong in life?",
+   "same": 1,
+   "score": 0.936,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "I am new in Newzealand so which is the good rental service or real state broker in newzealand?",
+   "second": "I want staying for six month in Newzealand so, Is there is any good broker or rental service?",
+   "same": 1,
+   "score": 0.882,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Which is the better city to live: Hyderabad or Pune?",
+   "second": "Which is the greatest city to live: Chennai or Hyderabad?",
+   "same": 0,
+   "score": 0.836,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What are characteristics of highly emotionally intelligent people?",
+   "second": "What are some characteristics and personality traits of charming and intelligent people?",
+   "same": 0,
+   "score": 0.835,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Which candidate is currently projected to win the 2016 election at this time?",
+   "second": "Who will win the 2016 U.S. presidential election and why?",
+   "same": 1,
+   "score": 0.84,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What are the lyrics to the Korean happy birthday song?",
+   "second": "What are the lyrics to the German happy birthday song?",
+   "same": 0,
+   "score": 0.863,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do we control our emotions?",
+   "second": "How can I control my emotion and fears?",
+   "same": 1,
+   "score": 0.917,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is the centroid of equilateral triangle?",
+   "second": "What is the centroid of a cube?",
+   "same": 0,
+   "score": 0.833,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What are the best home remedies for cold, cough, nausea, etc.?",
+   "second": "What are the best home-remedies for a persistent cough?",
+   "same": 0,
+   "score": 0.889,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How many species of giraffes are there?",
+   "second": "How many species are there?",
+   "same": 0,
+   "score": 0.844,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do you train your dog?",
+   "second": "How can I train my dogs to be polite?",
+   "same": 0,
+   "score": 0.828,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What's the biggest magazine/publication for doctors and/or medical students?",
+   "second": "Which are the best medical magazines for Doctors and MBBS students?",
+   "same": 1,
+   "score": 0.89,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Could Wonder woman defeat Thor?",
+   "second": "Who would win a fight between Wonder Woman and She Hulk?",
+   "same": 0,
+   "score": 0.805,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is the meaning of |x-y|?",
+   "second": "What is the meaning of (Y)?",
+   "same": 0,
+   "score": 0.874,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What are the best ways to lose weight in your face?",
+   "second": "How Can I lose more weight from my face?",
+   "same": 1,
+   "score": 0.931,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Do Quora users still see questions that are marked as needing improvement?",
+   "second": "Why my question is marked as needing improvements?",
+   "same": 1,
+   "score": 0.857,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do you filter merged cells in Excel?",
+   "second": "How do I merge multiple sheets into one filterable spreadsheet in Excel?",
+   "same": 0,
+   "score": 0.858,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Do Muslim women shave?",
+   "second": "Do Muslim women shave their legs?",
+   "same": 0,
+   "score": 0.929,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "When will Twitter die?",
+   "second": "Is Twitter dying or will it die soon?",
+   "same": 1,
+   "score": 0.932,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Is estrogen a lipid, carbohydrates, or protein?",
+   "second": "What are carbohydrates and lipids?",
+   "same": 0,
+   "score": 0.812,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What do you think, can Airpods be compatible to iPhone 6?",
+   "second": "Do Apple Airpods use bluetooth, or something else? What about when they are being used paired with an iPhone 6, is it still the same?",
+   "same": 0,
+   "score": 0.83,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is the difference between chart and graph?",
+   "second": "What are the differences between chart and graph? What are their similarities?",
+   "same": 1,
+   "score": 0.957,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How does the increase in interest rate causes the price level to rise?",
+   "second": "How do higher price levels cause higher interest rates?",
+   "same": 0,
+   "score": 0.931,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How can I ask long questions?",
+   "second": "How can I ask a long question that needs explanation on Quora?",
+   "same": 1,
+   "score": 0.874,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Why are constellations considered to be important?",
+   "second": "Why are constellations so significant?",
+   "same": 1,
+   "score": 0.921,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Can you make funnel cake batter with pancake mix?",
+   "second": "How can I make a funnel cake with pancake mix?",
+   "same": 0,
+   "score": 0.925,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What is the best Instagram bot that automatically like hashtags you choose?",
+   "second": "What are the cheapest/free Instagram bots that automatically like hashtags you recommend?",
+   "same": 0,
+   "score": 0.946,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Is it wrong for me to ask a handicapped person if they need assistance?",
+   "second": "Is it better to ask a disabled person if they need help or wait until they ask for it?",
+   "same": 1,
+   "score": 0.879,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Why do you need computer?",
+   "second": "Why do we need computers?",
+   "same": 1,
+   "score": 0.965,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How can I hack someone's Wi-Fi password?",
+   "second": "How can I learn to hack Wi-Fi or another thing on the web?",
+   "same": 1,
+   "score": 0.859,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is the most beautiful name?",
+   "second": "What is the most beautiful name for a female?",
+   "same": 0,
+   "score": 0.929,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Is there a multiverse?",
+   "second": "Is the multiverse a universe?",
+   "same": 0,
+   "score": 0.932,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do I play my part in ousting Modi and making Arvind Kejriwal PM in 2019?",
+   "second": "How can I play my part to make Arvind Kejriwal the PM of India in 2019?",
+   "same": 1,
+   "score": 0.957,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Do Microsoft employees ever use Macs at work? Do Apple employees ever use Windows PCs at work?",
+   "second": "Do engineers use Macs or PCs?",
+   "same": 0,
+   "score": 0.819,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do I become a real estate agent in Wisconsin?",
+   "second": "How do you become a real estate agent?",
+   "same": 0,
+   "score": 0.858,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How can I find a job that I think I could enjoy doing?",
+   "second": "How do I find the job I want?",
+   "same": 1,
+   "score": 0.834,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Why are critics so hard on DCEU movies?",
+   "second": "What is the reason critics hate dceu movies?",
+   "same": 1,
+   "score": 0.901,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What is wrong with India's education system?",
+   "second": "What are the Major problems in Indian education system?",
+   "same": 1,
+   "score": 0.904,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What are covalent bonds? How do they occur?",
+   "second": "What is a Covalent bond?",
+   "same": 1,
+   "score": 0.882,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How do I increase the rank on my website in SEO?",
+   "second": "What are some tips on how to increase rank in search engines?",
+   "same": 1,
+   "score": 0.907,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How can I stop binge eating?",
+   "second": "How do I stop stress eating?",
+   "same": 0,
+   "score": 0.861,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Why do certain people answer a question with a question instead of just giving you a straight answer?",
+   "second": "Why do people question answer a question with a question?",
+   "same": 1,
+   "score": 0.888,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Which is the best mobile below 15000?",
+   "second": "Which is the best phone below 15000?",
+   "same": 1,
+   "score": 0.942,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Is it really possible to lose fat and gain muscle at the same time?",
+   "second": "How can I lower my body fat, while gaining lean muscles at the same time?",
+   "same": 0,
+   "score": 0.857,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How is 0! =1?",
+   "second": "Why is 0! equal to 1?",
+   "same": 1,
+   "score": 0.878,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What are some of the best research topics on development economics?",
+   "second": "What are some good research topics on public economics?",
+   "same": 0,
+   "score": 0.846,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How did Arrival (2016 movie) get greenlit? What's the backstory of how the movie got made?",
+   "second": "How did Sully (2016 movie) get greenlit? What's the backstory of how the movie got made?",
+   "same": 0,
+   "score": 0.899,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Should junk food be banned in school?",
+   "second": "Should we ban junk food?",
+   "same": 0,
+   "score": 0.906,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What are common tactics and bluffing strategies in Texas Hold'em poker?",
+   "second": "What are some basic strategies for Texas Holdem?",
+   "same": 1,
+   "score": 0.856,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "For how much can I sell my Instagram account with 100k followers?",
+   "second": "How much does an Instagram page with at least 100k active followers cost?",
+   "same": 0,
+   "score": 0.876,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How can I be a really great conversationalist?",
+   "second": "How can I be the best conversationalist?",
+   "same": 1,
+   "score": 0.953,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What kind of animals are distinct to North America?",
+   "second": "What are common animals native to North America?",
+   "same": 1,
+   "score": 0.924,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is the best iPod video converter?",
+   "second": "What is the best video converting software?",
+   "same": 0,
+   "score": 0.848,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is the function of mucus in the stomach?",
+   "second": "What is the function of mucus in the lungs?",
+   "same": 0,
+   "score": 0.876,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is the best way to make money fast?",
+   "second": "How I can make money fast?",
+   "same": 1,
+   "score": 0.953,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What are some of the most common questions asked in interviews?",
+   "second": "What are the basic questions asked in a job interview?",
+   "same": 0,
+   "score": 0.875,
+   "checked": true,
+   "reuse": true
+  }
+ ],
+ "own": [
+  {
+   "first": "How can I track my order?",
+   "second": "Where can I see the status of my order?",
+   "same": 1,
+   "score": 0.856,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "I forgot my password, what should I do?",
+   "second": "How do I get back in if I can't remember my password?",
+   "same": 1,
+   "score": 0.881,
+   "checked": null,
+   "reuse": false
+  },
+  {
+   "first": "How do I change my delivery address?",
+   "second": "can i update the address for my delivery",
+   "same": 1,
+   "score": 0.923,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How long does shipping take?",
+   "second": "How many days does delivery take?",
+   "same": 1,
+   "score": 0.863,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do I cancel my subscription?",
+   "second": "I want to stop my subscription",
+   "same": 1,
+   "score": 0.921,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What are your opening hours?",
+   "second": "When are you open?",
+   "same": 1,
+   "score": 0.898,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How do I contact customer support?",
+   "second": "How can I talk to someone from support?",
+   "same": 1,
+   "score": 0.826,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Can I pay with PayPal?",
+   "second": "Do you accept PayPal?",
+   "same": 1,
+   "score": 0.908,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do I return an item?",
+   "second": "What is the process for sending a product back?",
+   "same": 1,
+   "score": 0.821,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Where can I download my invoice?",
+   "second": "How do I get a copy of my invoice?",
+   "same": 1,
+   "score": 0.893,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "My card was declined, why?",
+   "second": "Why was my card payment rejected?",
+   "same": 1,
+   "score": 0.883,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How do I delete my account?",
+   "second": "how to close my account permanently",
+   "same": 1,
+   "score": 0.835,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Do you ship to Canada?",
+   "second": "Can I get my order delivered to Canada?",
+   "same": 1,
+   "score": 0.858,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do I turn on two-factor authentication?",
+   "second": "how can i enable 2FA",
+   "same": 1,
+   "score": 0.808,
+   "checked": null,
+   "reuse": false
+  },
+  {
+   "first": "How do I change my email address?",
+   "second": "I need to update the email on my account",
+   "same": 1,
+   "score": 0.841,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What is the minimum order amount?",
+   "second": "What's the smallest amount I can order for?",
+   "same": 1,
+   "score": 0.893,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "When will I get my refund?",
+   "second": "How long until my refund arrives?",
+   "same": 1,
+   "score": 0.92,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do I report a lost card?",
+   "second": "I lost my card, how do I report it?",
+   "same": 1,
+   "score": 0.968,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Is there a student discount?",
+   "second": "Do students get a discount?",
+   "same": 1,
+   "score": 0.952,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "The app keeps crashing, how do I fix it?",
+   "second": "What can I do if the app crashes all the time?",
+   "same": 1,
+   "score": 0.914,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Can I change my order after placing it?",
+   "second": "Is it possible to edit an order I already placed?",
+   "same": 1,
+   "score": 0.893,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How do I redeem a gift card?",
+   "second": "How can I use my gift card?",
+   "same": 1,
+   "score": 0.883,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What documents do I need for a loan?",
+   "second": "Which papers are required to apply for a loan?",
+   "same": 1,
+   "score": 0.888,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How do I stop getting marketing emails?",
+   "second": "How can I unsubscribe from your newsletter?",
+   "same": 1,
+   "score": 0.769,
+   "checked": null,
+   "reuse": false
+  },
+  {
+   "first": "Is my payment information safe?",
+   "second": "How secure are my payment details?",
+   "same": 1,
+   "score": 0.929,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How do I upgrade my plan?",
+   "second": "How can I move to a higher plan?",
+   "same": 1,
+   "score": 0.833,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Why can't I log in?",
+   "second": "Why am I not able to log in to my account?",
+   "same": 1,
+   "score": 0.898,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Do you offer free shipping?",
+   "second": "Is delivery free?",
+   "same": 1,
+   "score": 0.809,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How do I book an appointment?",
+   "second": "how to make an appointment",
+   "same": 1,
+   "score": 0.954,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Can I use one account on two devices?",
+   "second": "Is it possible to use the same account on 2 devices?",
+   "same": 1,
+   "score": 0.959,
+   "checked": null,
+   "reuse": false
+  },
+  {
+   "first": "How do I activate my card?",
+   "second": "How do I cancel my card?",
+   "same": 0,
+   "score": 0.774,
+   "checked": null,
+   "reuse": false
+  },
+  {
+   "first": "How do I close my account?",
+   "second": "How do I open an account?",
+   "same": 0,
+   "score": 0.767,
+   "checked": null,
+   "reuse": false
+  },
+  {
+   "first": "How do I unblock my card?",
+   "second": "How do I unblock my account?",
+   "same": 0,
+   "score": 0.927,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Can I get a refund within 30 days?",
+   "second": "Can I get a refund within 60 days?",
+   "same": 0,
+   "score": 0.917,
+   "checked": null,
+   "reuse": false
+  },
+  {
+   "first": "Is delivery to Goa available?",
+   "second": "Is delivery to Pune available?",
+   "same": 0,
+   "score": 0.849,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do I turn on notifications?",
+   "second": "How do I turn off notifications?",
+   "same": 0,
+   "score": 0.876,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Why was my payment accepted twice?",
+   "second": "Why was my payment not accepted?",
+   "same": 0,
+   "score": 0.873,
+   "checked": null,
+   "reuse": false
+  },
+  {
+   "first": "How do I change my password?",
+   "second": "How do I change my username?",
+   "same": 0,
+   "score": 0.856,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is the fee for sending money?",
+   "second": "What is the fee for receiving money?",
+   "same": 0,
+   "score": 0.942,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Can I return an opened item?",
+   "second": "Can I return an unopened item?",
+   "same": 0,
+   "score": 0.901,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do I add a user to my team?",
+   "second": "How do I remove a user from my team?",
+   "same": 0,
+   "score": 0.824,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "When does my free trial start?",
+   "second": "When does my free trial end?",
+   "same": 0,
+   "score": 0.926,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do I upgrade my plan?",
+   "second": "How do I downgrade my plan?",
+   "same": 0,
+   "score": 0.838,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is the maximum loan amount?",
+   "second": "What is the minimum loan amount?",
+   "same": 0,
+   "score": 0.877,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Do you deliver on Sundays?",
+   "second": "Do you deliver on Saturdays?",
+   "same": 0,
+   "score": 0.864,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do I increase my credit limit?",
+   "second": "How do I check my credit limit?",
+   "same": 0,
+   "score": 0.844,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Can I pay before delivery?",
+   "second": "Can I pay after delivery?",
+   "same": 0,
+   "score": 0.924,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do I update the app on iPhone?",
+   "second": "How do I update the app on Android?",
+   "same": 0,
+   "score": 0.866,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is the interest rate on a home loan?",
+   "second": "What is the interest rate on a car loan?",
+   "same": 0,
+   "score": 0.884,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Where is my order?",
+   "second": "Where is my refund?",
+   "same": 0,
+   "score": 0.782,
+   "checked": null,
+   "reuse": false
+  },
+  {
+   "first": "Why is my order late?",
+   "second": "Why is my order cancelled?",
+   "same": 0,
+   "score": 0.832,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Can I transfer money to a friend?",
+   "second": "Can I request money from a friend?",
+   "same": 0,
+   "score": 0.887,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do I download the app?",
+   "second": "How do I delete the app?",
+   "same": 0,
+   "score": 0.702,
+   "checked": null,
+   "reuse": false
+  },
+  {
+   "first": "Is the basic plan free?",
+   "second": "Is the premium plan free?",
+   "same": 0,
+   "score": 0.847,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How much does the monthly plan cost?",
+   "second": "How much does the yearly plan cost?",
+   "same": 0,
+   "score": 0.889,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Who can see my profile?",
+   "second": "Who can edit my profile?",
+   "same": 0,
+   "score": 0.84,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What happens if I pay on time?",
+   "second": "What happens if I don't pay on time?",
+   "same": 0,
+   "score": 0.938,
+   "checked": null,
+   "reuse": false
+  },
+  {
+   "first": "How do I log in?",
+   "second": "How do I log out?",
+   "same": 0,
+   "score": 0.915,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Can I use the card in India?",
+   "second": "Can I use the card outside India?",
+   "same": 0,
+   "score": 0.947,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do I change the delivery date?",
+   "second": "How do I change the delivery address?",
+   "same": 0,
+   "score": 0.9,
+   "checked": false,
+   "reuse": false
+  }
+ ],
+ "unseen": [
+  {
+   "first": "Who exactly is successful?",
+   "second": "What exactly is success?",
+   "same": 1,
+   "score": 0.872,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How have birds evolved during the past one thousand years?",
+   "second": "How was insects evolved over the past one thousand years?",
+   "same": 0,
+   "score": 0.868,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Why is there a dispute over territory and rights in the South China Sea?",
+   "second": "What is the South China Sea dispute?",
+   "same": 1,
+   "score": 0.924,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How can I stop smoking a cigarette?",
+   "second": "How do I stop smoking cravings?",
+   "same": 0,
+   "score": 0.91,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What is the Dedekind Cut and the construction of real numbers?",
+   "second": "How do Dedekind cuts help us in constructing real numbers from rational numbers?",
+   "same": 1,
+   "score": 0.942,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Where can I buy best quality customized cupcakes in Gold Coast?",
+   "second": "Where can I buy special flavor cupcake at Gold Coast?",
+   "same": 1,
+   "score": 0.926,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Where can I find a list of all the birds in Pokemon?",
+   "second": "Where can I find a list of Pokemon by evolution?",
+   "same": 0,
+   "score": 0.853,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do I find a WhatsApp group that aims to improve English?",
+   "second": "What do you think about WhatsApp groups for improving my English?",
+   "same": 0,
+   "score": 0.918,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Is Donald Trump really that stupid or is it all an act?",
+   "second": "Is Trump really dumb and ignorant, or is it all just an act?",
+   "same": 1,
+   "score": 0.935,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What tips can you give to someone just starting to learn Italian?",
+   "second": "What advice would you give someone who will start learning Italian?",
+   "same": 1,
+   "score": 0.939,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Can people who did not accept you as a friend in Snapchat open your snaps?",
+   "second": "Can you open a snapchat without being friends?",
+   "same": 0,
+   "score": 0.892,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Why is the American flag inverted on House of Cards?",
+   "second": "Why is the USA flag upside down in the title sequence of House of Cards?",
+   "same": 1,
+   "score": 0.943,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Who should join the Quora?",
+   "second": "Who joins Quora?",
+   "same": 1,
+   "score": 0.934,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How dangerous is sugar to our health?",
+   "second": "Do we know how sugar affects our health?",
+   "same": 0,
+   "score": 0.866,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "\"Why do Quora staff members mark question for \"\"needing improvement\"\" when the question was asked using proper English?\"",
+   "second": "Why is Quora trying to mark every other questions as needing improvement even if the details are given properly?",
+   "same": 0,
+   "score": 0.821,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is a suitable solar panel installation provider in Sun Valley, California CA?",
+   "second": "What is a suitable solar panel installation provider in Tivy Valley, California CA?",
+   "same": 0,
+   "score": 0.92,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is uncertainity principle ?",
+   "second": "What is Heisenberg's uncertainty principle and why is it important?",
+   "same": 0,
+   "score": 0.821,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do I uninstall APK files on Android phone?",
+   "second": "How can I find uninstalled APK files on my Android phone?",
+   "same": 0,
+   "score": 0.933,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Why is The Joker insane?",
+   "second": "Is The Joker insane?",
+   "same": 1,
+   "score": 0.93,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How was Hitler able to rebuild Germany so quickly?",
+   "second": "Why was Hitler so successful in the economic revival of Germany after WWI?",
+   "same": 1,
+   "score": 0.804,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What is the corporate culture like at Strategic Energy? How is the culture different than other companies?",
+   "second": "What is the corporate culture like at NRG Energy? How is the culture different than other companies?",
+   "same": 0,
+   "score": 0.878,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is the best natural remedy for cough and cold?",
+   "second": "What are the best natural remedies for cold symptoms?",
+   "same": 0,
+   "score": 0.892,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What evidence would convince atheists that God exists?",
+   "second": "How would you convince me of the existence of God knowing that I'm an atheist?",
+   "same": 1,
+   "score": 0.858,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Where did you meet your partner?",
+   "second": "How or where did you meet your spouse/partner?",
+   "same": 1,
+   "score": 0.947,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do I get rid of face pimples?",
+   "second": "How can I get rid of pimples all over my face?",
+   "same": 1,
+   "score": 0.953,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Is Greece the future of the USA?",
+   "second": "What is the future of Greece?",
+   "same": 0,
+   "score": 0.909,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Why the fuck do people use Quora?",
+   "second": "Why are people using Quora?",
+   "same": 1,
+   "score": 0.912,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Which is the best Business school in the World?",
+   "second": "What are some of the best business schools in world?",
+   "same": 1,
+   "score": 0.952,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How do I find the real time location of a cell phone number?",
+   "second": "How can I locate a cell phone location?",
+   "same": 1,
+   "score": 0.896,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Does writing on Quora help improve communication and grammatical skills?",
+   "second": "Does answering in Quora help improve my writing skills?",
+   "same": 1,
+   "score": 0.907,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Which are the Best Known Drop Shipping Companies in India for Retail eCommerce?",
+   "second": "What is the best Indian shipping service for ecommerce?",
+   "same": 0,
+   "score": 0.871,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How can I delete my own question from Quora?",
+   "second": "Can I delete all the questions I asked on Quora?",
+   "same": 1,
+   "score": 0.863,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Which football stadium is best in the world?",
+   "second": "What are the best football stadiums in the world and why?",
+   "same": 0,
+   "score": 0.954,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do I ask a really great question on Quora?",
+   "second": "How do I ask a question on Quora properly?",
+   "same": 1,
+   "score": 0.881,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Can I retrieve deleted messages on Instagram?",
+   "second": "How can I get deleted messages from Instagram?",
+   "same": 1,
+   "score": 0.955,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What do you think would be the worst thing that can happen if Trump is elected as president?",
+   "second": "What is the worst thing that could happen in a Donald Trump presidency?",
+   "same": 1,
+   "score": 0.94,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How nerdy is MIT?",
+   "second": "How nerdy are MIT students?",
+   "same": 1,
+   "score": 0.962,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What suggestions can be considered for improving the Indian education system?",
+   "second": "How can India revamp its education system?",
+   "same": 1,
+   "score": 0.874,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What would happen if you swallowed bleach?",
+   "second": "What happens if you swallow bleach?",
+   "same": 1,
+   "score": 0.968,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Will the value of Indian rupee increase after the ban of 500 and 1000 rupee notes?",
+   "second": "What will be the consequences of 500 and 1000 rupee notes banning?",
+   "same": 1,
+   "score": 0.889,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What are the ways to commit suicide?",
+   "second": "What is the most painless way to commit suicide?",
+   "same": 1,
+   "score": 0.898,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is unusual or different about the food and cuisine in Syria?",
+   "second": "What is unusual or different about the food and cuisine in Australia?",
+   "same": 0,
+   "score": 0.801,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What are the best fantasy series you can recommend to me to read?",
+   "second": "What's the best fantasy series I should read? ",
+   "same": 1,
+   "score": 0.952,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What are some of the funniest jokes you've ever heard?",
+   "second": "What are the funniest jokes of all times?",
+   "same": 1,
+   "score": 0.889,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How are people able to hide their mutual friends on Facebook? What is the way?",
+   "second": "How do you find mutual friends on Facebook?",
+   "same": 0,
+   "score": 0.832,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do you deal with existential depression?",
+   "second": "How do I overcome existential depression?",
+   "same": 1,
+   "score": 0.955,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What are examples of producers in a deciduous forest?",
+   "second": "What are some examples of plants in the deciduous forest?",
+   "same": 0,
+   "score": 0.908,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How can I be a badass like harvey specter?",
+   "second": "How do I become more like Harvey Specter?",
+   "same": 1,
+   "score": 0.912,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Why do people ask questions on Quora that are easily to find answers too on Google?",
+   "second": "Why do people ask question on Quora that can be easily and definitively answered by Googling?",
+   "same": 1,
+   "score": 0.949,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Have you ever quit Facebook?",
+   "second": "How can I quit Facebook?",
+   "same": 0,
+   "score": 0.843,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is the best tea?",
+   "second": "What is the best tea in China?",
+   "same": 0,
+   "score": 0.897,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Are there any universities in the UK that accept GRE+TOEFL scores?",
+   "second": "What are the universities in the UK for MS that accept admission for computer science by GRE score?",
+   "same": 0,
+   "score": 0.849,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is the worst thing that someone has done to you and how do you feel about it now?",
+   "second": "What is the worst thing that you have done?",
+   "same": 0,
+   "score": 0.838,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is the best coaching institute for gmat in Delhi?",
+   "second": "What are some of the best coaching institutes for GMAT in Delhi/NCR?",
+   "same": 1,
+   "score": 0.959,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Why did my answer collapse?",
+   "second": "Why are answers and reviews on Quora collapsed?",
+   "same": 0,
+   "score": 0.821,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Why is NDTV india and The Telegraph are so anti-Modi or so pro-Congress?",
+   "second": "Why is NDTV (a news channel in India) so anti-Modi or so pro-Congress?",
+   "same": 0,
+   "score": 0.952,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What are the absolute best sites for airfare?",
+   "second": "Where can I find the best deals on airfare?",
+   "same": 1,
+   "score": 0.896,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How is a small nation like Israel so technologically advanced and powerful?",
+   "second": "What makes Israel such a powerful country?",
+   "same": 0,
+   "score": 0.841,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "\u03bcTorrent: What motivates people to upload torrents?",
+   "second": "How do people benefit from uploading torrents?",
+   "same": 0,
+   "score": 0.84,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is actual meaning of life? Indeen, it depend on perception of people or other thing?",
+   "second": "What is the meaning and purpose to life?",
+   "same": 1,
+   "score": 0.811,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is the single most important thing in your life right now?",
+   "second": "What is the single most important thing in your life today?",
+   "same": 1,
+   "score": 0.963,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Can I install a tablet in my car?",
+   "second": "How do you install a tablet into a car?",
+   "same": 1,
+   "score": 0.924,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Is dog really a best friend to humans?",
+   "second": "Are dogs really man's best friend?",
+   "same": 1,
+   "score": 0.942,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What are some of the funny jokes on Modi?",
+   "second": "What are some trolls on Narendra Modi?",
+   "same": 1,
+   "score": 0.826,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What data science and machine learning career opportunities are there at Apple?",
+   "second": "What data science and machine learning career opportunities are there at Fitbit?",
+   "same": 0,
+   "score": 0.845,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Where is the Nile river located and what is the importance of the Nile river?",
+   "second": "Where is the Nile river?",
+   "same": 1,
+   "score": 0.891,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Will accountants be replaced by computers?",
+   "second": "Will a tax accountant be replaced by computers?",
+   "same": 1,
+   "score": 0.954,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Why do people ask questions on Quora that are easily answerable via a quick internet search?",
+   "second": "Why do so many people ask google-able questions on Quora?",
+   "same": 1,
+   "score": 0.839,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "When was baseball created and how was it created? How did the sport affect the U.S.?",
+   "second": "How was the modern baseball created?",
+   "same": 1,
+   "score": 0.853,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Does UPS make Christmas eve deliveries?",
+   "second": "What time does UPS stop delivering on Christmas Eve?",
+   "same": 1,
+   "score": 0.878,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Who are the best personal financial advisors in Davenport, IA for people saving for retirement? What were your experiences with them?",
+   "second": "Who are the best personal financial advisors in Ames, IA for people saving for retirement? What were your experiences with them?",
+   "same": 0,
+   "score": 0.917,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do I get winter internship at iit for electrical student?",
+   "second": "How do I get internship at any of the IITs or IISc?",
+   "same": 1,
+   "score": 0.83,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do people live in North Korea?",
+   "second": "Is North Korea a good place to live?",
+   "same": 0,
+   "score": 0.846,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Has a question on Quora never been answered? What was that question?",
+   "second": "Why are there so many questions on Quora that don't have answers?",
+   "same": 0,
+   "score": 0.809,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What are the various ways through which one can earn money online?",
+   "second": "How can we earn money online in india?",
+   "same": 1,
+   "score": 0.843,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Where can I found best quality PVC horse fencing products in Sydney?",
+   "second": "Where can I found highest quality and most durable horse fences in Sydney?",
+   "same": 0,
+   "score": 0.901,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Can illegal immigrants vote in presidential election?",
+   "second": "How do illegal immigrants illegally vote during presidential elections?",
+   "same": 1,
+   "score": 0.946,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What proof is there of life after death?",
+   "second": "What shall be those proofs of a life after death?",
+   "same": 0,
+   "score": 0.962,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Which is the best PSX emulator for Windows 7?",
+   "second": "What are some good examples of SNES emulators that work with Windows 7?",
+   "same": 0,
+   "score": 0.819,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How can one develop thinking skills?",
+   "second": "How do I increase my thinking skills?",
+   "same": 1,
+   "score": 0.902,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How can I become a porn star?",
+   "second": "How do I become an adult pornstar?",
+   "same": 1,
+   "score": 0.931,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Why are British banks considering relocating to Europe in the wake of the Brexit vote?",
+   "second": "Why is the UK banking sector affected by the Brexit?",
+   "same": 0,
+   "score": 0.85,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Why is the Seven Years War not considered a world war?",
+   "second": "Why isn't the Seven Years' War considered the first World War?",
+   "same": 1,
+   "score": 0.926,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How powerful will the James Webb Space Telescope be?",
+   "second": "What kind of things are we going to see with the James Webb Space Telescope (JWST)?",
+   "same": 1,
+   "score": 0.803,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is the best way to learn Javascript in a weekend?",
+   "second": "What is the best way to learn JavaScript?",
+   "same": 0,
+   "score": 0.892,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Who opposed the 17th ammendment?",
+   "second": "Who supported the 17th Amendment to the US Constitution?",
+   "same": 0,
+   "score": 0.841,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How difficult to switch from manual testing to automation testing?",
+   "second": "Which automation tool is good for switching from manual to automation testing?",
+   "same": 0,
+   "score": 0.892,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How does unaccounted/black money affect a country's economy?",
+   "second": "How does black money impact a nation's economy?",
+   "same": 1,
+   "score": 0.908,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What are the unique characteristics of a German Shepherd/Great Pyrenees mix?",
+   "second": "How do you breed a German Shepherd/Great Pyrenees mix?",
+   "same": 0,
+   "score": 0.84,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Why does temperature decrease when altitude increases?",
+   "second": "Why does the air temperature decrease with an increase in height?",
+   "same": 1,
+   "score": 0.9,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What makes you happy about India?",
+   "second": "What makes everyone happy about India?",
+   "same": 0,
+   "score": 0.958,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Which is the best QuickBooks Tech Support Number in New York, USA?",
+   "second": "Which is the best QuickBooks proadvisor tech support number?",
+   "same": 1,
+   "score": 0.865,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is wrong with the educational system of the U.S.A?",
+   "second": "What is wrong with the U.S. education system and how can students protest it?",
+   "same": 1,
+   "score": 0.897,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How should I prepare for physics NEET 2017 and from where do I start ?",
+   "second": "How do I prepare for NEET 2017?",
+   "same": 1,
+   "score": 0.872,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is a good stock?",
+   "second": "What are some good stock ideas?",
+   "same": 0,
+   "score": 0.863,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "I want to play the bass guitar, what do you reccomend I buy?",
+   "second": "I want to learn to play a bass guitar. What should I look for when I am buying one?",
+   "same": 1,
+   "score": 0.916,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How can gain my weight?",
+   "second": "What is the best weight gain treatment for gaining weight?",
+   "same": 1,
+   "score": 0.81,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What will be the effect of banning 500 and 1000 Rs notes on real estate sector in India? Can we expect sharp fall in prices in short/long term?",
+   "second": "How will the ban on 500 and 1000 rupee notes effect land/house rates?",
+   "same": 1,
+   "score": 0.887,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Is demonetization a failure?",
+   "second": "Is demonetization a failed move?",
+   "same": 1,
+   "score": 0.944,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How do I get back in my old Facebook account?",
+   "second": "How can I get back into my Facebook account?",
+   "same": 0,
+   "score": 0.955,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How did Dr. B.R. Ambedkar wrote this big constitution of India?",
+   "second": "How was Dr. B. R. Ambedkar chosen as the leader of the constituent assembly drafting the constitution of India? What is the story?",
+   "same": 1,
+   "score": 0.864,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Can a person be in love with two persons at a same time?",
+   "second": "Do you think someone can be in love with two persons at a time?",
+   "same": 1,
+   "score": 0.948,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Why testes are outside the body?",
+   "second": "Why are testes placed in a sac outside of the inner body?",
+   "same": 1,
+   "score": 0.895,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How do you think you can change your destiny?",
+   "second": "How can I change my destiny?",
+   "same": 1,
+   "score": 0.899,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What happens to our body after we die?",
+   "second": "What happens after you die? (Human Being)",
+   "same": 1,
+   "score": 0.938,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How can I create WordPress theme?",
+   "second": "How can I customize a WordPress theme?",
+   "same": 0,
+   "score": 0.9,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How does Search Engine Optimization work?",
+   "second": "How is search engine optimization done?",
+   "same": 0,
+   "score": 0.954,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What can I do to make my hair thick and grow faster?",
+   "second": "What can I do to make my hair grow faster?",
+   "same": 0,
+   "score": 0.951,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Dating and Relationships: How can I find out what social media my husband is on for free?",
+   "second": "How can I find out whether my partner is using dating sites?",
+   "same": 0,
+   "score": 0.805,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Who will be the CM in Delhi?",
+   "second": "Who is CM of Delhi?",
+   "same": 0,
+   "score": 0.933,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Is neuroleptic-induced dystonia reversible?",
+   "second": "Is antipsychotic-induced dystonia reversible?",
+   "same": 1,
+   "score": 0.942,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How are the numbers of Social Security determined?",
+   "second": "How are Social Security numbers assigned?",
+   "same": 1,
+   "score": 0.891,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Which dishes are famous in jaipur?",
+   "second": "Which dishes are famous in jodhpur?",
+   "same": 0,
+   "score": 0.843,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is the best compliment you ever got from anyone?",
+   "second": "What is the best compliment you've ever got?",
+   "same": 1,
+   "score": 0.961,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How do I make friends with guys?.?",
+   "second": "Why do I only make friends with guys?",
+   "same": 0,
+   "score": 0.804,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do I keep hermit crabs as pets?",
+   "second": "How do you hand feed a hermit crab?",
+   "same": 0,
+   "score": 0.85,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How should I impress a Punjabi boy?",
+   "second": "What are some good ways to impress a Punjabi girl?",
+   "same": 0,
+   "score": 0.868,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do you write a script?",
+   "second": "How do I write scripts creatively?",
+   "same": 0,
+   "score": 0.916,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do I start conversation with a girl at my workspace?",
+   "second": "How do I start a conversation with girl?",
+   "same": 1,
+   "score": 0.862,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What does CloudFlare do?",
+   "second": "Is CloudFlare useful?",
+   "same": 0,
+   "score": 0.932,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How can I self-publish a book in Korea?",
+   "second": "How do I self publish a book?",
+   "same": 0,
+   "score": 0.841,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How do I change non replaceable batteries in smartphones?",
+   "second": "How do I replace Xperia ZL battery?",
+   "same": 0,
+   "score": 0.805,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "The Hobbit (1937 book): What did the sign on Bilbo's door mean?",
+   "second": "The Hobbit (1937 book): What did the sing on babblos door mean?",
+   "same": 1,
+   "score": 0.889,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Is the era of PC gaming coming to a close?",
+   "second": "Is PC gaming on the decline?",
+   "same": 1,
+   "score": 0.909,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What is it like to have a boyfriend in Indian army?",
+   "second": "Why it is like to have a boyfriend in Indian Army?",
+   "same": 1,
+   "score": 0.954,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How is the neurological disorder known as chronic inflammatory demyelinating polyneuropathy (CIDP) treated?",
+   "second": "How is the neurological disorder known as chronic inflammatory demyelinating polyneuropathy (CIDP) identified?",
+   "same": 1,
+   "score": 0.91,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do you know if you have low sperm count?",
+   "second": "I believe I have low sperm count, how would I find out for sure?",
+   "same": 1,
+   "score": 0.929,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Is it hard to make an app out of a webpage?",
+   "second": "How hard is it to make an app?",
+   "same": 0,
+   "score": 0.876,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Did the Ancient Egyptians, Mesopotamians, Indians, Chinese, Japanese, Mayans, Aztecs, Incans, Carthaginians, and Africans use the scientific method?",
+   "second": "Did the medieval Turks/Persians/Arabs/Muslims/Jews use the scientific method?",
+   "same": 0,
+   "score": 0.848,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What are some Pokemon Go hacks?",
+   "second": "What are some of the best Pokemon Go hacks?",
+   "same": 1,
+   "score": 0.969,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How much beans required to fill XL bean bag?",
+   "second": "Which beans are used in bean bags?",
+   "same": 0,
+   "score": 0.806,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How should one perfect the perfection?",
+   "second": "How can I become perfect in everything?",
+   "same": 0,
+   "score": 0.885,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What are some things that you want your fellow Indian citizens to stop doing?",
+   "second": "What is that one thing you want Indians to stop doing?",
+   "same": 1,
+   "score": 0.938,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is Sunny Leone's husband made of?",
+   "second": "Who is Sunny Leone's Husband?",
+   "same": 0,
+   "score": 0.857,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What laundry detergent do you use?",
+   "second": "What are the best laundry detergents?",
+   "same": 0,
+   "score": 0.913,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Where  can i sell a business idea?",
+   "second": "Where can I sell my idea?",
+   "same": 1,
+   "score": 0.962,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Is desalination a solution for water problems in Tamil Nadu?",
+   "second": "Could desalination be a solution to the Cauvery (Kaveri) issue?",
+   "same": 1,
+   "score": 0.822,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What's your favorite retro console?",
+   "second": "What is your favorite retro PC game?",
+   "same": 0,
+   "score": 0.892,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Why is Donald Trump a misogynist piece of donut?",
+   "second": "Donald Trump: Does Donald Trump have misogynistic views?",
+   "same": 0,
+   "score": 0.855,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What are shampoos that make your hair grow faster?",
+   "second": "Is there a shampoo that will help my hair to grow faster?",
+   "same": 1,
+   "score": 0.956,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Is it possible to stop masturbating?",
+   "second": "How can we reduce masturbating?",
+   "same": 1,
+   "score": 0.814,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Who gained the most during the eurozone debt and financial crisis?",
+   "second": "Who lost the most during the Eurozone debt and financial crisis?",
+   "same": 0,
+   "score": 0.915,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What does Trident do?",
+   "second": "What is trident company?",
+   "same": 0,
+   "score": 0.827,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Should you cook ham?",
+   "second": "What is the best way to cook a ham?",
+   "same": 0,
+   "score": 0.906,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Who is better Donald Trump or Hillary Clinton?",
+   "second": "Which presidential candidate is better: Trump or Clinton?",
+   "same": 1,
+   "score": 0.929,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Where is the Indian currency printed in India?",
+   "second": "What machine is used to print Indian currency?",
+   "same": 0,
+   "score": 0.88,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What's the different between heart, soul and mind?",
+   "second": "What is the difference between mind and heart?",
+   "same": 0,
+   "score": 0.935,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What does it mean when standard deviation is below the mean?",
+   "second": "What does it mean when standard deviation is higher than the mean?",
+   "same": 0,
+   "score": 0.905,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What's the most profitable business ever?",
+   "second": "What are the most profitable business sectors?",
+   "same": 1,
+   "score": 0.849,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Why do so many people think that people have souls despite absolutely no scientific evidence of this what so ever?",
+   "second": "Why do so many people believe in the existence of the soul when there is no evidence of it?",
+   "same": 1,
+   "score": 0.914,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What are the advantages and disadvantages of database management systems?",
+   "second": "What are the advantages and disadvantages of the database management system approach vs. file based systems approach?",
+   "same": 0,
+   "score": 0.914,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What will be the effect of banning 500 and 1000 Rs notes on real estate sector in India? Can we expect sharp fall in prices in short/long term?",
+   "second": "How will real estate prices be affected in India after banning of 500 and 1000 rupees notes?",
+   "same": 1,
+   "score": 0.936,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What determines whether a child gets an innie or outie belly button?",
+   "second": "Are there any advantages or disadvantages of an innie or outie belly button?",
+   "same": 0,
+   "score": 0.845,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What are the best aspects of working at United Community?",
+   "second": "What are the best aspects of working at United Rentals?",
+   "same": 0,
+   "score": 0.881,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "\"What makes you believe that \"\"Everything happens for a good reason\"\"?\"",
+   "second": "Do you believe everything happens for a reason?",
+   "same": 1,
+   "score": 0.908,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do Arabs view Indians, Pakistanis and Bangladeshis?",
+   "second": "How do Turkish people view Indians, Pakistanis and Bangladeshis?",
+   "same": 0,
+   "score": 0.853,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do I prevent Netflix from crashing?",
+   "second": "How can I prevent Silverlight from crashing Netflix?",
+   "same": 0,
+   "score": 0.894,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How can I talk to this guy I like?",
+   "second": "Should I talk to the guy I like?",
+   "same": 0,
+   "score": 0.898,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How can I get rid of Lizards at home?",
+   "second": "How can you get rid of lizards?",
+   "same": 0,
+   "score": 0.947,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How can we minimise sleep?",
+   "second": "How can I minimize sleep?",
+   "same": 1,
+   "score": 0.964,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How do pilots avoid turbulence?",
+   "second": "How do airline pilots handle turbulence?",
+   "same": 1,
+   "score": 0.923,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Is it ok to hunt and kill animals if you eat them?",
+   "second": "Why is it ok to kill animals and eat them?",
+   "same": 0,
+   "score": 0.904,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How important should sex be in a relationship?",
+   "second": "Is it necessary to have sex in relationship?",
+   "same": 1,
+   "score": 0.896,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do I convert molar mass, gram/mole into daltons?",
+   "second": "How do you calculate the molar mass of a protein?",
+   "same": 0,
+   "score": 0.81,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do i get a custom bike in India?",
+   "second": "How can I register, custom bikes in India?",
+   "same": 0,
+   "score": 0.94,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What are the tips and hacks for getting the classes that you want as a freshman at the University of Louisiana at Monroe?",
+   "second": "What are the tips and hacks for getting the classes that you want as a freshman at the University of Louisiana at Lafayette?",
+   "same": 0,
+   "score": 0.933,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Which is better: Uber or Ola? Why?",
+   "second": "How did Ola cause loss for Uber?",
+   "same": 0,
+   "score": 0.816,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Why are my all questions marked for improvement?",
+   "second": "\"How can I avoid having so many of my questions marked \"\"needs improvement\"\"?\"",
+   "same": 1,
+   "score": 0.815,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Why do I often get confused?",
+   "second": "Why do we get confused?",
+   "same": 1,
+   "score": 0.901,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is the difference between active voice and passive voice?",
+   "second": "What is the difference between a sentence of an active n passive voice? Explain them with at least two examples for each sentences?",
+   "same": 0,
+   "score": 0.871,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "If Trump gets elected, can we immediately impeach him so Pence can take the office?",
+   "second": "If Trump got elected and then impeached, how might things be under Mike Pence?",
+   "same": 0,
+   "score": 0.876,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What does an internet marketer do?",
+   "second": "What is it like to be an internet marketer?",
+   "same": 0,
+   "score": 0.876,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is the good time to sell a property in India after the recent Demonetization of currency?",
+   "second": "Is it a good time to sell property when interest rates are low?",
+   "same": 0,
+   "score": 0.805,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What universities does Harris recruit new grads from? What majors are they looking for?",
+   "second": "What universities does iRobot recruit new grads from? What majors are they looking for?",
+   "same": 0,
+   "score": 0.818,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is the easiest way to commit suicide?",
+   "second": "What is the cheapest, painless, easiest way to commit suicide?",
+   "same": 0,
+   "score": 0.916,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Is Kejriwal anti-national?",
+   "second": "Why Is Kejriwal anti-national?",
+   "same": 1,
+   "score": 0.965,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "\"Why is Rahul Gandhi called \"\"PAPPU\"\"?\"",
+   "second": "Why is the Indian politician Rahul Gandhi referred to as Pappu in social media?",
+   "same": 0,
+   "score": 0.922,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What are the tips and hacks for getting the classes that you want as a freshman at Philadelphia University?",
+   "second": "What are the tips and hacks for getting the classes that you want as a freshman at Roosevelt University?",
+   "same": 0,
+   "score": 0.825,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is it like to work in Tech Mahindra for freshers as an Associate Software Engineer?",
+   "second": "What is it like working as an associate software engineer in Tech Mahindra, Mumbai?",
+   "same": 0,
+   "score": 0.92,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How much do the Rothschild family really have?",
+   "second": "Who is the Rothschild family?",
+   "same": 0,
+   "score": 0.862,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What are some good hotels in varanasi near ghats?",
+   "second": "What are some best hotels in Varanasi India?",
+   "same": 1,
+   "score": 0.894,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How do I solve aptitude questions on cube?",
+   "second": "How do you solve this aptitude question?",
+   "same": 0,
+   "score": 0.837,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What is an electron made of?",
+   "second": "What are electrons made out of?",
+   "same": 1,
+   "score": 0.962,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Why is Dr Sarvepalli Radhakrishnan's birthday celebrated as Teachers' Day in India?",
+   "second": "What is Dr. Sarvepalli Radhakrishnan's contribution to the Indian teaching community? What exactly is the reason Teachers' Day is celebrated on his birthday only?",
+   "same": 1,
+   "score": 0.945,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Is there any evidence of time travel?",
+   "second": "Is there any evidence that time travel is a reality?",
+   "same": 1,
+   "score": 0.94,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What are the best approaches to make aesthetically-pleasing PowerPoint slides?",
+   "second": "How do I make PowerPoint slides look elegant and designy?",
+   "same": 0,
+   "score": 0.939,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "Why do I keep hearing someone call my name when no one is actually calling me? Is it allright?",
+   "second": "Why did a good friend never call me by my name?",
+   "same": 0,
+   "score": 0.801,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Which one is better whether product based or service based company?",
+   "second": "Which one is better whether product based or service based company? If I have a offer on service based company",
+   "same": 1,
+   "score": 0.955,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do I can boost my self confidence?",
+   "second": "How can I improve my confidence?",
+   "same": 1,
+   "score": 0.926,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "What are the basic child support guidelines from Kansas, and how do they compare to those from Kentucky?",
+   "second": "What are the basic child support guidelines from Kansas, and how do they compare to those from Alaska?",
+   "same": 0,
+   "score": 0.933,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Is love marriage good?",
+   "second": "Is love marriage better?",
+   "same": 1,
+   "score": 0.911,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Is homosexuality against the laws of nature?",
+   "second": "Is homosexuality natural?",
+   "same": 1,
+   "score": 0.857,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Who can hack any website database?",
+   "second": "How do I hack a website?",
+   "same": 0,
+   "score": 0.839,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do I explain the difference between a VC and an Angel Investor to my ten year old?",
+   "second": "What is the difference between angel investors and VCs?",
+   "same": 1,
+   "score": 0.853,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "Is the decision to abandon Rs. 500 and Rs. 1000 denominations notes by PM Modi justified? Will it help in any way to curb the Black Money?",
+   "second": "Is Modi's decision on demonetization of 500 and 1000 notes welcomed by public?",
+   "same": 1,
+   "score": 0.856,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "What are some symptoms of eccentric and concentric contractions?",
+   "second": "What are some characteristics of concentric and eccentric contraction?",
+   "same": 1,
+   "score": 0.909,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How do cyber security services help my business?",
+   "second": "How do I provide my service in cyber security as a freelancer?",
+   "same": 0,
+   "score": 0.832,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "How can I remove Instagram likes?",
+   "second": "How are likes hidden on Instagram?",
+   "same": 0,
+   "score": 0.838,
+   "checked": false,
+   "reuse": false
+  },
+  {
+   "first": "In physics, what are the applications and limitations of the parallelogram law?",
+   "second": "What is the parallelogram law of forces? What are some examples in how it is used?",
+   "same": 0,
+   "score": 0.87,
+   "checked": true,
+   "reuse": true
+  },
+  {
+   "first": "How does Telegram make money?",
+   "second": "How does the Telegram app make money?",
+   "same": 1,
+   "score": 0.964,
+   "checked": true,
+   "reuse": true
+  }
+ ],
+ "summary": {
+  "choosing_sample": {
+   "pairs": 60,
+   "same_meaning": 29,
+   "reused": 20,
+   "reused_and_right": 17
+  },
+  "own": {
+   "pairs": 60,
+   "same_meaning": 30,
+   "reused": 20,
+   "reused_and_right": 20
+  },
+  "unseen_sample": {
+   "pairs": 200,
+   "same_meaning": 102,
+   "reused": 66,
+   "reused_and_right": 48
+  },
+  "unseen_half_worked_out": {
+   "right_when_reused": 0.791,
+   "caught": 0.483,
+   "pairs_needing_a_check": 0.475
+  }
+ }
+}

@@ -14,7 +14,7 @@ after that takes about a minute. I measured the apps with a processor slowed to 
 
 | Project | Memory | Wait per use | Fits? |
 |---|---|---|---|
-| 3 Smart answer cache (compare page) | 289 MB | 0.2 s | Yes |
+| 3 Smart answer cache | 289 MB | 0.2 s | Yes |
 | 4 Test builder | 328 MB | under 0.1 s | Yes |
 | 1 Handbook search with `CANDIDATES=10` | 397 MB | 5 s | Yes, but slow |
 | 5 Bank message topics, shrunk | 293 MB | 0.4 s | Yes (1.6 GB before shrinking) |
@@ -32,7 +32,9 @@ after that takes about a minute. I measured the apps with a processor slowed to 
 `LLM_REASONING_EFFORT` = `low`, and link it to each app. The key is then in one place, and never in the code. Give each app
 its own `LLM_MODEL`: `openai/gpt-oss-20b` or, for projects 2 and 6, the bigger `openai/gpt-oss-120b`. The free limits are
 per model, so when one is used up, the app says so and works again later. Project 2 also needs a `STAFF_KEY`, a long
-password you choose for its staff page. Project 1 finds more with `REWORD` = `1`.
+password you choose for its staff page. Project 1 finds more with `REWORD` = `1`,
+and project 3 recognises more rewordings with `CHECK_MODEL` set to a model name. For Qwen models on Groq, use the thinking level
+`none`. `LLM_BACKUP_MODEL` and `LLM_BACKUP_EFFORT` (projects 1, 2 and 3) name a second model for when the first has reached its limit.
 
 **The database, for project 6.** Make a free one with **New > Postgres**, version 16, in the same region, and remove every
 address from its list of allowed ones. Give the app `ADMIN_DATABASE_URL` (the database's *internal* address) and

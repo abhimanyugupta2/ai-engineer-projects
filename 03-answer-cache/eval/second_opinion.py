@@ -5,7 +5,7 @@ Asks a live site (with CHECK_MODEL set) to compare pairs, through the same code 
 - unseen: 200 random pairs from the untouched half that score 0.80 to 0.97 and have matching details, so they need a second opinion.
   Pairs above 0.97 are reused and pairs below 0.80 refused without it, so the total for the whole half can be worked out.
 - own: our own 60 support questions
-It waits for the site's limits, so it takes about 15 minutes. Run it again to continue.
+It waits for the site's limits, so it takes about 15 minutes. Run it again to continue. OUT is the name of the results file.
 """
 import json
 import os
@@ -21,7 +21,7 @@ from app.main import MAYBE, THRESHOLD
 
 from .run import PAIRS, load, score
 
-OUT = Path(__file__).with_name("second_opinion.json")
+OUT = Path(__file__).with_name(os.getenv("OUT", "second_opinion.json"))
 
 
 def compare(first: str, second: str) -> dict:
