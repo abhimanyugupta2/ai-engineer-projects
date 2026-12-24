@@ -31,5 +31,13 @@
   "epochs": 3,
   "lr": 0.001,
   "seed": 7
+ },
+ "SmolLM2-135M-Instruct LoRA, 8-bit (used in the app)": {
+  "accuracy": 0.9125,
+  "macro_f1": 0.9124,
+  "ms_per_message": 47.51,
+  "device": "cpu, 1 thread",
+  "test_messages": 3076,
+  "megabytes": 237
  }
 }

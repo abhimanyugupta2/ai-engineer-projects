@@ -2,7 +2,7 @@
 .venv
 .env
 tests
-train
 data
+model
 .pytest_cache
 *.ipynb

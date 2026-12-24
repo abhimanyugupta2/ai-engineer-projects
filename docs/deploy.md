@@ -4,7 +4,8 @@ Every project is a Docker package, so any host that runs Docker works. These ste
 you choose the memory and stops an app when nobody is using it, so small demos normally stay inside the free monthly
 allowance. It needs a Google account with a bank card. Check today's limits at https://cloud.google.com/run/pricing.
 
-GitHub builds and starts every package automatically. The Cloud Run steps themselves have not been tried yet.
+GitHub builds and starts every package automatically. **The live demos run on Render's free plan, the next part.** The
+Cloud Run steps have not been tried yet.
 
 ## No bank card? Use Render's free plan
 
@@ -16,16 +17,28 @@ after that takes about a minute. I measured the apps with a processor slowed to 
 | 3 Smart answer cache (compare page) | 289 MB | 0.2 s | Yes |
 | 4 Test builder | 328 MB | under 0.1 s | Yes |
 | 1 Handbook search with `CANDIDATES=10` | 397 MB | 5 s | Yes, but slow |
-| 5 Bank message topics | 1.5 GB | | No |
-
-Projects 2 and 6 were not measured. They also need an AI key, and project 6 a database. Projects 1, 3
-and 4 are live on Render now.
+| 5 Bank message topics, shrunk | 293 MB | 0.4 s | Yes (1.6 GB before shrinking) |
+| 6 Safe database chat | 78 MB | | Yes |
 
 1. Sign up at https://render.com with your GitHub account.
 2. **New > Web Service**, then choose the `ai-engineer-projects` repository.
 3. Set **Root Directory** to the project's folder, such as `03-answer-cache`. Language: **Docker**. Instance type: **Free**.
-4. Under **Environment Variables** add `TRUST_PROXY` = `1`. For project 1, also add `CANDIDATES` = `10`.
+4. Under **Environment Variables** add `TRUST_PROXY` = `3` (a visit to Render passes through 3 machines; without this, all
+   visitors share one limit). For project 1, also add `CANDIDATES` = `10`.
 5. **Deploy**, wait for "Live", and open the address at the top of the page.
+
+**The AI key, for projects 1, 2, 3 and 6.** Make a free key at https://console.groq.com. In Render, make an
+**environment group** with `LLM_API_KEY` (your key), `LLM_BASE_URL` = `https://api.groq.com/openai/v1` and
+`LLM_REASONING_EFFORT` = `low`, and link it to each app. The key is then in one place, and never in the code. Give each app
+its own `LLM_MODEL`: `openai/gpt-oss-20b` or, for projects 2 and 6, the bigger `openai/gpt-oss-120b`. The free limits are
+per model, so when one is used up, the app says so and works again later. Project 2 also needs a `STAFF_KEY`, a long
+password you choose for its staff page. Project 1 finds more with `REWORD` = `1`.
+
+**The database, for project 6.** Make a free one with **New > Postgres**, version 16, in the same region, and remove every
+address from its list of allowed ones. Give the app `ADMIN_DATABASE_URL` (the database's *internal* address) and
+`READER_PASSWORD` (a new long password). At start it creates the demo data and a read-only account, then forgets both.
+Render deletes a free database after 30 days: mine ends on 23 January 2027. Then make a new one, put its address in, and
+deploy again; the app fills it.
 
 The rest of this page is for Google Cloud.
 
@@ -52,6 +65,8 @@ gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregi
 gcloud projects add-iam-policy-binding "$(gcloud config get project)" --role roles/run.builder --condition None \
   --member "serviceAccount:$(gcloud projects describe "$(gcloud config get project)" --format 'value(projectNumber)')-compute@developer.gserviceaccount.com"
 ```
+
+Once an app is up, open its `/health` page: if `proxies` is not 1, use that number for `TRUST_PROXY`.
 
 Building and storing the packages is billed separately from Cloud Run, with its own small free allowances.
 
@@ -120,14 +135,12 @@ Cloud Run's disk is temporary, so chats are forgotten when the app stops. That i
 ## Project 6: needs a Postgres database, and an AI key for questions
 
 1. Create an empty Postgres 16 database with any provider and copy its owner address.
-2. From your own PC, in `06-safe-db-chat`, set `ADMIN_DATABASE_URL` (that address) and `READER_PASSWORD` (a long one you
-   choose), then run `python -m app.setup`. It recreates the schemas `chat` and `private`.
-3. In Cloud Shell, run `save reader-url` and enter the address with the user `chat_reader` and that password. Never put the
-   owner address on the server.
+2. In Cloud Shell, run `save admin-url` with that address, and `save reader-password` with a new long password. The app
+   prepares the database at start, then runs with a read-only account only.
 
 ```bash
 gcloud run deploy safe-db-chat --source 06-safe-db-chat --region asia-south1 --memory 512Mi --max-instances 1 \
-  --allow-unauthenticated --set-secrets DATABASE_URL=reader-url:latest,LLM_API_KEY=llm-key:latest \
+  --allow-unauthenticated --set-secrets ADMIN_DATABASE_URL=admin-url:latest,READER_PASSWORD=reader-password:latest,LLM_API_KEY=llm-key:latest \
   --set-env-vars TRUST_PROXY=1,LLM_BASE_URL=https://YOUR-PROVIDER/v1,LLM_MODEL=YOUR-MODEL
 ```
 
