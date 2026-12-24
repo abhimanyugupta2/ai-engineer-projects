@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 from app.build import draft_cases, read_logs, redact
 from app.exam import compare, mark, sit
 from app.judge import kappa
-from app.main import create_app
+from app.main import SAMPLE, create_app
 
 KEY = {"X-Review-Key": "k"}
 
@@ -86,3 +86,48 @@ def test_starts_with_the_sample_log():
     with TestClient(create_app(embed, ":memory:", "k")) as c:
         assert c.get("/api/drafts", headers=KEY).json()
         assert len(c.get("/api/cases").json()["approved"]) == len(c.get("/exam.jsonl").text.splitlines()) == 44
+
+
+def exam_at(record, cut):
+    """The exam marked by the real marker, with a different "not found" cut-off on project 1's recorded scores."""
+    results = [{"id": c["id"], "question": c["question"], **mark(c | {"must_include": ""}, {"sources": [{"url": h["page"]} for h in c["hits"] if h["score"] >= cut]})}
+               for c in record["cases"]]
+    right = sum(r["right"] for r in results)
+    return {"score": round(right / len(results), 4), "right": right, "total": len(results), "results": results}
+
+
+def test_recorded_scores_give_the_known_results():
+    record, old = TestClient(create_app(embed, ":memory:", "k")).get("/api/record").json(), json.loads((SAMPLE / "baseline.json").read_text())
+    now, broken = exam_at(record, record["now"]), exam_at(record, record["broken"])
+    assert now["results"] == old["results"] and now["right"] == record["to_beat"] == 39
+    passed, lines = compare(broken, old, record["allow"])
+    assert broken["right"] == 27 and not passed and sum("got worse" in x for x in lines) == 12
+
+
+def test_practice_uses_the_real_clean_up_and_stores_nothing(monkeypatch):
+    monkeypatch.setenv("LOAD_SAMPLE", "0")
+    c = TestClient(create_app(embed, ":memory:", "k"))
+    server_line = json.dumps({"event": "started"})
+    r = c.post("/api/practice", json={"lines": ["Leave? call 9876543210", "more leave please", server_line, "How do I bake bread?", line("hotel, a@b.co")]}).json()
+    assert r["clean"] == ["Leave? call [PHONE]", "more leave please", None, "How do I bake bread?", "hotel, [EMAIL]"]
+    drafts = {d["question"]: d for d in r["drafts"]}
+    assert drafts["How do I bake bread?"]["reason"] == "the app found nothing"      # a line of the sample log: the real search result is known
+    leave = drafts["Leave? call [PHONE]"]
+    assert leave["times_asked"] == 2 and leave["pages"] == [] and not leave["refuse"]
+    assert c.get("/api/cases").json() == {"approved": [], "waiting": 0} and c.get("/api/drafts", headers=KEY).json() == []
+    assert len(c.get("/api/practice").json()) == 8
+
+
+def test_practice_limits(monkeypatch):
+    c = TestClient(create_app(embed, ":memory:", "k", per_minute=20))
+    send = lambda lines: c.post("/api/practice", json={"lines": lines}).status_code
+    assert [send(x) for x in ([], ["x"], ["ab"] * 9, ["a" * 301], "ab")] == [422] * 5 and send(["a" * 300] * 8) == 200
+    assert c.post("/api/practice", content=b"not json").status_code == 422
+    assert c.post("/api/practice", content=b"x" * 12_001).status_code == 413
+    c = TestClient(create_app(embed, ":memory:", "k", per_minute=2))
+    assert [send(["leave"]) for _ in range(3)] == [200, 200, 429]
+    monkeypatch.setenv("TRUST_PROXY", "2")
+    c = TestClient(create_app(embed, ":memory:", "k", per_minute=2))
+    ask = lambda n, who: c.post("/api/practice", json={"lines": ["leave"]}, headers={"X-Forwarded-For": f"{n}.{n}.{n}.{n}, {who}, 10.0.0.1"}).status_code
+    assert [ask(n, "5.5.5.5") for n in range(3)] == [200, 200, 429], "a visitor can't escape by faking the start of the list"
+    assert ask(1, "6.6.6.6") == 200
