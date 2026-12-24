@@ -1,5 +1,6 @@
 """Fast tests with stand-in models, so they need no downloads, keys or internet."""
 import json
+from pathlib import Path
 
 import httpx
 import numpy as np
@@ -8,8 +9,10 @@ from fastapi.testclient import TestClient
 
 from app.answer import LLM, NOT_FOUND, LLMError, check_citations
 from app.ingest import MAX_CHARS, Passage, clean, split_long, split_page
+from app.library import section
 from app.main import Limiter, create_app
 from app.search import BM25, SearchEngine, fuse, words
+from eval.questions import ANSWERABLE, UNANSWERABLE
 
 PAGE = """---
 title: "Time off"
@@ -244,3 +247,53 @@ def test_remarks_are_not_searched():
     for remark in ("This question is outside the scope of company policy.", "I cannot answer this question"):
         assert fake_llm(remark).reword("Who won the world cup?") == ""
     assert fake_llm('"Paid parental leave allowance."').reword("We had a baby") == "Paid parental leave allowance"
+
+
+def test_every_page_is_a_book(engine):
+    c = client(engine)
+    assert c.get("/api/books").json() == {"books": [{"id": 0, "title": "Time off", "section": "Hr", "passages": 4}]}
+    book = c.get("/api/books/0").json()
+    assert book["url"] == "https://handbook.gitlab.com/handbook/hr/time-off/"
+    assert [p["heading"] for p in book["pages"]] == ["", "Holiday", "Holiday > Carry over", "Sick time"]
+    found = c.post("/api/ask", json={"question": "holiday days", "write": False}).json()["sources"][0]
+    assert (found["book"], book["pages"][found["page"]]["heading"]) == (0, found["heading"])      # opens at the right page
+
+
+def test_book_ids_are_only_places_in_a_list(engine):
+    c = client(engine)
+    assert [c.get(f"/api/books/{i}").status_code for i in (1, -1, 10**30)] == [404] * 3
+    assert c.get("/api/books/hr").status_code == 422
+    assert c.get("/api/books/..%2F..%2FREADME.md").status_code in (404, 422)
+
+
+def test_books_that_share_words(engine):
+    two = SearchEngine(engine.passages + split_page("hr/pay.md", "Salaries are paid on the last working day of the month."),
+                       fake_embed, fake_rerank)
+    c = client(two)
+    assert c.get("/api/words", params={"q": "salaries this month"}).json() == {"books": [1]}
+    assert c.get("/api/words", params={"q": "volcano pizza"}).json() == {"books": []}
+    assert c.get("/api/words", params={"q": "x" * 501}).status_code == 422
+
+
+def test_reading_has_its_own_limit(engine):
+    c = client(engine, limiter=Limiter(1, 1), reading=Limiter(2, 0))
+    assert [c.get("/api/books/0").status_code for _ in range(3)] == [200, 200, 429]
+    assert c.post("/api/ask", json={"question": "holiday days"}).status_code == 200
+
+
+def test_shelf_names():
+    assert [section(p) for p in ("finance/expenses.md", "finance/tax/_index.md", "people-group/visas.md",
+                                 "people-group/pronouns.md", "other-team/x.md")] == [
+        "Travel and expenses", "Accounts and planning", "Joining and leaving", "Conduct and respect", "Other team"]
+
+
+def test_results_on_the_page_match_the_eval_files(engine):
+    """The page shows every test question with its real result, so the two must not drift apart."""
+    page = client(engine).get("/").text.replace("\\'", "'")
+    root = Path(__file__).parent.parent / "eval"
+    cases = json.loads((root / "answers.json").read_text())["cases"]
+    for case in cases[:len(ANSWERABLE)]:
+        assert ("+" if case["right"] else "-") + case["question"] in page
+    assert all(q in page for q in UNANSWERABLE)
+    for mode, found in json.loads((root / "results.json").read_text())["modes"].items():
+        assert f"{found['all']['recall@1']:.0%}"[:-1] + "," + f"{found['all']['recall@5']:.0%}"[:-1] in page, mode

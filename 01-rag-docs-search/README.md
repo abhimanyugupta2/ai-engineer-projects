@@ -6,6 +6,19 @@ free AI limit is used up, it shows the best passages instead of a written answer
 Ask a question in plain English and get an answer from a company handbook, with the page it came from.
 If the handbook doesn't say, the app says so. It searches 110 pages of GitLab's public handbook.
 
+## What you can do on the page
+
+The page is a library. Each handbook page is one book: the spine is as wide as its real number of passages, and the colour is its section.
+
+- **Ask.** While you type, yellow markers show the books that share words with your question. While it searches, the ladder visits them.
+  Then the books that hold the answer slide out, and the best one opens with a marker over the sentence behind the answer.
+- **See the honest no.** When the handbook doesn't say, the ladder comes back empty.
+- **Browse.** Move along the shelves (or swipe, or use the arrow keys), open any book, turn its pages, and ask what it suggests.
+- **Keep words.** Drag over words in an open book, or keep a whole passage, in a notebook that stays in your browser. Copy or download it.
+- **Also:** find a book by title, hear the answer read aloud, push the ladder for a surprise question, copy a link with your
+  question in it (`?q=`; it fills the box but does not ask, so links can't use up the AI limit).
+- **See the test results**, one book or stamp per test question, and ask any of those questions yourself.
+
 ```mermaid
 flowchart LR
   Q[Question] --> W[AI adds the same question<br/>in policy words, optional]
@@ -66,6 +79,18 @@ I have not scored the written answers again since adding this. It costs one more
 
 Repeat these with `python -m eval.run`, `python -m eval.answers` and `python -m eval.reworded`. Every answer is in the `eval` folder.
 
+## Addresses the page uses
+
+| Address | Gives |
+|---|---|
+| `POST /api/ask` | The answer and its sources, each with its book and page. `"write": false` only searches |
+| `GET /api/books` | Every book: title, section, number of passages |
+| `GET /api/books/{id}` | One book's headings and text. The id is a place in a list, never part of a file path |
+| `GET /api/words?q=` | The 8 books that share most words with a question. Keyword search only, no AI |
+| `GET /health` | Is it running, and with which AI model |
+
+The three `GET /api` addresses share one limit, `READ_LIMIT` (120 per visitor per minute), apart from the limit on questions.
+
 ## Run it on your PC
 
 ```bash
@@ -100,7 +125,9 @@ Step by step: [docs/deploy.md](../docs/deploy.md). Any host that runs a Dockerfi
 | `app/ingest.py` | Clean pages and cut them into passages at headings |
 | `app/search.py` | Keyword and meaning search, merging, reranking |
 | `app/answer.py` | Ask the LLM, then check its citations |
+| `app/library.py` | The pages as books: shelves, contents, books that share words |
 | `app/main.py` | Web server, limits, logs, health page |
+| `app/static/index.html` | The library page |
 | `eval/` | Questions with known answers, and the comparison |
 
 ## Known limits
