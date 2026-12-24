@@ -93,8 +93,9 @@ class SearchEngine:
             np.savez(cache, key=key, vectors=vectors)
         return vectors
 
-    def search(self, query: str, k: int = 5, mode: str = "rerank") -> list[tuple[Passage, float]]:
-        """Best k passages with a score. Scores from different modes are not comparable."""
+    def search(self, query: str, k: int = 5, mode: str = "rerank", reworded: str = "") -> list[tuple[Passage, float]]:
+        """Best k passages with a score. Scores from different modes are not comparable.
+        `reworded` is the same question in other words: both are searched, and the reranker reads both."""
         if mode not in MODES:
             raise ValueError(f"mode must be one of {MODES}")
         if mode != "embeddings":
@@ -104,7 +105,12 @@ class SearchEngine:
         meaning = self.vectors @ np.asarray(self._embed([QUERY_PREFIX + query]))[0]
         if mode == "embeddings":
             return [(self.passages[i], float(meaning[i])) for i in ranked(meaning)[:k]]
-        merged = fuse([ranked(keyword, True)[:100], ranked(meaning)[:100]])
+        rankings = [ranked(keyword, True)[:100], ranked(meaning)[:100]]
+        if reworded:
+            rankings.append(ranked(self.bm25.scores(reworded), True)[:100])
+            rankings.append(ranked(self.vectors @ np.asarray(self._embed([QUERY_PREFIX + reworded]))[0])[:100])
+            query = f"{query} ({reworded})"
+        merged = fuse(rankings)
         if mode == "hybrid":
             return [(self.passages[i], 1 / rank) for rank, i in enumerate(merged[:k], 1)]
         pool = merged[:CANDIDATES]

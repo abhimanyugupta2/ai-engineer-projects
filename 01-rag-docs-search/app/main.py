@@ -69,15 +69,17 @@ def llm_from_env() -> LLM | None:
 
 class Question(BaseModel):
     question: str = Field(min_length=3, max_length=500)
+    write: bool = True                 # false: only show what the search finds, which saves AI use when measuring
 
 
 def create_app(engine: SearchEngine | None = None, llm: LLM | None = None, *,
-               limiter: Limiter | None = None, min_score: float | None = None) -> FastAPI:
+               limiter: Limiter | None = None, min_score: float | None = None, reword: bool | None = None) -> FastAPI:
     state = {"engine": engine, "llm": llm}
     limiter = limiter or Limiter(int(os.getenv("RATE_LIMIT", "15")), int(os.getenv("DAILY_LLM_LIMIT", "500")))
     # Reranker score below which we say "not found". Chosen on the dev questions; see eval/run.py.
     cutoff = float(os.getenv("MIN_SCORE", "-9.25")) if min_score is None else min_score
     behind_proxy = os.getenv("TRUST_PROXY") == "1"
+    rewording = os.getenv("REWORD") == "1" if reword is None else reword
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
@@ -102,12 +104,20 @@ def create_app(engine: SearchEngine | None = None, llm: LLM | None = None, *,
             raise HTTPException(429, "Too many questions. Please wait a minute.")
 
         start = time.perf_counter()
-        hits = state["engine"].search(body.question.strip(), k=5)
+        reworded = ""
+        if state["llm"] and rewording and limiter.spend():
+            try:
+                reworded = state["llm"].reword(body.question)
+            except LLMError as error:                     # the search still works without it
+                log.warning(json.dumps({"event": "reword_error", "error": str(error)}))
+        hits = state["engine"].search(body.question.strip(), k=5, reworded=reworded)
         searched = time.perf_counter()
         good = [state["engine"].with_neighbours(p) for p, score in hits if score >= cutoff]
         note, used = None, []
         if not good:
             text = NOT_FOUND
+        elif not body.write:
+            text, note = None, "Search only."
         elif not state["llm"]:
             text, note = None, "No AI model is connected, so here are the best matching passages."
         elif not limiter.spend():
@@ -122,10 +132,10 @@ def create_app(engine: SearchEngine | None = None, llm: LLM | None = None, *,
         timing = {"search_ms": round((searched - start) * 1000), "answer_ms": round((end - searched) * 1000)}
         # One JSON line per question. Project 4 reads these to build tests. No visitor address is stored.
         log.info(json.dumps({"event": "ask", "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                             "question": body.question, "answer": text, "used": used,
+                             "question": body.question, "reworded": reworded, "answer": text, "used": used,
                              "top_score": round(hits[0][1], 3) if hits else None,
                              "passages": [p.url for p in good], **timing}))
-        return {"answer": text, "note": note, "timing": timing, "sources": [
+        return {"answer": text, "note": note, "searched_for": reworded, "timing": timing, "sources": [
             {"n": i, "title": p.title, "heading": p.heading, "url": p.url, "text": p.text, "used": i in used}
             for i, p in enumerate(good, 1)]}
 

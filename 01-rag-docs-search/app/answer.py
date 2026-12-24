@@ -17,6 +17,11 @@ RULES = f"""You answer questions about a company handbook using ONLY the numbere
 - If the passages do not answer the question, reply exactly: {NOT_FOUND}"""
 
 
+REWORD = """You prepare searches in a company's handbook for its employees. Reply with one line of at most 12 words:
+the topic of the question in the formal words a company policy would use, for example "paid sick leave allowance" for
+"I got the flu, how long can I be ill?". Do not answer the question. Do not add facts, numbers or names."""
+
+
 class LLMError(Exception):
     pass
 
@@ -31,9 +36,15 @@ class LLM:
 
     def write(self, question: str, passages: list[Passage]) -> str:
         context = "\n\n".join(f"[{i}] {p.title} > {p.heading}\n{p.text}" for i, p in enumerate(passages, 1))
+        return self.chat(RULES, f"Passages:\n{context}\n\nQuestion: {question}")
+
+    def reword(self, question: str) -> str:
+        """The question in policy words, so "we just had a baby" also finds "parental leave"."""
+        return " ".join(plain(self.chat(REWORD, question)).split())[:150].strip(' ".')
+
+    def chat(self, rules: str, text: str) -> str:
         body = {"model": self.model, "temperature": 0, "max_tokens": 600, "messages": [
-            {"role": "system", "content": RULES},
-            {"role": "user", "content": f"Passages:\n{context}\n\nQuestion: {question}"}]}
+            {"role": "system", "content": rules}, {"role": "user", "content": text}]}
         if effort := os.getenv("LLM_REASONING_EFFORT"):     # its thinking counts as output, so leave room for both
             body |= {"reasoning_effort": effort, "max_tokens": 2000}
         try:

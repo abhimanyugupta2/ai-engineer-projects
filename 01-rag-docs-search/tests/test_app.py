@@ -186,3 +186,29 @@ def test_thinking_models_get_room_to_think(monkeypatch):
     llm.write("q", [])
     assert "reasoning_effort" not in sent[0] and sent[0]["max_tokens"] == 600
     assert sent[1]["reasoning_effort"] == "low" and sent[1]["max_tokens"] == 2000
+
+
+def test_question_is_also_searched_in_policy_words(engine):
+    asked = []
+
+    class Model:
+        model = "x"
+
+        def reword(self, question):
+            asked.append(question)
+            return "holiday entitlement"
+
+        def write(self, question, passages):
+            return "You get 25 days [1]."
+
+    assert client(engine, Model(), reword=False).post("/api/ask", json={"question": "holiday days"}).json()["searched_for"] == ""
+    assert not asked
+    data = client(engine, Model(), reword=True).post("/api/ask", json={"question": "holiday days", "write": False}).json()
+    assert asked == ["holiday days"] and data["searched_for"] == "holiday entitlement"
+    assert data["answer"] is None and data["sources"]
+
+    class Broken(Model):
+        def reword(self, question):
+            raise LLMError("x")
+
+    assert client(engine, Broken(), reword=True).post("/api/ask", json={"question": "holiday days"}).json()["answer"]
