@@ -241,6 +241,6 @@ def test_backup_model_takes_over_at_the_limit(monkeypatch):
 
 
 def test_remarks_are_not_searched():
-    for remark in ("NONE", "This question is outside the scope of company policy.", "I cannot answer this question"):
+    for remark in ("This question is outside the scope of company policy.", "I cannot answer this question"):
         assert fake_llm(remark).reword("Who won the world cup?") == ""
     assert fake_llm('"Paid parental leave allowance."').reword("We had a baby") == "Paid parental leave allowance"

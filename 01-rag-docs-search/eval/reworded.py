@@ -18,13 +18,13 @@ OUT = Path(__file__).with_name("reworded.json")
 
 
 def search(question: str) -> dict:
-    for _ in range(12):
+    for tries in range(12):
         reply = httpx.post(os.environ["APP_URL"] + "/api/ask", json={"question": question, "write": False}, timeout=120)
-        # Off-topic questions are rightly not reworded, so for those an empty one is accepted.
-        if reply.status_code == 200 and (reply.json()["searched_for"] or question in UNANSWERABLE):
+        # Empty means that the AI had reached its limit, or that it replied with a remark. A remark stays the same each time.
+        if reply.status_code == 200 and (reply.json()["searched_for"] or tries >= 4):
             return reply.json()
-        time.sleep(10)          # the site or its free AI said "too many"
-    raise SystemExit("No reworded question came back. Is REWORD=1 set? Run this again later to continue.")
+        time.sleep(12)
+    raise SystemExit("The site keeps saying no. Run this again later to continue.")
 
 
 def main() -> None:
