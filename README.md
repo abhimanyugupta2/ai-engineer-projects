@@ -5,7 +5,7 @@ Six projects, one skill each. They connect: logs from the first apps feed the la
 | # | Project | Skill | Status |
 |---|---|---|---|
 | 1 | [Handbook search](01-rag-docs-search) | RAG | **[Live](https://handbook-search.onrender.com)** |
-| 2 | [Loan follow-up agent](02-loan-agent) | Agents | Working locally, not deployed yet |
+| 2 | [Loan follow-up agent](02-loan-agent) | Agents | **[Live](https://loan-agent-9dsw.onrender.com)** |
 | 3 | [Smart answer cache](03-answer-cache) | LLMOps | **[Live](https://answer-cache.onrender.com)** |
 | 4 | [Test builder](04-test-builder) | Evals | **[Live](https://test-builder-p2h5.onrender.com)** |
 | 5 | [Bank message topics](05-lora-banking) | Fine-tuning | Working locally, not deployed yet |

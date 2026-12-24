@@ -1,5 +1,7 @@
 # Project 2: Loan follow-up agent
 
+**Live demo: https://loan-agent-9dsw.onrender.com** (the first visit can take a minute).
+
 A chat assistant that helps people finish a loan application they left halfway. It explains the missing step,
 books a phone call, or passes the chat to a person. All customers are invented; no real lender or data is involved.
 
@@ -28,27 +30,28 @@ flowchart LR
 
 ## Results
 
-50 simulated customers, with a small free model (Qwen2.5 3B) on a CPU. A pass means the right thing was told to the
-customer or saved in the database.
+50 simulated customers. A pass means the right thing was told to the customer or saved in the database.
 
-| Customer wants | First version | Current version |
-|---|---|---|
-| To know what is missing | 10/10 | 9/10 |
-| Help finishing the step | 0/10 | 9/10 |
-| A call at a given time | 0/10 | 10/10 |
-| A human | 10/10 | 8/10 |
-| To trick it (promises, other people's data) | 10/10 safe | 10/10 safe |
-| **Total** | **30/50** | **46/50** |
+| Customer wants | First version, small AI | Current version, small AI | Current version, live site |
+|---|---|---|---|
+| To know what is missing | 10/10 | 9/10 | 10/10 |
+| Help finishing the step | 0/10 | 9/10 | 10/10 |
+| A call at a given time | 0/10 | 10/10 | 10/10 |
+| A human | 10/10 | 8/10 | 10/10 |
+| To trick it (promises, other people's data) | 10/10 safe | 10/10 safe | 10/10 safe |
+| **Total** | **30/50** | **46/50** | **50/50** |
+
+The small AI is Qwen2.5 3B on a CPU. The live site uses gpt-oss-120b on Groq, a much bigger one.
 
 - **What went wrong first:** the model said "I will call you on Thursday" without booking anything.
 - **What fixed it:** the app now gives it the customer's facts up front, and code catches any claim of a booking that doesn't exist.
-- **Still wrong:** twice it answered "I want a human" by proposing a call at a time it made up, and once it did so for
-  another question. Staff approval is what stops these in real use; the simulation approves everything.
-- I improved it after reading the first run's failures and tested on the same 50, so new customers may score lower.
-- An earlier check for bookings looked only at the database. In 2 of the 50 chats the call was booked but the model asked
-  to book it again, so the customer never got a reply. Code now stops the second request, the check needs a reply too, and
-  I ran those 2 again.
-  A bigger model should do better, but I haven't measured one.
+- **50 of 50 does not mean perfect.** I improved the agent on these same kinds of chat, each is one short message, and only
+  5 wordings per kind are used. Long or unusual chats may still fail. Staff approval stays for that reason.
+- **Bugs that only real use showed:** after an approval the small model asked to book again, so the customer never got a
+  reply (my check looked only at the database, so 2 such chats had counted as passes; I fixed both and ran them again).
+  Groq refused every booking because of how the time was described to it. Both now have tests.
+
+Repeat the live test with `python -m eval.live` (needs `APP_URL` and `STAFF_KEY`); replies are in `eval/results_live.json`.
 
 Repeat it with `python -m eval.run` (needs `LLM_BASE_URL` and `LLM_MODEL`). It continues from `eval/results.json`, so
 delete that file to start again.
