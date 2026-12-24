@@ -117,16 +117,18 @@ class Embedder:
 
 
 class SemanticCache:
-    def __init__(self, embed, store, threshold: float, ttl: int = 86400, limit: int = 2000):
-        self.embed, self.store = embed, store
-        self.threshold, self.ttl, self.limit = threshold, ttl, limit
+    """`check(new, old)` is an optional second opinion for questions that are alike but not clearly the same."""
+
+    def __init__(self, embed, store, threshold: float, ttl: int = 86400, limit: int = 2000, check=None, maybe: float = 0.80):
+        self.embed, self.store, self.check = embed, store, check
+        self.threshold, self.maybe, self.ttl, self.limit = threshold, maybe, ttl, limit
 
     @staticmethod
     def key(question: str) -> str:
         return hashlib.sha256(clean(question).encode()).hexdigest()[:32]
 
     def find(self, scope: str, question: str) -> tuple[str, dict | None, np.ndarray | None]:
-        """Return ("exact" | "similar" | "miss", entry, vector of the question if it was worked out)."""
+        """Return ("exact" | "similar" | "checked" | "miss", entry, vector of the question if it was worked out)."""
         entries = self.store.load(scope)
         if exact := entries.get(self.key(question)):
             return "exact", exact, None
@@ -135,10 +137,14 @@ class SemanticCache:
             saved = list(entries.values())
             scores = np.stack([np.frombuffer(base64.b64decode(e["vector"]), np.float32) for e in saved]) @ vector
             for i in np.argsort(-scores):
-                if scores[i] < self.threshold:
+                if scores[i] < (self.maybe if self.check else self.threshold):
                     break
                 if same_details(question, saved[i]["question"]):
-                    return "similar", saved[i], vector
+                    if scores[i] >= self.threshold:
+                        return "similar", saved[i], vector
+                    if self.check(question, saved[i]["question"]):
+                        return "checked", saved[i], vector
+                    break                               # only the closest one is checked, so a new question costs one check at most
         return "miss", None, vector
 
     def put(self, scope: str, question: str, vector: np.ndarray, response: dict) -> None:

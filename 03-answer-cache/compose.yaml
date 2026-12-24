@@ -11,6 +11,7 @@ services:
       LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT:-}
       LLM_BACKUP_MODEL: ${LLM_BACKUP_MODEL:-}
       LLM_BACKUP_EFFORT: ${LLM_BACKUP_EFFORT:-}
+      CHECK_MODEL: ${CHECK_MODEL:-}
       CLIENT_KEYS: ${CLIENT_KEYS:-local-test-key}
     extra_hosts: ["host.docker.internal:host-gateway"]
     depends_on: [redis]

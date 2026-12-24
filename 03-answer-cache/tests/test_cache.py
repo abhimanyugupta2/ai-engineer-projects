@@ -211,3 +211,57 @@ def test_backup_model_takes_over_at_the_limit(monkeypatch):
     up.full = "second"
     monkeypatch.setenv("LLM_BACKUP_MODEL", "first")
     assert demo(app(up, demo_model="second"), "reset").status_code == 200 and len(up.calls) == 4
+
+
+class Judge(Upstream):
+    """An AI service that gives second opinions (max_tokens is tiny) and also answers questions."""
+
+    def __init__(self, says):
+        super().__init__()
+        self.says, self.checks = says, []
+
+    def client(self):
+        answers = super().client()
+
+        def handle(request):
+            body = json.loads(request.content)
+            if body["model"] != "judge":
+                return answers.post("chat/completions", json=body)
+            self.checks.append(body["messages"][-1]["content"])
+            return httpx.Response(500 if self.says is None else 200, json={"choices": [{"message": {"content": self.says}}]})
+        return httpx.Client(transport=httpx.MockTransport(handle), base_url="http://ai/v1/")
+
+
+@pytest.fixture
+def judging(monkeypatch):
+    monkeypatch.setenv("CHECK_MODEL", "judge")
+    monkeypatch.setitem(VECTORS, "regain", [0.9, 0.436, 0])          # 0.90 like "reset": alike, but not clearly the same
+
+
+@pytest.mark.parametrize("says, how", [("YES", "checked"), (" yes.", "checked"), ("NO", "miss"), ("I think yes", "miss"), (None, "miss")])
+def test_second_opinion_decides_when_questions_are_only_alike(judging, store, says, how):
+    up = Judge(says)
+    c = app(up, store)
+    assert [ask(c, q).headers["x-cache"] for q in ("How do I reset it?", "I want to regain it")] == ["miss", how]
+    assert len(up.checks) == 1 and len(up.calls) == (1 if how == "checked" else 2)
+    assert c.get("/api/stats").json()["hit_rate"] == (0.5 if how == "checked" else 0)
+
+
+def test_second_opinion_is_only_asked_when_needed(judging):
+    up = Judge("YES")
+    c = app(up)
+    for q in ("Reset after 30 days?", "reset after 30 days", "What is the weather?", "Regain after 60 days?", "Never regain after 30 days?"):
+        ask(c, q)
+    assert not up.checks and len(up.calls) == 4       # exact, unrelated, another number, a "never": no opinion can change those
+    pair = {"first": "reset it", "second": "regain it"}
+    d = c.post("/api/compare", json=pair).json()
+    assert d["checked"] is True and d["reuse"] is True and d["score"] == 0.9
+
+
+def test_second_opinions_count_towards_the_daily_limit(judging):
+    up = Judge("YES")
+    c = app(up, demo_model="m", demo_daily=1)
+    assert demo(c, "reset").json()["from"] == "ai"
+    assert demo(c, "regain").status_code == 429 and not up.checks
+    d = c.post("/api/compare", json={"first": "reset", "second": "regain"}).json()
+    assert d["checked"] is None and d["reuse"] is False
