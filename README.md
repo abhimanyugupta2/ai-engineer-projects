@@ -11,6 +11,8 @@ Six projects, one skill each. They connect: logs from the first apps feed the la
 | 5 | [Bank message topics](05-lora-banking) | Fine-tuning | Working locally, not deployed yet |
 | 6 | [Safe database chat](06-safe-db-chat) | Guardrails | Working locally, not deployed yet |
 
+![All six apps being used](docs/all-six-apps.png)
+
 The live apps run on a free plan and sleep after 15 quiet minutes, so the first visit can take a minute.
 
 `docs/roadmap.html` explains every project and skill in plain words, with flowcharts and starting prompts.
