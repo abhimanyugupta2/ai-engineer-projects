@@ -80,7 +80,7 @@ def create_app(model=None, data: str | None = None, staff_key: str | None = None
         try:
             agent.invoke(value, setup)
         except Exception as error:
-            log.error(json.dumps({"event": "agent_error", "error": type(error).__name__}))
+            log.error(json.dumps({"event": "agent_error", "error": type(error).__name__, "code": getattr(error, "code", None)}))
             raise HTTPException(503, "The assistant is not available right now. Please try again.") from error
         result = view(setup)
         log.info(json.dumps({"event": "turn", "ms": round((time.perf_counter() - start) * 1000),

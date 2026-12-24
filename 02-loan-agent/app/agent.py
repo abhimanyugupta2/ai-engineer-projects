@@ -17,7 +17,8 @@ from langchain_core.runnables import RunnableConfig
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 from langgraph.types import interrupt
-from pydantic import BaseModel, Field, ValidationError
+from openai import BadRequestError
+from pydantic import BaseModel, Field, ValidationError, WithJsonSchema
 
 from .store import STEPS, Store, check_slot
 
@@ -33,8 +34,9 @@ class explain_step(BaseModel):
 
 class book_callback(BaseModel):
     """Ask to book a phone call from a person. Needs an exact date and time from the customer."""
-    day: date = Field(description="YYYY-MM-DD")
-    at: time = Field(description="24-hour HH:MM")
+    # Described to the model as plain text. Groq checks "format": "time" strictly and refuses "11:00"; parse() checks both.
+    day: Annotated[date, WithJsonSchema({"type": "string", "description": "YYYY-MM-DD"})]
+    at: Annotated[time, WithJsonSchema({"type": "string", "description": "24-hour HH:MM"})]
     reason: str = Field(max_length=200)
 
 
@@ -126,7 +128,14 @@ def build_agent(model, store: Store, checkpointer, today: Callable[[], date] = d
     def think(state: State, config: RunnableConfig) -> dict:
         if state.get("rounds", 0) >= MAX_ROUNDS:
             return {"messages": [AIMessage("I'm having trouble with this. Would you like me to pass you to a colleague?")]}
-        reply = brain.invoke([SystemMessage(rules(today(), store.application(who(config)))), *recent(state["messages"])])
+        prompt = [SystemMessage(rules(today(), store.application(who(config)))), *recent(state["messages"])]
+        try:
+            reply = brain.invoke(prompt)
+        except BadRequestError as error:      # some services check the tool request themselves and refuse a wrong one
+            if error.code != "tool_use_failed":
+                raise
+            log.warning(json.dumps({"event": "tool_refused", "why": error.message[:200]}))
+            reply = brain.invoke([*prompt, SystemMessage(f"Your tool request was refused: {error.message[:300]} Correct it.")])
         told = decision(state["messages"])
         if told and any(c["name"] in NEEDS_APPROVAL for c in reply.tool_calls):
             # Staff already decided. A small model may ask again, which would keep the customer waiting for ever.

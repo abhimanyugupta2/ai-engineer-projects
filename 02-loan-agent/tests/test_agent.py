@@ -2,11 +2,14 @@
 from datetime import date, time, timedelta
 from uuid import uuid4
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 from langchain_core.messages import AIMessage
+from langchain_core.utils.function_calling import convert_to_openai_tool
+from openai import BadRequestError
 
-from app.agent import MAX_ROUNDS, makes_promise
+from app.agent import MAX_ROUNDS, book_callback, makes_promise
 from app.main import create_app, model_from_env
 from app.store import check_slot
 
@@ -180,3 +183,20 @@ def test_thinking_models_get_room_to_think(monkeypatch):
     assert model_from_env().reasoning_effort is None and model_from_env().max_tokens == 400
     monkeypatch.setenv("LLM_REASONING_EFFORT", "low")
     assert model_from_env().reasoning_effort == "low" and model_from_env().max_tokens == 1500
+
+
+def test_booking_is_described_without_strict_formats():
+    """Groq answers 400 to "11:00" when the description says "format": "time"."""
+    inputs = convert_to_openai_tool(book_callback)["function"]["parameters"]["properties"]
+    assert inputs["at"]["type"] == inputs["day"]["type"] == "string" and "format" not in str(inputs)
+    assert book_callback(day="2027-01-06", at="11:00", reason="x").at == time(11)
+
+
+def test_refused_tool_request_gets_a_second_try():
+    body = {"message": "at: wrong format", "code": "tool_use_failed"}
+    refused = BadRequestError(body["message"], response=httpx.Response(400, request=httpx.Request("POST", "http://x")), body=body)
+    c, s, script = start(refused, AIMessage("Which time suits you?"))
+    assert say(c, s).json()["messages"][-1]["text"] == "Which time suits you?"
+    assert "wrong format" in script.seen[1][-1].content
+    c, s, _ = start(refused)
+    assert say(c, s).status_code == 503                   # still refused: a clear error, no endless loop
