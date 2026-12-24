@@ -1,0 +1,415 @@
+{
+ "limit": 70,
+ "how_sure": [
+  {
+   "at": 0,
+   "sorted": 1.0,
+   "right": 0.9125
+  },
+  {
+   "at": 5,
+   "sorted": 1.0,
+   "right": 0.9125
+  },
+  {
+   "at": 10,
+   "sorted": 1.0,
+   "right": 0.9125
+  },
+  {
+   "at": 15,
+   "sorted": 1.0,
+   "right": 0.9125
+  },
+  {
+   "at": 20,
+   "sorted": 0.9997,
+   "right": 0.9128
+  },
+  {
+   "at": 25,
+   "sorted": 0.9993,
+   "right": 0.9128
+  },
+  {
+   "at": 30,
+   "sorted": 0.9945,
+   "right": 0.9163
+  },
+  {
+   "at": 35,
+   "sorted": 0.9902,
+   "right": 0.9196
+  },
+  {
+   "at": 40,
+   "sorted": 0.9841,
+   "right": 0.9227
+  },
+  {
+   "at": 45,
+   "sorted": 0.9753,
+   "right": 0.9277
+  },
+  {
+   "at": 50,
+   "sorted": 0.9626,
+   "right": 0.9345
+  },
+  {
+   "at": 55,
+   "sorted": 0.9486,
+   "right": 0.9411
+  },
+  {
+   "at": 60,
+   "sorted": 0.9363,
+   "right": 0.9469
+  },
+  {
+   "at": 65,
+   "sorted": 0.9252,
+   "right": 0.9508
+  },
+  {
+   "at": 70,
+   "sorted": 0.9129,
+   "right": 0.9558
+  },
+  {
+   "at": 75,
+   "sorted": 0.896,
+   "right": 0.9615
+  },
+  {
+   "at": 80,
+   "sorted": 0.8742,
+   "right": 0.9684
+  },
+  {
+   "at": 85,
+   "sorted": 0.8508,
+   "right": 0.9736
+  },
+  {
+   "at": 90,
+   "sorted": 0.8238,
+   "right": 0.9775
+  },
+  {
+   "at": 95,
+   "sorted": 0.7633,
+   "right": 0.9864
+  }
+ ],
+ "messages": [
+  {
+   "text": "how to activate card?",
+   "topic": "activate_my_card"
+  },
+  {
+   "text": "Can my 19 year old daughter open a savings account at the bank?",
+   "topic": "age_limit"
+  },
+  {
+   "text": "I received my American Express card, but I am having problems making it work with Apple pay.  Can you help me with this problem?",
+   "topic": "apple_pay_or_google_pay"
+  },
+  {
+   "text": "How many miles away is the ATM?",
+   "topic": "atm_support"
+  },
+  {
+   "text": "Is there an auto top-up option?",
+   "topic": "automatic_top_up"
+  },
+  {
+   "text": "I didn't get the money I transferred",
+   "topic": "balance_not_updated_after_bank_transfer"
+  },
+  {
+   "text": "I Submitted a cheque couple days ago, nothing happened to my account yet.Would you please check What could be the possible issue?",
+   "topic": "balance_not_updated_after_cheque_or_cash_deposit"
+  },
+  {
+   "text": "The account transfer I was trying to do failed.",
+   "topic": "beneficiary_not_allowed"
+  },
+  {
+   "text": "My recent transfer needs to be cancelled immediately; it was a mistake, please can you cancel it before it goes through?",
+   "topic": "cancel_transfer"
+  },
+  {
+   "text": "I need to know the cost and when I will receive a new card to replace an old one.",
+   "topic": "card_about_to_expire"
+  },
+  {
+   "text": "Does this card work everywhere?",
+   "topic": "card_acceptance"
+  },
+  {
+   "text": "Is it normal to have to wait over a week for my new card?",
+   "topic": "card_arrival"
+  },
+  {
+   "text": "What's the U.S. Delivery time?",
+   "topic": "card_delivery_estimate"
+  },
+  {
+   "text": "Can I reactivate a card I thought I lost?",
+   "topic": "card_linking"
+  },
+  {
+   "text": "I've tried my card a bunch of times and it never worked.",
+   "topic": "card_not_working"
+  },
+  {
+   "text": "What is the fee on my card payment?",
+   "topic": "card_payment_fee_charged"
+  },
+  {
+   "text": "There is a charge on my card that I did not make",
+   "topic": "card_payment_not_recognised"
+  },
+  {
+   "text": "The wrong exchange rate was used when I bought something with a foriegn currency.",
+   "topic": "card_payment_wrong_exchange_rate"
+  },
+  {
+   "text": "How can I get my card back out?",
+   "topic": "card_swallowed"
+  },
+  {
+   "text": "Why did I have to pay a fee when I got cash?",
+   "topic": "cash_withdrawal_charge"
+  },
+  {
+   "text": "I didn't take out money from an ATM but my app statement shows that I did. How can I fix this?",
+   "topic": "cash_withdrawal_not_recognised"
+  },
+  {
+   "text": "How do I change my PIN?",
+   "topic": "change_pin"
+  },
+  {
+   "text": "How can I stop fraud on my account right now?",
+   "topic": "compromised_card"
+  },
+  {
+   "text": "I'm unable to use contactless payments for purchases.",
+   "topic": "contactless_not_working"
+  },
+  {
+   "text": "I am from the EU, can I sign up?",
+   "topic": "country_support"
+  },
+  {
+   "text": "Can you look at my account ans see why my card was declined",
+   "topic": "declined_card_payment"
+  },
+  {
+   "text": "I was at the ATM trying to made a withdraw and I was declined.",
+   "topic": "declined_cash_withdrawal"
+  },
+  {
+   "text": "Are there any restrictions causing my transfer to be declined?",
+   "topic": "declined_transfer"
+  },
+  {
+   "text": "I found a charge for a direct debit that was not made by me.",
+   "topic": "direct_debit_payment_not_recognised"
+  },
+  {
+   "text": "What can I use a virtual disposable card for?",
+   "topic": "disposable_card_limits"
+  },
+  {
+   "text": "how to change name",
+   "topic": "edit_personal_details"
+  },
+  {
+   "text": "Does it cost extra to exchange currencies?",
+   "topic": "exchange_charge"
+  },
+  {
+   "text": "What is the exchange rate like on this app?",
+   "topic": "exchange_rate"
+  },
+  {
+   "text": "If I wanted to make a change from GBP to AUD what is the process?",
+   "topic": "exchange_via_app"
+  },
+  {
+   "text": "There is a fee I don't recognize on my statement.",
+   "topic": "extra_charge_on_statement"
+  },
+  {
+   "text": "My transfer did not go through.",
+   "topic": "failed_transfer"
+  },
+  {
+   "text": "Can I exchange to EUR?",
+   "topic": "fiat_currency_support"
+  },
+  {
+   "text": "where do I request a disposable virtual card?",
+   "topic": "get_disposable_virtual_card"
+  },
+  {
+   "text": "I cannot locate the card PIN.",
+   "topic": "get_physical_card"
+  },
+  {
+   "text": "My child needs a card, how can I add them to the account I currently have?",
+   "topic": "getting_spare_card"
+  },
+  {
+   "text": "I would like a virtual card- where can I purchase one?",
+   "topic": "getting_virtual_card"
+  },
+  {
+   "text": "My card is lost! What can I do?",
+   "topic": "lost_or_stolen_card"
+  },
+  {
+   "text": "I've lost track of my phone or someone stole it.",
+   "topic": "lost_or_stolen_phone"
+  },
+  {
+   "text": "I need to get an actual card so that I can use it for in person transactions. How would I do this?",
+   "topic": "order_physical_card"
+  },
+  {
+   "text": "I do not remember the code, what should I do?",
+   "topic": "passcode_forgotten"
+  },
+  {
+   "text": "Why has my payment not gone through?",
+   "topic": "pending_card_payment"
+  },
+  {
+   "text": "I got some cash of an ATM earlier but this shows up as pending in the app. How can this be still pending, I've got the cash already?",
+   "topic": "pending_cash_withdrawal"
+  },
+  {
+   "text": "Where is the money I topped off with?",
+   "topic": "pending_top_up"
+  },
+  {
+   "text": "i transfered however its still pending",
+   "topic": "pending_transfer"
+  },
+  {
+   "text": "How do I unblock my PIN?",
+   "topic": "pin_blocked"
+  },
+  {
+   "text": "Do I need to choose GBP to get my salary deposited properly?",
+   "topic": "receiving_money"
+  },
+  {
+   "text": "i was supposed to get a refund but my balance hasn't changed, why not?",
+   "topic": "Refund_not_showing_up"
+  },
+  {
+   "text": "Hello! I recently made a purchase and I'm needing to cancel my order and process a refund as soon as possible.",
+   "topic": "request_refund"
+  },
+  {
+   "text": "If my card payment is cancelled, what should I do?",
+   "topic": "reverted_card_payment?"
+  },
+  {
+   "text": "If I only have 1 other US card, can you take it?",
+   "topic": "supported_cards_and_currencies"
+  },
+  {
+   "text": "I am not satisfied with your company and would like to delete my accounts!",
+   "topic": "terminate_account"
+  },
+  {
+   "text": "Is a SWIFT transfer okay?",
+   "topic": "top_up_by_bank_transfer_charge"
+  },
+  {
+   "text": "Any hidden fees associated with the international card if money is added?",
+   "topic": "top_up_by_card_charge"
+  },
+  {
+   "text": "How can I top up with this cheque I got?",
+   "topic": "top_up_by_cash_or_cheque"
+  },
+  {
+   "text": "Can you tell me why my top up didn't work?",
+   "topic": "top_up_failed"
+  },
+  {
+   "text": "As for limits are top ups included?",
+   "topic": "top_up_limits"
+  },
+  {
+   "text": "Causes of top-up cancellation",
+   "topic": "top_up_reverted"
+  },
+  {
+   "text": "How do I transfer money using a credit card?",
+   "topic": "topping_up_by_card"
+  },
+  {
+   "text": "I see what looks like duplicate charges on account.",
+   "topic": "transaction_charged_twice"
+  },
+  {
+   "text": "I transferred money and was charged and want to know why.",
+   "topic": "transfer_fee_charged"
+  },
+  {
+   "text": "I need to bank account transfer from another account into this one, what is the easiest way that can be done, and what information do i need?",
+   "topic": "transfer_into_account"
+  },
+  {
+   "text": "how long do money transfers take?",
+   "topic": "transfer_not_received_by_recipient"
+  },
+  {
+   "text": "What is the time frame for a transfer from the US?",
+   "topic": "transfer_timing"
+  },
+  {
+   "text": "I cannot verify my identity",
+   "topic": "unable_to_verify_identity"
+  },
+  {
+   "text": "I need to verify my identity, but how do I do that?",
+   "topic": "verify_my_identity"
+  },
+  {
+   "text": "I would like to verify the source of my money",
+   "topic": "verify_source_of_funds"
+  },
+  {
+   "text": "Can I verify a top-up and what card is used?",
+   "topic": "verify_top_up"
+  },
+  {
+   "text": "My disposable virtual card is broken.",
+   "topic": "virtual_card_not_working"
+  },
+  {
+   "text": "How do I select a Mastercard instead of a Visa?",
+   "topic": "visa_or_mastercard"
+  },
+  {
+   "text": "I won't verify my identity.",
+   "topic": "why_verify_identity"
+  },
+  {
+   "text": "The amount of cash I received was different than what I requested.",
+   "topic": "wrong_amount_of_cash_received"
+  },
+  {
+   "text": "In receiving cash, the wrong exchange rate was used for my transaction.",
+   "topic": "wrong_exchange_rate_for_cash_withdrawal"
+  }
+ ]
+}

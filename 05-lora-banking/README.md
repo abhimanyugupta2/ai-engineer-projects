@@ -33,6 +33,26 @@ flowchart LR
 - This is one training run. Another run could land a little higher or lower.
 - **It is confident even when it shouldn't be:** "What is the weather today?" gets "card delivery estimate" at 93%.
 
+**When it is not sure, ask a person.** The limit was chosen on separate validation messages (the lowest step where 95% are right),
+then measured on the 3,076 test messages (`python -m train.extras`):
+
+| | Sorted by the AI | Right, of those | Read by a person |
+|---|---|---|---|
+| No limit | 100% | 91.3% | 0% |
+| **At least 70% sure (used on the page)** | **91.3%** | **95.6%** | 8.7% |
+| At least 90% sure | 82.3% | 97.8% | 17.7% |
+
+This does not catch messages about something else: "What is the weather like today?" still gets a topic with 87% confidence.
+
+## What you can do on the page
+
+- **Drop a message in** and watch its coin fall to one of eight teams, or to a person when the AI is not sure enough. You can push,
+  grab and throw the loose coins. The teams are my own grouping of the 77 topics.
+- **Cover a word** (click it, or drag a coin onto it) to see whether the AI changes its mind without it.
+- **Sort a pile** of up to 12 messages and download the result as a spreadsheet.
+- **Beat the machine:** eight real test messages, one right answer each, and coins to bet.
+- **Set how sure it must be** and see what happens to 100 messages.
+
 ## Making it small
 
 A free server has 512 MB of memory, and the trained model needed three times that. `python -m train.shrink` mixes the

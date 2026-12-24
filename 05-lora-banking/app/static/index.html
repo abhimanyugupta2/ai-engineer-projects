@@ -1,57 +1,264 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bank message topics</title><meta name="description" content="A small AI model, trained for one job, sorts a bank customer message into one of 77 topics.">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<title>Bank message sorter</title><meta name="description" content="A small AI sorts bank customers' messages into 77 topics. Drop a message in, push the coins, and try to beat it.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;700;800&family=Mynerve&display=swap">
 <style>
-:root{color-scheme:light;--ink:#3a0a24;--field:#ff9dbb;--on:#3a0a24;--act:#b8004a;--acton:#ffffff;--tint:#fff0f5;--line:#e9a9bf}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(5vw,18px)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;font-weight:600}.top a{padding-block:10px}
-a{color:inherit;text-underline-offset:3px}h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,5vw,56px);font-weight:800}h2{font-size:clamp(27px,3.4vw,38px);font-weight:800}h3{font-size:19px;letter-spacing:0;line-height:1.3}
-p{margin:0;text-wrap:pretty}.hero{background:var(--field);color:var(--on);padding-bottom:clamp(36px,6vw,72px)}
-.split{display:grid;gap:clamp(28px,4vw,64px);padding-top:clamp(12px,3vw,40px)}@media(min-width:900px){.split{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
-.lead{font-size:19px;margin-top:16px;max-width:34em}
-label{display:block;font-weight:600;margin-bottom:6px}
-input,select,textarea{width:100%;min-height:52px;padding:12px 16px;border:0;border-radius:12px;font:inherit;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
-button{min-height:48px;padding:0 22px;border:0;border-radius:12px;font:700 17px Figtree,system-ui,sans-serif;cursor:pointer;background:var(--act);color:var(--acton)}
-button:hover{filter:brightness(1.08)}button:disabled{opacity:.55;cursor:default}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips button{min-height:44px;padding:8px 16px;border-radius:22px;font-weight:500;font-size:15px;text-align:left;background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
-:focus-visible{outline:3px solid var(--act);outline-offset:3px}
-.sheet{background:#fff;color:var(--ink);border-radius:16px;padding:clamp(20px,3vw,32px);box-shadow:0 18px 40px -18px rgb(0 0 0/.45)}
-.small{font-size:14.5px}.band{padding-block:clamp(44px,7vw,88px)}.tint{background:var(--tint)}
-.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:22px}.steps li{position:relative;padding-left:34px}
-.steps li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--act)}
-.steps li:not(:last-child)::after{content:"";position:absolute;left:6.5px;top:21px;bottom:-27px;width:3px;background:var(--act)}
-@media(min-width:900px){.steps{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:28px}.steps li{padding:34px 0 0}.steps li:not(:last-child)::after{left:16px;top:11.5px;bottom:auto;right:-28px;width:auto;height:3px}}
-.bars{display:grid;gap:14px;margin-top:28px}.bars div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.2em;gap:14px;align-items:center}
-.bars i{display:block;height:26px;border-radius:0 6px 6px 0;background:var(--line)}.bars .hi i{background:var(--act)}.bars b{text-align:right;font-variant-numeric:tabular-nums}
-@media(max-width:560px){.bars div{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.bars i{grid-row:2;grid-column:1/-1;height:18px}}
-.two{display:grid;gap:36px}@media(min-width:900px){.two{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:72px}}
-footer{background:var(--ink);color:#fff;padding-block:36px;font-size:15px}footer p+p{margin-top:10px}
-@media(prefers-reduced-motion:no-preference){.move{transition:all .5s cubic-bezier(.2,.8,.2,1)}}
-textarea{min-height:96px;resize:vertical}form button{margin-top:12px}
-#rack{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:clamp(4px,.7vw,8px)}#rack i{aspect-ratio:4/3;border-radius:5px;background:#fbe0e9;box-shadow:inset 0 5px 0 rgb(58 10 36/.07)}
-#rack .w1{background:#b8004a}#rack .w2{background:#e8729c}#rack .w3{background:#f3a9c2}
-#top{margin-top:22px;display:grid;gap:12px}#top div{display:flex;justify-content:space-between;gap:14px;align-items:baseline}#top .first{font-size:clamp(25px,3vw,34px);font-weight:800;line-height:1.1;letter-spacing:-.02em}#top b{font-variant-numeric:tabular-nums}
+:root{color-scheme:light;--paper:#e5dcf5;--ink:#26124f;--line:#6a4cb5;--gold:#eab42c;--rim:#9a6606;--pink:#ad0f66;--note:#fbf8ff}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 17px/1.5 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Rozha One",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(33px,3.5vw,50px)}h2{font-size:clamp(31px,4vw,50px)}p{margin:0}a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.gold{background:linear-gradient(#f8d667,var(--gold));border:2px solid var(--rim);border-bottom-width:5px;border-radius:999px;padding:9px 26px;min-height:50px;font-weight:800;font-size:18px;color:#2b1700}
+.gold:active{transform:translateY(3px);border-bottom-width:2px}.gold:disabled{filter:saturate(.35);cursor:wait}
+.plain{background:none;border:0;border-bottom:2px solid currentColor;padding:8px 0 2px;min-height:44px;font-weight:700}
+
+/* the first screen: one big banknote with a coin machine in it */
+#scene{position:relative;min-height:max(100svh,770px);display:grid;grid-template:auto auto auto minmax(130px,1fr) auto/minmax(0,1fr) 350px;grid-template-areas:"nav nav" "head slip" "cheque slip" "fall fall" "tubes tubes";column-gap:40px;padding:0 max(28px,calc(50vw - 640px));overflow:clip;touch-action:pan-y;user-select:none;-webkit-user-select:none}#paper,textarea{user-select:text;-webkit-user-select:text}#scene.drag *{user-select:none;-webkit-user-select:none}
+#bg,#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#fx{z-index:5}
+#scene>*:not(canvas){position:relative;z-index:1}
+nav{grid-area:nav;display:flex;gap:4px 26px;align-items:center;flex-wrap:wrap;padding:10px 0 4px;font-weight:700}nav a,nav button{min-height:44px;display:flex;align-items:center;text-underline-offset:5px}nav button{background:none;border:0;padding:0;font-weight:700;text-decoration:underline}nav a:first-of-type{margin-left:auto}
+#head{grid-area:head;padding:4px 0 14px}#head p{max-width:42em;margin-top:6px}
+#f{grid-area:cheque;align-self:start;background:var(--note);background-image:repeating-radial-gradient(circle at 88% 130%,transparent 0 7px,#d9cbf3 7px 8px);border:2px solid var(--line);outline:1px solid var(--line);outline-offset:-8px;padding:20px 26px 18px;max-width:760px;width:100%;box-shadow:7px 9px 0 #bba6e2}
+#f .row{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+fieldset{border:0;margin:0 0 4px;padding:0;display:flex;gap:18px;flex-wrap:wrap}fieldset label{display:flex;gap:8px;align-items:center;min-height:36px;font-weight:700}input[type=radio]{accent-color:var(--pink);width:20px;height:20px}
+textarea{display:block;width:100%;resize:vertical;border:0;border-bottom:2px solid var(--line);background:transparent;font:400 25px/1.3 Mynerve,"Segoe Print",cursive;padding:4px 2px;height:76px;border-radius:0}
+textarea.pile{font-size:17px;line-height:1.45;height:138px}#tip{font-size:16px;margin:8px 0 10px}
+#fall{grid-area:fall}
+#slip{grid-area:slip;align-self:start;margin-top:8px;padding-top:14px;min-height:402px}
+#slip:before{content:"";position:absolute;inset:0 -8px auto;height:16px;background:var(--ink);border-radius:9px}
+#roll{overflow:hidden;margin:-6px 10px 0}#paper{background:#fff;padding:22px 20px 28px;filter:none;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),95% 100%,90% calc(100% - 9px),85% 100%,80% calc(100% - 9px),75% 100%,70% calc(100% - 9px),65% 100%,60% calc(100% - 9px),55% 100%,50% calc(100% - 9px),45% 100%,40% calc(100% - 9px),35% 100%,30% calc(100% - 9px),25% 100%,20% calc(100% - 9px),15% 100%,10% calc(100% - 9px),5% 100%,0 calc(100% - 9px))}
+#paper.print{animation:print .7s cubic-bezier(.2,.8,.3,1)}@keyframes print{from{transform:translateY(-100%)}}
+#paper .big{font-size:29px;margin:2px 0 6px}#paper p{font-size:16px;margin-top:6px}
+.guess{display:flex;justify-content:space-between;gap:12px;font-size:16px;border-top:1px dashed var(--line);padding:4px 0}
+#words{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}#words button{border:1px solid #bba6e2;background:#f4effc;border-radius:6px;min-height:38px;padding:2px 9px}#words button[aria-pressed=true]{color:transparent;background:radial-gradient(circle at 50% 50%,#f8d667 0 11px,var(--rim) 12px 14px,transparent 15px),#f4effc}
+#list{margin:6px 0 0;padding:0;list-style:none;font-size:15px;max-height:250px;overflow:auto}#list li{border-top:1px dashed var(--line);padding:5px 0;line-height:1.3}#list b{display:block}
+#tubes{grid-area:tubes;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin:0 -12px}
+#tubes button{border:0;background:none;padding:0;display:grid;grid-template-rows:clamp(110px,16.5vh,190px) auto;text-align:center;font-weight:700;font-size:16px;line-height:1.15}
+.glass{border:3px solid var(--ink);border-top:0;border-radius:0 0 8px 8px;background:linear-gradient(90deg,#fff 0 9%,#ffffff70 9% 20%,#ffffff48 20% 84%,#26124f1f 84%);position:relative}.glass:before,.glass:after{content:"";position:absolute;top:-5px;width:9px;height:9px;border-radius:50%;background:var(--ink)}.glass:before{left:-6px}.glass:after{right:-6px}
+.plate{background:var(--c);min-height:68px;padding:8px 4px 10px;margin-top:6px;display:flex;flex-direction:column;justify-content:center;border-top:3px solid var(--ink)}.plate b{font:400 21px/1 "Rozha One",serif}
+#tubes button:hover .plate{filter:brightness(1.07)}
+
+.band{padding:clamp(48px,7vw,88px) max(20px,calc(50vw - 600px))}
+/* beat the machine */
+#game{background:var(--ink);color:#fff}#game :focus-visible{outline-color:#ffd65c}
+#table{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px 48px;margin-top:26px}
+#msg{font:400 clamp(25px,3vw,36px)/1.25 Mynerve,"Segoe Print",cursive;min-height:2.5em;margin:0 0 18px}
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#opts button{position:relative;min-height:92px;border:0;background:var(--c);color:var(--ink);font-weight:800;font-size:18px;line-height:1.15;padding:14px 18px;text-align:left;outline:1px solid #26124f80;outline-offset:-7px;transition:transform .15s;background-image:repeating-radial-gradient(circle at 100% 50%,transparent 0 6px,#ffffff40 6px 7px)}
+#opts button:focus-visible{outline:3px solid #ffd65c;outline-offset:3px}
+@media(hover:hover){#opts button:enabled:hover{transform:translateY(-6px) rotate(-1deg)}}#opts button:disabled{cursor:default;filter:saturate(.3)}#opts button.right{filter:none;box-shadow:0 0 0 5px #ffd65c}#opts small{display:block;font-size:15px;font-weight:700}
+#purse{align-self:end;text-align:center}#stack{height:210px;display:flex;flex-direction:column-reverse;align-items:center;overflow:hidden}#stack i,.slab{display:block;width:120px;height:10px;flex:none;border-radius:4px;background:linear-gradient(90deg,#b97f10,#ffe08a 28%,#eab42c 55%,#9a6606);border-bottom:2px solid #7b4f02}
+input[type=range]{width:100%;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:grab}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:9px;background:var(--track,var(--ink))}input[type=range]::-moz-range-track{height:12px;border-radius:9px;background:var(--track,var(--ink))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:42px;height:42px;margin-top:-15px;border-radius:50%;border:4px solid var(--rim);background:radial-gradient(circle,#ffe9a6 0 34%,var(--rim) 36% 42%,var(--gold) 44%)}input[type=range]::-moz-range-thumb{width:36px;height:36px;border-radius:50%;border:4px solid var(--rim);background:radial-gradient(circle,#ffe9a6 0 34%,var(--rim) 36% 42%,var(--gold) 44%)}
+#verdict{min-height:3.2em;margin-top:16px;font-size:18px}#score{font-size:18px;margin-top:8px}
+/* how sure */
+#sure{background:#bce5d5}#sure .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 64px;align-items:center}
+#hundred{display:grid;grid-template-columns:repeat(20,1fr);gap:5px}#hundred i{aspect-ratio:1;border-radius:50%;border:2px solid var(--rim);background:radial-gradient(circle,#ffeaa8 0 40%,#d99a12 43% 50%,#fbd766 53%);transition:transform .35s}
+#hundred i.bad{background:var(--pink);border-color:#5f0636}#hundred i.hand{background:#fff;border:2px dashed var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:16px;font-weight:700}.key i{display:inline-block;width:17px;height:17px;border-radius:50%;vertical-align:-3px;margin-right:7px;border:2px solid var(--rim);background:#fbd766}.key .bad{background:var(--pink);border-color:#5f0636}.key .hand{background:#fff;border:2px dashed var(--ink)}
+#sureText{font-size:20px;margin-top:10px;min-height:4.6em}
+/* training */
+#piles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:end;margin:34px 0 26px;border-bottom:5px solid var(--ink)}#piles div{text-align:center;font-weight:700}#piles i{display:block;margin:8px auto 0;width:min(190px,92%);height:calc(var(--n)*3px);background:repeating-linear-gradient(#0000 0 2px,#7b4f02 2px 3px),linear-gradient(90deg,#b97f10,#ffe08a 28%,#eab42c 55%,#9a6606);border-radius:5px 5px 0 0}#piles .dull i{filter:grayscale(1) brightness(1.1)}#piles .big{display:block;font-size:clamp(30px,4.4vw,52px)}
+.cols{columns:2 320px;column-gap:56px;max-width:1000px}.cols p{margin-bottom:12px;break-inside:avoid}
+footer{padding-top:26px;margin-top:30px;border-top:2px solid var(--line)}
+dialog{border:3px solid var(--ink);border-radius:0;background:var(--note);color:var(--ink);padding:26px;width:min(560px,92vw);max-height:84vh}dialog::backdrop{background:#26124fb0}dialog ul{padding-left:20px;margin:12px 0 18px}dialog h3{font-size:30px}
+@media(max-width:900px){
+ #scene{grid-template:auto auto auto 120px auto auto/minmax(0,1fr);grid-template-areas:"nav" "head" "cheque" "fall" "tubes" "slip";padding:0 16px 34px;min-height:0}
+ nav{gap:0 14px;font-size:15px;padding-top:4px}nav span{flex:1 1 50%}nav button{order:-1;font-size:15px}nav span{order:-2}nav a:first-of-type{margin-left:0}#head{padding-top:2px}
+ #f{padding:18px 18px 16px;box-shadow:4px 6px 0 #bba6e2}textarea{font-size:22px}
+ #tubes{gap:3px;margin:0 -8px}#tubes button{grid-template-rows:120px auto;font-size:14px}.glass{border-width:2px}.plate{height:128px;align-items:center;padding:6px 0;flex-direction:row-reverse;gap:1px;writing-mode:vertical-rl}.plate b{writing-mode:horizontal-tb;align-self:end;font-size:17px;position:absolute;margin-top:104px}.plate span{align-self:start;max-height:98px}
+ #tubes button{position:relative}#slip{margin-top:26px;min-height:0;scroll-margin-top:290px}
+ #table,#sure .two{grid-template-columns:minmax(0,1fr)}#purse{display:grid;grid-template-columns:96px 1fr;gap:4px 18px;align-items:end;text-align:left}#stack{height:120px;grid-row:span 3}#stack i{width:88px}
+ #opts{gap:10px}#opts button{min-height:88px;padding:12px;font-size:16px}#hundred{grid-template-columns:repeat(10,1fr);max-width:340px}#piles{gap:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
-<header class="hero"><div class="wrap"><nav class="top"><span>Bank message topics</span><a href="https://github.com/abhimanyugupta2/ai-engineer-projects/tree/main/05-lora-banking">See the code</a></nav>
-<div class="split"><div><h1>One small AI, trained for one job</h1><p class="lead">It reads a bank customer's message and drops it into one of 77 pigeonholes, so it reaches the right team.</p>
-<form id="f" style="margin-top:26px"><label for="t">Customer's message</label><textarea id="t" minlength="2" maxlength="300" required>My new card still hasn't come in the post</textarea><button id="go">Sort this message</button></form><div class="chips" id="try"></div></div>
-<div class="sheet" aria-live="polite"><div id="rack" aria-hidden="true"></div><div id="top"></div></div></div>
-</div></header>
-<main><section class="band"><div class="wrap"><h2>How it was trained</h2><ol class="steps"><li><h3>Start with a small model</h3><p>SmolLM2 has 135 million numbers inside. It knows English, but nothing about banks.</p></li><li><h3>Freeze it</h3><p>Those numbers stay as they are, so training fits on an ordinary computer.</p></li><li><h3>Train a small add-on</h3><p>This method is called LoRA. It learned from about 9,000 example messages in 33 minutes.</p></li><li><h3>Test it on new messages</h3><p>3,076 messages that it never saw in training decide the score below.</p></li></ol></div></section><section class="band tint"><div class="wrap two"><div><h2>The add-on turns 65% into 91%</h2><p class="lead">Messages sorted into the right topic. Simple word counting is a strong rival: it is far faster and only about 2 points behind.</p></div><div class="bars"><div><span>Model, no add-on</span><i style="width:64.8%"></i><b>64.8%</b></div><div><span>Word counting</span><i style="width:89.0%"></i><b>89.0%</b></div><div class=hi><span>Model with add-on</span><i style="width:91.3%"></i><b>91.3%</b></div></div></div></section></main>
-<footer><div class="wrap"><p>It always picks one of its 77 topics, even for a message about something else. Don't enter real account details. Training messages come from the public Banking77 dataset.</p><p>One of <a href="https://github.com/abhimanyugupta2/ai-engineer-projects">six AI engineering projects</a>.</p></div></footer>
-<script>
-const TOPICS=["activate_my_card", "age_limit", "apple_pay_or_google_pay", "atm_support", "automatic_top_up", "balance_not_updated_after_bank_transfer", "balance_not_updated_after_cheque_or_cash_deposit", "beneficiary_not_allowed", "cancel_transfer", "card_about_to_expire", "card_acceptance", "card_arrival", "card_delivery_estimate", "card_linking", "card_not_working", "card_payment_fee_charged", "card_payment_not_recognised", "card_payment_wrong_exchange_rate", "card_swallowed", "cash_withdrawal_charge", "cash_withdrawal_not_recognised", "change_pin", "compromised_card", "contactless_not_working", "country_support", "declined_card_payment", "declined_cash_withdrawal", "declined_transfer", "direct_debit_payment_not_recognised", "disposable_card_limits", "edit_personal_details", "exchange_charge", "exchange_rate", "exchange_via_app", "extra_charge_on_statement", "failed_transfer", "fiat_currency_support", "get_disposable_virtual_card", "get_physical_card", "getting_spare_card", "getting_virtual_card", "lost_or_stolen_card", "lost_or_stolen_phone", "order_physical_card", "passcode_forgotten", "pending_card_payment", "pending_cash_withdrawal", "pending_top_up", "pending_transfer", "pin_blocked", "receiving_money", "Refund_not_showing_up", "request_refund", "reverted_card_payment?", "supported_cards_and_currencies", "terminate_account", "top_up_by_bank_transfer_charge", "top_up_by_card_charge", "top_up_by_cash_or_cheque", "top_up_failed", "top_up_limits", "top_up_reverted", "topping_up_by_card", "transaction_charged_twice", "transfer_fee_charged", "transfer_into_account", "transfer_not_received_by_recipient", "transfer_timing", "unable_to_verify_identity", "verify_my_identity", "verify_source_of_funds", "verify_top_up", "virtual_card_not_working", "visa_or_mastercard", "why_verify_identity", "wrong_amount_of_cash_received", "wrong_exchange_rate_for_cash_withdrawal"];
-const $=id=>document.getElementById(id),el=(t,s,c)=>{const e=document.createElement(t);if(s)e.textContent=s;if(c)e.className=c;return e},nice=t=>(t[0].toUpperCase()+t.slice(1)).replaceAll('_',' ').replace(/[?]$/,'');
-const holes=TOPICS.map(t=>{const i=el('i','','move');i.title=nice(t);$('rack').append(i);return i});
-function draw(topics){holes.forEach(h=>h.className='move');topics.slice(0,3).forEach((t,n)=>holes[TOPICS.indexOf(t.topic)]?.classList.add('w'+(n+1)));
-$('top').replaceChildren(...topics.slice(0,3).map((t,n)=>{const d=el('div','',n?'':'first');d.append(el('span',nice(t.topic)),el('b',t.confidence<.01?'under 1%':Math.round(t.confidence*100)+'%'));return d}))}
-async function run(){$('go').disabled=true;try{const r=await fetch('api/classify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:$('t').value})}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Please check the message.');draw(d.topics)}
-catch(e){$('top').replaceChildren(el('p',e instanceof TypeError?'The server could not be reached. Please try again.':e.message))}finally{$('go').disabled=false}}
-for(const q of ['I forgot my passcode','Why was I charged twice?','What is the weather today?']){const b=el('button',q);b.type='button';b.onclick=()=>{$('t').value=q;run()};$('try').append(b)}
-$('f').onsubmit=e=>{e.preventDefault();run()};
-draw([{topic:'card_arrival',confidence:.94},{topic:'topping_up_by_card',confidence:.026},{topic:'card_swallowed',confidence:.008}]);
-</script></body></html>
+<main>
+<section id="scene"><canvas id="bg" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
+ <nav><span>Bank message sorter</span><a href="#game">Beat the machine</a><a href="#sure">How sure is it?</a><a href="https://github.com/abhimanyugupta2/ai-engineer-projects/tree/main/05-lora-banking">See the code</a><button type="button" id="snd" aria-pressed="false">Coin sounds: off</button></nav>
+ <div id="head"><h1>Which team should read this message?</h1><p>A small AI reads what a bank customer wrote and sorts it into one of 77 topics, like a coin into a slot. Push the loose coins with your mouse, or pick one up and throw it.</p></div>
+ <form id="f"><fieldset aria-label="How many messages"><label><input type="radio" name="many" value="" checked>One message</label><label><input type="radio" name="many" value="1">A pile</label></fieldset>
+  <label for="t" id="tl">A customer writes:</label><textarea id="t" maxlength="300" required>My new card still hasn't come in the post</textarea>
+  <p id="tip">Don't type real account details.</p>
+  <div class="row"><button class="gold" id="go">Drop it in</button><button class="plain" type="button" id="real">Use a real customer's message</button><button class="plain" type="button" id="off">Try something off-topic</button></div></form>
+ <div id="slip"><div id="roll"><div id="paper" aria-live="polite"><p class="big">Your receipt prints here</p><p>It will show the topic, how sure the AI is, and what else it thought about.</p></div></div></div>
+ <div id="fall"></div>
+ <div id="tubes"></div>
+</section>
+
+<section class="band" id="game"><h2>Can you sort better than the machine?</h2><p style="max-width:40em;margin-top:10px;font-size:18px">Eight real messages from bank customers. Pick the topic you think is right and bet some coins. Then the machine reads the same message.</p>
+ <div id="table"><div><p id="msg"></p><div id="opts"></div><p id="verdict" aria-live="polite"></p><div style="display:flex;gap:22px;flex-wrap:wrap"><button class="gold" id="next" hidden>Next message</button></div></div>
+ <div id="purse"><div id="stack" aria-hidden="true"></div><p class="big" style="font-size:30px"><span id="purseN">100</span> coins</p><div><label for="bet">Your bet: <b id="betN">20</b></label><input type="range" id="bet" min="5" max="50" step="5" value="20" style="--track:#8d74cf"></div><p id="score"></p></div></div></section>
+
+<section class="band" id="sure"><div class="two"><div><h2>How sure must it be before nobody checks?</h2><p id="sureText" aria-live="polite"></p><label for="lim"><b>It must be at least <span id="limN"></span>% sure</b></label><input type="range" id="lim" min="0" max="95" step="5"><p style="font-size:16px;margin-top:8px">The machine above follows this setting too. If it is less sure, the coin goes to a person.</p></div>
+ <div><div id="hundred" role="img" aria-label="100 coins that stand for 100 messages"></div><p class="key"><span><i></i>Sorted right</span><span><i class="bad"></i>Sorted wrong</span><span><i class="hand"></i>Sent to a person</span></p><p style="font-size:16px;margin-top:8px">Each coin is 1 in 100 of the 3,076 test messages, which the AI never saw in training.</p></div></div></section>
+
+<section class="band"><h2>Training turned 65 into 91</h2><p style="margin-top:10px;font-size:18px">Messages sorted right, out of every 100. A taller pile is better.</p>
+ <div id="piles"><div class="dull" style="--n:64.8"><span class="big">64.8</span>Same AI, almost untrained<i></i></div><div class="dull" style="--n:89"><span class="big">89.0</span>Simple word counting<i></i></div><div style="--n:91.3"><span class="big">91.3</span>This AI, trained<i></i></div></div>
+ <div class="cols"><p><b>How it learned:</b> SmolLM2 is a small AI that knows English but nothing about banks. A method called LoRA added a small part on top and trained only that, on about 9,000 example messages, in 33 minutes.</p><p><b>To be fair:</b> word counting is far faster and only about 2 points behind. For many real jobs it would do.</p><p><b>What it can't do:</b> it always picks one of its 77 topics, even for a message about the weather. It can be very sure and still wrong.</p><p><b>Whose messages:</b> the real ones come from the public Banking77 dataset (PolyAI, CC BY 4.0). The eight teams are our own grouping. What you type is sorted and not saved.</p></div>
+ <footer><p>One of <a href="https://github.com/abhimanyugupta2/ai-engineer-projects">six AI engineering projects</a>.</p></footer></section>
+</main>
+<dialog id="dlg"><h3 id="dt" tabindex="-1" autofocus style="outline:0"></h3><div id="db"></div><button class="gold" id="dc">Close</button></dialog>
+<script>{
+const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+// Our own grouping of the 77 topics into teams. Colours follow Indian banknotes.
+const TEAMS=[['New cards','#bda3e6','activate_my_card card_arrival card_delivery_estimate card_linking order_physical_card get_physical_card getting_spare_card getting_virtual_card get_disposable_virtual_card disposable_card_limits card_about_to_expire visa_or_mastercard supported_cards_and_currencies'],
+['Card trouble','#f5a04a','card_not_working contactless_not_working virtual_card_not_working lost_or_stolen_card compromised_card card_swallowed pin_blocked change_pin lost_or_stolen_phone passcode_forgotten'],
+['Card payments','#c2bcae','declined_card_payment pending_card_payment card_payment_fee_charged card_payment_not_recognised card_payment_wrong_exchange_rate reverted_card_payment? transaction_charged_twice extra_charge_on_statement direct_debit_payment_not_recognised card_acceptance apple_pay_or_google_pay Refund_not_showing_up request_refund'],
+['Cash','#6cc3e4','atm_support cash_withdrawal_charge cash_withdrawal_not_recognised declined_cash_withdrawal pending_cash_withdrawal wrong_amount_of_cash_received wrong_exchange_rate_for_cash_withdrawal balance_not_updated_after_cheque_or_cash_deposit'],
+['Transfers','#cdd24f','cancel_transfer beneficiary_not_allowed declined_transfer failed_transfer pending_transfer transfer_fee_charged transfer_into_account transfer_not_received_by_recipient transfer_timing balance_not_updated_after_bank_transfer receiving_money'],
+['Adding money','#d09a6a','automatic_top_up pending_top_up top_up_by_bank_transfer_charge top_up_by_card_charge top_up_by_cash_or_cheque top_up_failed top_up_limits top_up_reverted topping_up_by_card verify_top_up'],
+['Foreign money','#ec8cba','exchange_charge exchange_rate exchange_via_app fiat_currency_support country_support'],
+['My account','#6fcdb3','age_limit edit_personal_details terminate_account unable_to_verify_identity verify_my_identity verify_source_of_funds why_verify_identity'],
+['Ask a person','#ffffff','']].map(([name,color,t])=>({name,color,topics:t.split(' ').filter(Boolean),coins:[]}));
+const PERSON=8,teamOf=t=>TEAMS.findIndex(x=>x.topics.includes(t));
+const say=t=>{t=t.replace(/\?$/,'').replace(/_/g,' ').toLowerCase().replace(/\batm\b/,'ATM').replace(/\bpin\b/,'PIN').replace('apple pay or google pay','Apple Pay or Google Pay').replace('visa or mastercard','Visa or Mastercard');return t[0].toUpperCase()+t.slice(1)};
+const pct=n=>n>=.995?'over 99%':n<.01?'under 1%':Math.round(n*100)+'%',pick=a=>a[Math.random()*a.length|0],mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let limit=.5,real=[],curve=[];
+
+async function sort(text){
+ let r;try{r=await fetch('/api/classify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})})}catch{throw Error("The machine can't be reached. Check your internet and try again.")}
+ if(r.status===429)throw Error('That was a lot of messages. The machine needs a minute to rest.');
+ if(r.status===422)throw Error('Please write between 2 and 300 letters.');
+ if(!r.ok)throw Error('The machine is waking up or busy. Please try again in a minute.');return r.json()}
+
+/* ---- the teams' tubes ---- */
+TEAMS.forEach((t,i)=>{const b=el('button');b.type='button';b.style.setProperty('--c',t.color);const p=el('span','','plate');t.count=el('b','0');p.append(el('span',t.name),t.count);t.glass=el('span','','glass');b.append(t.glass,p);b.setAttribute('aria-label',t.name+': see topics and messages');b.onclick=()=>openTeam(t,i);$('tubes').append(b)});
+function openTeam(t,i){$('dt').textContent=t.name;const b=$('db');b.replaceChildren();
+ if(t.coins.length){b.append(el('p','Messages you dropped in here:'));const u=el('ul');t.coins.forEach(c=>u.append(el('li',c.text+' ('+say(c.topic)+')')));b.append(u)}
+ if(i===PERSON)b.append(el('p','Messages land here when the AI is not sure enough. You set how sure it must be further down the page.'));
+ else{b.append(el('p','Topics this team looks after:'));const u=el('ul');t.topics.forEach(x=>u.append(el('li',say(x))));b.append(u)}$('dlg').showModal()}
+$('dc').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+
+/* ---- coins: simple circles with weight ---- */
+const scene=$('scene'),fx=$('fx'),g=fx.getContext('2d'),bg=$('bg'),b=bg.getContext('2d');
+let W,H,D,floor,top0,boxes=[],pegs=[],loose=[],live=[],tubes=[],mouse={x:-999,y:-999,vx:0,vy:0,t:0},held=null,raf=0,last=0,quiet=0;
+const sprite={};
+function face(color){if(sprite[color])return sprite[color];const s=120,c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d');x.translate(60,60);
+ const disc=(r,f)=>{x.beginPath();x.arc(0,0,r,0,7);x.fillStyle=f;x.fill()},gr=x.createLinearGradient(-40,-50,40,50);gr.addColorStop(0,'#fff0b8');gr.addColorStop(.45,'#f1bd37');gr.addColorStop(1,'#b87a08');
+ disc(59,'#7b4f02');disc(56,gr);x.strokeStyle='#8a5a04';x.lineWidth=2;for(let i=0;i<48;i++){const a=i*Math.PI/24;x.beginPath();x.moveTo(Math.cos(a)*49,Math.sin(a)*49);x.lineTo(Math.cos(a)*55,Math.sin(a)*55);x.stroke()}
+ disc(45,'#a56c06');disc(43,color||'#f4c84a');x.beginPath();x.arc(0,0,43,3.3,4.9);x.arc(6,8,43,4.75,3.45,true);x.fillStyle='#ffffff90';x.fill();
+ x.fillStyle='#4a2c00';x.font='800 58px Mukta,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('₹',0,5);return sprite[color]=c}
+function measure(){const o=scene.getBoundingClientRect(),rel=e=>{const r=e.getBoundingClientRect();return{l:r.left-o.left,t:r.top-o.top,r:r.right-o.left,b:r.bottom-o.top}};
+ W=o.width;H=o.height;D=Math.min(devicePixelRatio||1,2);for(const c of[fx,bg]){c.width=W*D;c.height=H*D}
+ const f=rel($('fall'));tubes=TEAMS.map(t=>rel(t.glass));floor=tubes[0].t-2;top0=f.t;boxes=[rel($('f')),rel($('roll'))].filter(x=>x.t<floor);
+ pegs=[];const gap=W<700?62:96;for(let r=0,y=top0+32;y<floor-44;y+=46,r++)for(let x=tubes[0].l+(r%2?gap/2:gap*.95);x<tubes[8].r;x+=gap)if(!boxes.some(q=>x>q.l-34&&x<q.r+34&&y<q.b+34))pegs.push({x,y,r:6});
+ const n=W<700?9:26;while(loose.length<n)loose.push({x:30+Math.random()*(W-60),y:floor-20-Math.random()*60,vx:0,vy:0,r:W<700?14:18+Math.random()*4,a:0,s:0});loose.forEach(c=>{c.x=Math.min(Math.max(c.x,c.r),W-c.r);c.y=Math.min(c.y,floor-c.r)});paintNote();draw();wake()}
+function bump(c,o,k){const dx=c.x-o.x,dy=c.y-o.y,d=Math.hypot(dx,dy)||1,m=c.r+o.r-d;if(m<=0)return false;const nx=dx/d,ny=dy/d;c.x+=nx*m;c.y+=ny*m;const v=c.vx*nx+c.vy*ny;if(v<0){c.vx-=(1+k)*v*nx;c.vy-=(1+k)*v*ny;if(v<-160)clink(-v)}return true}
+function step(dt){
+ for(const c of loose){if(c===held){c.vx=(mouse.x-c.x)/dt*.35;c.vy=(mouse.y-c.y)/dt*.35;c.x+=(mouse.x-c.x)*.5;c.y+=(mouse.y-c.y)*.5;continue}
+  c.vy+=1900*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.a+=c.vx*dt/c.r;c.s*=.97;
+  const mx=c.x-mouse.x,my=c.y-mouse.y,md=Math.hypot(mx,my);if(!held&&md<c.r+26&&performance.now()-mouse.t<120&&Math.hypot(mouse.vx,mouse.vy)>260){const p=Math.min(1,(c.r+26-md)/20);c.vx+=(mx/md*240+mouse.vx*.55)*p;c.vy+=(Math.min(my/md*160,-80)+mouse.vy*.35-120)*p;c.s=Math.min(14,c.s+3*p)}
+  pegs.forEach(p=>bump(c,p,.45));
+  for(const q of boxes)if(c.x>q.l-c.r&&c.x<q.r+c.r&&c.y>q.t-c.r&&c.y<q.b+c.r){const s=[c.x-q.l+c.r,q.r+c.r-c.x,c.y-q.t+c.r,q.b+c.r-c.y],m=Math.min(...s),i=s.indexOf(m);if(i<2){c.x+=i?m:-m;c.vx*=-.4}else{c.y+=i===3?m:-m;c.vy*=-.35}}
+  if(c.x<c.r){c.x=c.r;c.vx=Math.abs(c.vx)*.5}if(c.x>W-c.r){c.x=W-c.r;c.vx=-Math.abs(c.vx)*.5}if(c.y<c.r){c.y=c.r;c.vy=Math.abs(c.vy)*.4}
+  if(c.y>floor-c.r){c.y=floor-c.r;if(c.vy>140)clink(c.vy*.5);c.vy=c.vy>90?-c.vy*.32:0;c.vx*=.965;if(Math.abs(c.vx)<60)c.a-=Math.sin(c.a)*dt*5}
+  c.vx=Math.max(-1500,Math.min(1500,c.vx));c.vy=Math.max(-1500,Math.min(1500,c.vy))}
+ for(let i=0;i<loose.length;i++)for(let j=i+1;j<loose.length;j++){const p=loose[i],q=loose[j],dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1,m=p.r+q.r-d;if(m>0){const nx=dx/d,ny=dy/d,v=(q.vx-p.vx)*nx+(q.vy-p.vy)*ny;if(p!==held){p.x-=nx*m/2;p.y-=ny*m/2}if(q!==held){q.x+=nx*m/2;q.y+=ny*m/2}if(v<0){const k=.65*v;p.vx+=k*nx;p.vy+=k*ny;q.vx-=k*nx;q.vy-=k*ny}}}
+ for(const c of live){c.time+=dt;c.s=8;if(c.team==null){c.y=c.y0+Math.sin(c.time*5)*4;continue}
+  const t=tubes[c.team],tx=(t.l+t.r)/2,half=Math.max(3,(t.r-t.l)/2-c.r-3),inside=c.y>floor-c.r*.4;c.fall=(c.fall||0)+dt;
+  c.vy+=1300*dt;c.vx+=(tx-c.x)*(4+c.fall*9)*dt;c.vx*=1-1.6*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.a+=c.vx*dt/c.r;
+  if(!inside){if(c.fall<2.6)pegs.forEach(p=>bump(c,p,.5));loose.forEach(o=>{if(o!==held&&Math.hypot(o.x-c.x,o.y-c.y)<o.r+c.r){o.vx+=(o.x-c.x)*9;o.vy-=130}});if(Math.abs(c.x-tx)>half&&c.y>floor-c.r){c.y=floor-c.r;c.vy=-Math.abs(c.vy)*.35;c.vx+=(tx-c.x)*3*dt;c.x+=(tx-c.x)*Math.min(1,4*dt)}}
+  else{c.x=Math.min(tx+half,Math.max(tx-half,c.x))}
+  if(c.y>t.b-c.r-pileH(c.team)||c.fall>6)land(c)}
+ live=live.filter(c=>!c.done)}
+const slab=()=>W<700?6:9,most=i=>Math.floor((tubes[i].b-tubes[i].t-40)/slab()),pileH=i=>Math.min(TEAMS[i].coins.length,most(i))*slab()+3;
+function land(c){c.done=true;clink(500);const t=TEAMS[c.team];t.coins.push(c.info);t.count.textContent=t.coins.length;c.ok?.()}
+function draw(){g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);
+ for(const p of pegs){g.fillStyle='#26124f38';g.beginPath();g.ellipse(p.x+4,p.y+5,p.r,p.r,0,0,7);g.fill();g.fillStyle='#8a5a04';g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill();g.fillStyle='#ffdf85';g.beginPath();g.arc(p.x-1.5,p.y-1.5,p.r*.55,0,7);g.fill()}
+ TEAMS.forEach((t,i)=>{const q=tubes[i],h=slab(),w=Math.min(q.r-q.l-14,96),x=(q.l+q.r)/2-w/2,n=Math.min(t.coins.length,most(i));for(let k=0;k<n;k++){const y=q.b-4-(k+1)*h,j=((k*37+i*11)%5)-2;g.fillStyle='#7b4f02';g.beginPath();g.roundRect(x+j,y,w,h,3);g.fill();const gr=g.createLinearGradient(x,0,x+w,0);gr.addColorStop(0,'#b97f10');gr.addColorStop(.3,'#ffe493');gr.addColorStop(.6,i===PERSON?'#e9e2f7':t.color);gr.addColorStop(1,'#9a6606');g.fillStyle=gr;g.beginPath();g.roundRect(x+j,y,w,h-1.6,3);g.fill()}});
+ const coin=(c,f)=>{const q=Math.abs(Math.cos(c.flip=(c.flip||0)+c.s*.03)),sx=c.s>.3?Math.max(.12,q):1;g.save();g.translate(c.x,c.y);g.fillStyle='#26124f30';g.beginPath();g.ellipse(4,5,c.r*sx,c.r,0,0,7);g.fill();if(sx<.95){g.fillStyle='#8a5a04';g.beginPath();g.ellipse(2.5,0,c.r*sx,c.r,0,0,7);g.fill()}g.scale(sx,1);g.rotate(c.a);g.drawImage(f,-c.r,-c.r,c.r*2,c.r*2);g.restore()};
+ loose.forEach(c=>c!==held&&coin(c,face('')));live.forEach(c=>coin(c,face(c.team==null?'':TEAMS[c.team].color)));if(held)coin(held,face(''))}
+function tick(t){raf=0;const dt=Math.min(.032,(t-last)/1000||.016);last=t;step(dt/2);step(dt/2);draw();
+ // Stop once no coin has moved for half a second, to save battery.
+ const moving=held||live.length||loose.some(c=>Math.hypot(c.x-(c.ox??-99),c.y-(c.oy??-99))>1.5);if(moving){quiet=0;loose.forEach(c=>{c.ox=c.x;c.oy=c.y})}else quiet+=dt;if(quiet<.6&&!document.hidden)raf=requestAnimationFrame(tick);else{loose.forEach(c=>c.s=c.vx=c.vy=0);draw()}}
+function wake(){if(calm.matches)return draw();quiet=0;if(!raf&&!document.hidden){last=performance.now();raf=requestAnimationFrame(tick)}}
+document.addEventListener('visibilitychange',()=>document.hidden||wake());
+// Drop one coin: it waits above the machine until the AI has answered, then falls to its team.
+function newCoin(){const q=boxes[0],r=W<700?15:26,c={x:q?Math.min((q.l+q.r)/2,W-60):W/2,y:0,vx:0,vy:0,r,a:0,s:0,time:0,team:null};c.y=c.y0=top0+(W<700?16:26);if(!calm.matches){live.push(c);wake()}return c}
+const drop=(c,team,info)=>new Promise(ok=>{c.info=info;if(calm.matches){c.team=team;land(c);draw();return ok()}c.vx=(Math.random()-.5)*200;c.team=team;c.ok=ok;wake()});
+const forget=c=>{live=live.filter(x=>x!==c);wake()};
+
+const at=e=>{const o=scene.getBoundingClientRect();return[e.clientX-o.left,e.clientY-o.top]},hit=(x,y,m=6)=>loose.find(c=>Math.hypot(c.x-x,c.y-y)<c.r+m);
+scene.addEventListener('pointermove',e=>{const[x,y]=at(e),n=performance.now(),dt=Math.max(8,n-mouse.t);if(e.pointerType==='mouse'||held){mouse.vx=Math.max(-900,Math.min(900,(x-mouse.x)/dt*1000));mouse.vy=Math.max(-900,Math.min(900,(y-mouse.y)/dt*1000));mouse.t=n}mouse.x=x;mouse.y=y;
+ if(e.pointerType==='mouse'){scene.style.cursor=held?'grabbing':hit(x,y)?'grab':'';note.tx=x/W;note.ty=y/H;noteWake()}
+ if(held||(e.pointerType==='mouse'&&loose.some(c=>Math.hypot(c.x-x,c.y-y)<c.r+30)))wake()});
+scene.addEventListener('pointerdown',e=>{if(calm.matches||e.target.closest('a,button,textarea,input,label'))return;const[x,y]=at(e);mouse.x=x;mouse.y=y;const c=hit(x,y,e.pointerType==='mouse'?8:14);if(c){held=c;scene.classList.add('drag');mouse.t=performance.now();try{scene.setPointerCapture(e.pointerId)}catch{}e.preventDefault();wake()}else if(e.pointerType!=='mouse'){loose.forEach(c=>{const d=Math.hypot(c.x-x,c.y-y);if(d<120){c.vx+=(c.x-x)*5;c.vy-=(130-d)*5;c.s=10}});wake()}});
+scene.addEventListener('touchstart',e=>{const[x,y]=at(e.touches[0]);if(!e.target.closest('a,button,textarea,input,label')&&hit(x,y,14))e.preventDefault()},{passive:false});
+const letGo=e=>{if(!held)return;const c=held;held=null;scene.style.cursor='';scene.classList.remove('drag');const w=document.elementsFromPoint(e.clientX,e.clientY).find(q=>q.dataset?.word);if(w){w.click();c.vx=(Math.random()-.5)*300;c.y=top0+40;c.vy=0;if(boxes[1]&&c.x>boxes[1].l)c.x=boxes[1].l-40}wake()};
+scene.addEventListener('pointerup',letGo);scene.addEventListener('pointercancel',letGo);
+
+/* ---- the engraved pattern: it moves with the mouse, like tilting a banknote ---- */
+const note={x:.6,y:.4,tx:.6,ty:.4,raf:0};
+function paintNote(){b.setTransform(D,0,0,D,0,0);b.clearRect(0,0,W,H);
+ const rose=(cx,cy,R,n,m,col,k)=>{b.strokeStyle=col;b.lineWidth=.8;for(let i=0;i<k;i++){const s=R*(.34+.66*i/k),p=note.x*5+i*.09,q=note.y*6-i*.13;b.beginPath();for(let j=0;j<=300;j++){const a=j*Math.PI/150,r=s*(1+.13*Math.cos(n*a+p)+.1*Math.cos(m*a-q));b[j?'lineTo':'moveTo'](cx+Math.cos(a)*r,cy+Math.sin(a)*r)}b.stroke()}};
+ const wide=W>900;rose(W*(wide?.71:.86),H*(wide?.34:.3),wide?330:190,12,7,'#7b5cc8a0',wide?17:11);rose(W*(wide?.71:.86),H*(wide?.34:.3),wide?130:80,9,16,'#c0348299',9);rose(W*.02,H*(wide?.72:.8),wide?230:120,8,14,'#2d9a8c80',11);
+ b.strokeStyle='#7b5cc870';for(let i=0;i<12;i++){b.beginPath();for(let x=0;x<=W;x+=8)b[x?'lineTo':'moveTo'](x,floor-70+Math.sin(x*.012+note.x*6+i*.24)*(26+i*1.5)+Math.sin(x*.031-note.y*5)*9);b.stroke()}}
+function noteWake(){if(calm.matches||note.raf)return;note.raf=requestAnimationFrame(function f(){note.x+=(note.tx-note.x)*.12;note.y+=(note.ty-note.y)*.12;paintNote();note.raf=Math.abs(note.tx-note.x)+Math.abs(note.ty-note.y)>.002&&!document.hidden?requestAnimationFrame(f):0})}
+
+/* ---- sound, off until asked for ---- */
+let audio=null,lastClink=0;$('snd').onclick=()=>{const on=!audio;if(on){try{audio=new AudioContext()}catch{return}}else{audio.close();audio=null}$('snd').textContent='Coin sounds: '+(on?'on':'off');$('snd').setAttribute('aria-pressed',on);clink(600)};
+function clink(v){const n=performance.now();if(!audio||n-lastClink<45)return;lastClink=n;const t=audio.currentTime;for(const f of[2600,3900,5400]){const o=audio.createOscillator(),a=audio.createGain();o.frequency.value=f*(.96+Math.random()*.08);a.gain.setValueAtTime(Math.min(.05,v/16000),t);a.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(a).connect(audio.destination);o.start(t);o.stop(t+.17)}}
+
+/* ---- the receipt ---- */
+function print(...x){const p=$('paper');p.replaceChildren(...x);p.classList.remove('print');void p.offsetWidth;p.classList.add('print')}
+const place=t=>t[0].confidence<limit?PERSON:teamOf(t[0].topic);
+let first=null;
+function receipt(text,d,right){const t=d.topics,p=place(t),known=right?el('p',right===t[0].topic?'Correct: the test data says the same.':'Wrong: the test data says "'+say(right)+'".'):'';if(known)known.style.cssText='font-weight:800;color:'+(right===t[0].topic?'#0b6b4a':'var(--pink)');
+ const more=el('div');more.style.marginTop='10px';t.slice(1).forEach(x=>{const r=el('div',null,'guess');r.append(el('span',say(x.topic)),el('b',pct(x.confidence)));more.append(r)});
+ const h=el('p','What if you cover a word?');h.style.cssText='font-weight:800;margin-top:14px';const words=el('div');words.id='words';const all=text.split(/\s+/);
+ all.slice(0,24).forEach((w,i)=>{const q=el('button',w);q.type='button';q.dataset.word=i;q.setAttribute('aria-pressed','false');q.setAttribute('aria-label','Cover the word '+w);q.onclick=()=>cover(q,all);words.append(q)});
+ const out=el('p','Click one, or drop a coin on it.');out.id='without';first=t[0];
+ print(el('p',p===PERSON?'Not sure enough. Best guess:':'Send to: '+TEAMS[p].name),el('p',say(t[0].topic),'big'),el('p',pct(t[0].confidence)+' sure, in '+(d.ms<100?'under 0.1':(d.ms/1000).toFixed(1))+' seconds.'+(p===PERSON?' A person should check it.':'')),known,offs.includes(text)?el('p',p===PERSON?'It has no topic for this, but it noticed that it was guessing.':'It has no topic for this, so it guessed, and it does not know that. This is its biggest weakness.'):'',more,...(all.length>1?[h,words,out]:[]))}
+let covering=0;async function cover(q,all){const on=q.getAttribute('aria-pressed')!=='true',o=$('without');for(const x of $('words').children)x.setAttribute('aria-pressed',x===q&&on);const n=++covering;if(!on){o.textContent='Click one, or drop a coin on it.';return}
+ clink(500);const rest=all.filter((_,i)=>i!=q.dataset.word).join(' ');o.textContent='Reading it again without "'+q.textContent+'"…';
+ try{const t=(await sort(rest)).topics[0];if(n!==covering||!o.isConnected)return;o.textContent=t.topic===first.topic?'Without "'+q.textContent+'" it still says the same, '+pct(t.confidence)+' sure (it was '+pct(first.confidence)+').':'That word mattered. Without "'+q.textContent+'" it says "'+say(t.topic)+'", '+pct(t.confidence)+' sure.'}catch(e){if(n===covering)o.textContent=e.message}}
+
+/* ---- dropping messages in ---- */
+let right=null,left=[];const pile=()=>$('f').many.value==='1',MAX=12;
+$('t').oninput=()=>right=null;
+for(const r of $('f').many)r.onchange=()=>{const p=pile();right=null;$('t').className=p?'pile':'';$('t').maxLength=p?3700:300;$('tl').textContent=p?'Customers write, one message on each line (up to 12):':'A customer writes:';$('go').textContent=p?'Drop them all in':'Drop it in';$('real').textContent=p?'Use 12 real messages':"Use a real customer's message";$('off').hidden=p;$('t').value=p?'':"My new card still hasn't come in the post";setTimeout(measure)};
+const nextReal=()=>{if(!left.length)left=mix(real);return left.pop()};let truth=new Map();
+$('real').onclick=()=>{if(!real.length)return $('tip').textContent='The real messages are still loading. Try again in a moment.';if(pile()){const m=Array.from({length:MAX},nextReal);m.forEach(x=>truth.set(x.text,x.topic));$('t').value=m.map(x=>x.text).join('\n')}else{const m=nextReal();truth.set(m.text,m.topic);$('t').value=m.text}};
+let offs=['What is the weather like today?','Can you write me a poem about the sea?','Who won the football match last night?'],oi=0;$('off').onclick=()=>{$('t').value=offs[oi++%3]};
+const show=()=>{if(innerWidth<=900)$('slip').scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'})};
+$('f').onsubmit=async e=>{e.preventDefault();const lines=(pile()?$('t').value.split('\n'):[$('t').value.replace(/\s+/g,' ')]).map(x=>x.trim().slice(0,300)).filter(x=>x.length>1).slice(0,MAX);if(!lines.length)return;
+ $('go').disabled=true;show();
+ if(!pile()){const c=newCoin();const slow=setTimeout(()=>print(el('p','Reading…','big'),el('p','The free server is small, so this can take a few seconds.')),500);
+  try{const d=await sort(lines[0]);clearTimeout(slow);receipt(lines[0],d,truth.get(lines[0]));await drop(c,place(d.topics),{text:lines[0],topic:d.topics[0].topic})}catch(x){clearTimeout(slow);forget(c);print(el('p','No receipt','big'),el('p',x.message))}}
+ else{const rows=[],list=el('ul');list.id='list';const head=el('p','Sorting…','big'),sum=el('p','0 of '+lines.length+' read');print(head,sum,list);const t0=performance.now(),falls=[];
+  try{for(const m of lines){const c=newCoin();let d;try{d=await sort(m)}catch(x){forget(c);throw x}const t=d.topics[0],p=place(d.topics),k=truth.get(m);rows.push({m,t,p,k});falls.push(drop(c,p,{text:m,topic:t.topic}));const li=el('li',m);li.prepend(el('b',say(t.topic)+' ('+pct(t.confidence)+')'+(k?k===t.topic?', correct':', wrong':'')));list.prepend(li);sum.textContent=rows.length+' of '+lines.length+' read'}}
+  catch(x){sum.textContent=x.message}
+  await Promise.all(falls);if(rows.length){const k=rows.filter(r=>r.k),q=rows.filter(r=>r.p===PERSON).length;head.textContent=rows.length+' sorted';const s=el('p',((performance.now()-t0)/1000).toFixed(0)+' seconds in all. '+(q?q+' sent to a person. ':'')+(k.length?k.filter(r=>r.k===r.t.topic).length+' of '+k.length+' match the test data.':''));
+   const csv=el('button','Download as a spreadsheet','plain');csv.type='button';csv.onclick=()=>{const cell=v=>{v=String(v);if(/^[=+\-@\t]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},a=el('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[['Message','Topic','Sure','Team'],...rows.map(r=>[r.m,say(r.t.topic),r.t.confidence,TEAMS[r.p].name])].map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv'}));a.download='sorted-messages.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)};sum.after(s,csv)}}
+ $('go').disabled=false};
+
+/* ---- the game ---- */
+const G={round:0,you:0,it:0,purse:100,cards:[]},ROUNDS=8;
+function purse(){$('purseN').textContent=G.purse;const n=Math.min(20,Math.ceil(G.purse/10)),s=$('stack');while(s.children.length>n)s.lastChild.remove();while(s.children.length<n)s.append(el('i'));$('bet').max=Math.max(5,Math.min(50,G.purse));$('betN').textContent=$('bet').value;$('score').textContent=G.round?'You '+G.you+', machine '+G.it:''}
+$('bet').oninput=()=>$('betN').textContent=$('bet').value;
+function deal(){const m=G.cards[G.round++];$('next').hidden=true;$('msg').textContent='“'+m.text+'”';$('verdict').textContent='Message '+G.round+' of '+ROUNDS+'. Which topic fits?';const team=TEAMS[teamOf(m.topic)],o=mix([m.topic,...mix(team.topics.filter(x=>x!==m.topic)).slice(0,3)]);
+ $('opts').replaceChildren(...o.map((x,i)=>{const q=el('button',say(x));q.type='button';q.style.setProperty('--c',TEAMS[(i*3+G.round)%8].color);q.dataset.t=x;q.onclick=()=>reveal(x,m);return q}));purse()}
+async function reveal(mine,m){const bet=Math.min(+$('bet').value,G.purse);for(const q of $('opts').children)q.disabled=true;$('verdict').textContent='The machine is reading it too…';const t=await sort(m.text).then(d=>d.topics[0],x=>x),fail=t instanceof Error,win=mine===m.topic,itWin=!fail&&t.topic===m.topic;
+ for(const q of $('opts').children){if(q.dataset.t===m.topic)q.classList.add('right');const who=[q.dataset.t===mine&&'You',!fail&&q.dataset.t===t.topic&&'Machine'].filter(Boolean).join(' and ');if(who)q.append(el('small',who))}
+ G.you+=win;G.it+=itWin;G.purse+=win?bet:-bet;clink(600);purse();
+ $('verdict').textContent=(win?'Right! You win '+bet+' coins. ':'Not this time. You lose '+bet+' coins. ')+(fail?t.message:itWin?'The machine got it too, '+pct(t.confidence)+' sure.':'The machine said "'+say(t.topic)+'" and was wrong, '+pct(t.confidence)+' sure.');
+ const over=G.round===ROUNDS||G.purse<=0;$('next').hidden=false;$('next').textContent=over?'See who won':'Next message';if(over)$('next').onclick=end;$('next').focus({preventScroll:true})}
+function end(){$('opts').replaceChildren();$('msg').textContent=G.you>G.it?'You beat the machine!':G.you===G.it?'A draw!':'The machine wins this time.';$('verdict').textContent='You got '+G.you+' right, the machine '+G.it+', out of '+G.round+'. You leave with '+G.purse+' coins. It read each message in a moment and never gets tired. The right answers are the labels people gave these messages, and a few are open to argument.';$('next').textContent='Play again';$('next').onclick=start}
+function start(){Object.assign(G,{round:0,you:0,it:0,purse:100,cards:mix(real).slice(0,ROUNDS)});$('next').onclick=deal;deal()}
+purse();
+
+/* ---- how sure ---- */
+const hundred=$('hundred');for(let i=0;i<100;i++)hundred.append(el('i'));
+function sureShow(){const v=+$('lim').value;limit=v/100;$('limN').textContent=v;const r=curve.find(c=>c.at===v);if(!r){$('sureText').textContent='Loading the test results…';return}
+ const auto=Math.round(r.sorted*100),good=Math.round(r.sorted*r.right*100);[...hundred.children].forEach((e,i)=>{const k=i<good?'':i<auto?'bad':'hand';if(e.className!==k){e.className=k;e.style.transform=calm.matches?'':'rotateY('+(e.f=(e.f||0)+360)+'deg)'}});
+ $('sureText').textContent='The machine sorts '+(r.sorted*100).toFixed(0)+' of 100 messages by itself and gets '+(r.right*100).toFixed(1)+'% of those right. '+(auto<100?'A person reads the other '+(100-auto)+'.':'Nobody checks anything.')}
+$('lim').value=50;$('lim').oninput=sureShow;sureShow();
+fetch('/api/extras').then(r=>r.json()).then(d=>{real=d.messages;curve=d.how_sure;$('lim').value=d.limit;sureShow();start()}).catch(()=>$('sureText').textContent=$('verdict').textContent='This part could not be loaded. Please refresh the page.');
+
+new ResizeObserver(()=>{const r=scene.getBoundingClientRect();if(Math.abs(r.width-W)>1||Math.abs(r.height-H)>1)measure()}).observe(scene);measure();document.fonts?.ready.then(()=>{for(const k in sprite)delete sprite[k];measure()});
+}</script></body></html>

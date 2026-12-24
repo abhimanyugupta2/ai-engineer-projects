@@ -48,7 +48,7 @@ class Classifier:
 
 def create_app(classify=None, per_minute: int | None = None) -> FastAPI:
     classify = classify or Classifier()
-    limit = per_minute or int(os.getenv("RATE_LIMIT", "30"))
+    limit = per_minute or int(os.getenv("RATE_LIMIT", "45"))
     proxies = int(os.getenv("TRUST_PROXY") or 0)       # how many proxies in front of us add to x-forwarded-for
     seen: dict[str, deque] = defaultdict(deque)
     app = FastAPI(title="Bank message topics")
@@ -69,6 +69,11 @@ def create_app(classify=None, per_minute: int | None = None) -> FastAPI:
         ms = round((time.perf_counter() - start) * 1000)
         log.info(json.dumps({"event": "classify", "topic": topics[0]["topic"], "confidence": topics[0]["confidence"], "ms": ms}))
         return {"topics": topics, "ms": ms}
+
+    @app.get("/api/extras")
+    def extras():
+        """Real test messages and measured results for the page, made by train/extras.py."""
+        return FileResponse(Path(__file__).parent / "extras.json")
 
     @app.get("/health")
     def health():

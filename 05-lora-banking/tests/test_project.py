@@ -1,5 +1,6 @@
 """Fast tests, plus one of the real model. That one first makes the model/ folder if it is missing (1-2 minutes)."""
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -9,6 +10,7 @@ from fastapi.testclient import TestClient
 
 from app.main import Classifier, create_app
 from train.data import split
+from train.extras import curve
 
 ROOT = Path(__file__).parent.parent
 
@@ -32,6 +34,24 @@ def test_app():
     assert c.post("/api/classify", json={"text": "where is my card"}).json()["topics"][0]["topic"] == "card_arrival"
     c.post("/api/classify", json={"text": "hello"})
     assert c.post("/api/classify", json={"text": "hello"}).status_code == 429
+
+
+def test_page_uses_the_measured_numbers_and_every_topic():
+    c = TestClient(create_app(lambda text: []))
+    facts, page = c.get("/api/extras").json(), c.get("/").text
+    topics = json.loads((ROOT / "adapter" / "topics.json").read_text())
+    assert sorted(m["topic"] for m in facts["messages"]) == sorted(topics) and all(len(m["text"]) <= 300 for m in facts["messages"])
+    in_teams = " ".join(re.findall(r"'#\w{6}','([^']+)'\]", page)).split()
+    assert sorted(in_teams) == sorted(topics), "each topic belongs to exactly one team"
+    results = json.loads((ROOT / "results.json").read_text())
+    at_limit = next(s for s in facts["how_sure"] if s["at"] == facts["limit"])
+    assert results["Unsure messages go to a person"] == {"limit": facts["limit"], **at_limit}
+
+
+def test_limit_curve():
+    steps = curve([(True, 0.99), (True, 0.72), (False, 0.71), (False, 0.2)])
+    assert steps[0] == {"at": 0, "sorted": 1.0, "right": 0.5}
+    assert steps[14] == {"at": 70, "sorted": 0.75, "right": 0.6667} and steps[-1] == {"at": 95, "sorted": 0.25, "right": 1.0}
 
 
 @pytest.mark.parametrize("proxies, way", [("1", "9.9.9.{n}, {visitor}"), ("3", "9.9.9.{n}, {visitor}, 6.6.6.6, 10.0.0.{n}")])
