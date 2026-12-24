@@ -31,6 +31,8 @@ class LLM:
         body = {"model": self.model, "temperature": 0, "max_tokens": 600, "messages": [
             {"role": "system", "content": RULES},
             {"role": "user", "content": f"Passages:\n{context}\n\nQuestion: {question}"}]}
+        if effort := os.getenv("LLM_REASONING_EFFORT"):     # its thinking counts as output, so leave room for both
+            body |= {"reasoning_effort": effort, "max_tokens": 2000}
         try:
             reply = self.client.post(self.url, json=body, headers=self.headers)
             reply.raise_for_status()

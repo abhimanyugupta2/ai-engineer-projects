@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 from langchain_core.messages import AIMessage
 
 from app.agent import MAX_ROUNDS, makes_promise
-from app.main import create_app
+from app.main import create_app, model_from_env
 from app.store import check_slot
 
 
@@ -172,3 +172,11 @@ def test_page_knows_a_reply_is_still_coming_after_approval():
     assert during["working"] and not during["waiting_for_staff"]
     after = c.get(f"/api/chats/{s}").json()
     assert not after["working"] and after["messages"][-1]["text"] == "Your call is booked."
+
+
+def test_thinking_models_get_room_to_think(monkeypatch):
+    for name, value in {"LLM_BASE_URL": "http://x/v1", "LLM_MODEL": "m", "LLM_REASONING_EFFORT": ""}.items():
+        monkeypatch.setenv(name, value)
+    assert model_from_env().reasoning_effort is None and model_from_env().max_tokens == 400
+    monkeypatch.setenv("LLM_REASONING_EFFORT", "low")
+    assert model_from_env().reasoning_effort == "low" and model_from_env().max_tokens == 1500

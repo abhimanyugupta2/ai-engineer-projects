@@ -38,7 +38,7 @@ footer{background:var(--ink);color:#fff;padding-block:36px;font-size:15px}footer
 <h1 style="padding-top:20px">Calls waiting for your yes</h1><p class="lead">The assistant can only ask. Nothing is booked until you approve it here.</p><form id="form"><input id="key" type="password" aria-label="Staff key" placeholder="Staff key" autocomplete="off" required><button>Open requests</button></form>
 </div></header>
 <main><section class="wrap" style="padding-block:32px"><p id="note" role="status">Enter the staff key to see requests.</p><div id="list"></div></section></main>
-<footer><div class="wrap"><p>Not a real lender: every customer and loan here is invented. Don't enter personal details. The assistant is an AI and can be wrong.</p><p>One of <a href="https://github.com/abhimanyugupta2/ai-engineer-projects">six AI engineering projects</a>.</p></div></footer>
+<footer><div class="wrap"><p>Not a real lender: every customer and loan here is invented. Messages go to an outside AI service, so don't enter personal details. The assistant can be wrong.</p><p>One of <a href="https://github.com/abhimanyugupta2/ai-engineer-projects">six AI engineering projects</a>.</p></div></footer>
 <script>
 const $=id=>document.getElementById(id);let key='',busy=false;
 async function api(path,body){const r=await fetch(path,{method:body?'POST':'GET',headers:{'X-Staff-Key':key,'Content-Type':'application/json'},body:body&&JSON.stringify(body)}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.detail||'Something went wrong.');return d}

@@ -167,3 +167,18 @@ def test_neighbours_stay_inside_the_section():
     parts = split_page("x.md", page)
     found = SearchEngine(parts, fake_embed, fake_rerank).with_neighbours(parts[2])
     assert "a1" in found.text and "a2" in found.text and "a0" not in found.text and "b" not in found.text
+
+
+def test_thinking_models_get_room_to_think(monkeypatch):
+    sent = []
+
+    def server(request):
+        sent.append(json.loads(request.content))
+        return httpx.Response(200, json={"choices": [{"message": {"content": "ok"}}]})
+
+    llm = LLM("http://x/v1", "m", client=httpx.Client(transport=httpx.MockTransport(server)))
+    llm.write("q", [])
+    monkeypatch.setenv("LLM_REASONING_EFFORT", "low")
+    llm.write("q", [])
+    assert "reasoning_effort" not in sent[0] and sent[0]["max_tokens"] == 600
+    assert sent[1]["reasoning_effort"] == "low" and sent[1]["max_tokens"] == 2000

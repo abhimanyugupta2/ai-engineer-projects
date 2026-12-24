@@ -48,8 +48,10 @@ class LLM:
         if problem:
             messages += [{"role": "assistant", "content": problem[0]},
                          {"role": "user", "content": f"That failed: {problem[1]} Reply with only the corrected SQL."}]
-        r = self.client.post(f"{self.base}/chat/completions", headers=self.headers,
-                             json={"model": self.model, "messages": messages, "temperature": 0, "max_tokens": 400})
+        body = {"model": self.model, "messages": messages, "temperature": 0, "max_tokens": 400}
+        if effort := os.getenv("LLM_REASONING_EFFORT"):     # its thinking counts as output, so leave room for both
+            body |= {"reasoning_effort": effort, "max_tokens": 2000}
+        r = self.client.post(f"{self.base}/chat/completions", headers=self.headers, json=body)
         r.raise_for_status()
         text = r.json()["choices"][0]["message"]["content"] or ""
         fenced = re.search(r"```(?:sql)?\s*(.*?)```", text, re.S | re.I)

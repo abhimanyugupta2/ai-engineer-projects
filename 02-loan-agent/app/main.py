@@ -40,9 +40,10 @@ class Decision(BaseModel):
 
 def model_from_env():
     from langchain_openai import ChatOpenAI
+    effort = os.getenv("LLM_REASONING_EFFORT") or None      # its thinking counts as output, so leave room for both
     return ChatOpenAI(base_url=os.environ["LLM_BASE_URL"], model=os.environ["LLM_MODEL"],
-                      api_key=os.getenv("LLM_API_KEY") or "none", temperature=0, max_tokens=400,
-                      timeout=120, max_retries=1)
+                      api_key=os.getenv("LLM_API_KEY") or "none", temperature=0, max_tokens=1500 if effort else 400,
+                      reasoning_effort=effort, timeout=120, max_retries=1)
 
 
 def create_app(model=None, data: str | None = None, staff_key: str | None = None, per_minute: int | None = None) -> FastAPI:
