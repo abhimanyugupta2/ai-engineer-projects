@@ -40,10 +40,19 @@ class Decision(BaseModel):
 
 def model_from_env():
     from langchain_openai import ChatOpenAI
-    effort = os.getenv("LLM_REASONING_EFFORT") or None      # its thinking counts as output, so leave room for both
-    return ChatOpenAI(base_url=os.environ["LLM_BASE_URL"], model=os.environ["LLM_MODEL"],
-                      api_key=os.getenv("LLM_API_KEY") or "none", temperature=0, max_tokens=1500 if effort else 400,
-                      reasoning_effort=effort, timeout=120, max_retries=1)
+    from openai import RateLimitError
+
+    def connect(name: str, effort: str | None, retries: int = 1):
+        return ChatOpenAI(base_url=os.environ["LLM_BASE_URL"], model=name, api_key=os.getenv("LLM_API_KEY") or "none", temperature=0,
+                          max_tokens=1500 if effort else 400,       # its thinking counts as output, so leave room for both
+                          reasoning_effort=effort or None, timeout=120, max_retries=retries)
+
+    effort, backup = os.getenv("LLM_REASONING_EFFORT"), os.getenv("LLM_BACKUP_MODEL")
+    if not backup:
+        return connect(os.environ["LLM_MODEL"], effort)
+    # Free limits are per model, so when one is used up, another can take over.
+    return connect(os.environ["LLM_MODEL"], effort, 0).with_fallbacks(
+        [connect(backup, os.getenv("LLM_BACKUP_EFFORT"))], exceptions_to_handle=(RateLimitError,))
 
 
 def create_app(model=None, data: str | None = None, staff_key: str | None = None, per_minute: int | None = None) -> FastAPI:

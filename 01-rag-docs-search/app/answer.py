@@ -42,13 +42,18 @@ class LLM:
         """The question in policy words, so "we just had a baby" also finds "parental leave"."""
         return " ".join(plain(self.chat(REWORD, question)).split())[:150].strip(' ".')
 
+    def post(self, body: dict, effort: str | None) -> httpx.Response:
+        if effort:                                          # its thinking counts as output, so leave room for both
+            body = body | {"reasoning_effort": effort, "max_tokens": 2000}
+        return self.client.post(self.url, json=body, headers=self.headers)
+
     def chat(self, rules: str, text: str) -> str:
         body = {"model": self.model, "temperature": 0, "max_tokens": 600, "messages": [
             {"role": "system", "content": rules}, {"role": "user", "content": text}]}
-        if effort := os.getenv("LLM_REASONING_EFFORT"):     # its thinking counts as output, so leave room for both
-            body |= {"reasoning_effort": effort, "max_tokens": 2000}
         try:
-            reply = self.client.post(self.url, json=body, headers=self.headers)
+            reply = self.post(body, os.getenv("LLM_REASONING_EFFORT"))
+            if reply.status_code == 429 and (backup := os.getenv("LLM_BACKUP_MODEL")):      # free limits are per model
+                reply = self.post(body | {"model": backup}, os.getenv("LLM_BACKUP_EFFORT"))
             reply.raise_for_status()
             return (reply.json()["choices"][0]["message"]["content"] or "").strip()
         except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError) as error:

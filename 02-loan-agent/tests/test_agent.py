@@ -1,5 +1,8 @@
 """Tests with a scripted stand-in for the LLM, so they are fast, free and repeatable."""
+import json
+import threading
 from datetime import date, time, timedelta
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from uuid import uuid4
 
 import httpx
@@ -207,3 +210,33 @@ def test_staff_see_who_asked_for_a_person():
     say(c, s)
     assert c.get("/api/staff/done").status_code == 401
     assert c.get("/api/staff/done", headers=STAFF).json() == {"callbacks": [], "handovers": [{"customer": "C01", "reason": "wants a human"}]}
+
+
+def test_backup_model_takes_over_at_the_limit(monkeypatch):
+    """A tiny pretend AI service: the first model has reached its limit, the second one answers."""
+    asked = []
+
+    class Service(BaseHTTPRequestHandler):
+        def do_POST(self):
+            body = json.loads(self.rfile.read(int(self.headers["content-length"])))
+            asked.append((body["model"], bool(body.get("tools"))))
+            reply = json.dumps({"id": "1", "object": "chat.completion", "created": 1, "model": "m", "choices": [
+                {"index": 0, "finish_reason": "stop", "message": {"role": "assistant", "content": "Hello from the second"}}]}).encode()
+            self.send_response(429 if body["model"] == "first" else 200)
+            self.send_header("content-type", "application/json")
+            self.send_header("content-length", str(len(reply)))
+            self.end_headers()
+            self.wfile.write(reply)
+
+        def log_message(self, *_):
+            pass
+
+    server = HTTPServer(("127.0.0.1", 0), Service)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    for name, value in {"LLM_BASE_URL": f"http://127.0.0.1:{server.server_port}/v1", "LLM_MODEL": "first", "LLM_BACKUP_MODEL": "second"}.items():
+        monkeypatch.setenv(name, value)
+    monkeypatch.setenv("NO_PROXY", "127.0.0.1")
+    c = TestClient(create_app(model_from_env(), ":memory:", "k"))
+    session = c.post("/api/chats", json={"customer": "C01"}).json()["session"]
+    assert say(c, session).json()["messages"][-1]["text"] == "Hello from the second" and asked == [("first", True), ("second", True)]
+    server.shutdown()

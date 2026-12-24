@@ -224,3 +224,17 @@ def test_each_visitor_has_their_own_limit_behind_proxies(engine, monkeypatch):
     assert ask("1.1.1.1, 10.0.0.1, 10.0.0.2") == 200
     assert ask("2.2.2.2, 10.0.0.1, 10.0.0.2") == 200
     assert ask("9.9.9.9, 1.1.1.1, 10.0.0.3, 10.0.0.2") == 429       # a made-up address in front changes nothing
+
+
+def test_backup_model_takes_over_at_the_limit(monkeypatch):
+    monkeypatch.setenv("LLM_BACKUP_MODEL", "second")
+    monkeypatch.setenv("LLM_REASONING_EFFORT", "low")
+    asked = []
+
+    def respond(request):
+        body = json.loads(request.content)
+        asked.append((body["model"], body.get("reasoning_effort")))
+        return httpx.Response(429 if body["model"] == "first" else 200, json={"choices": [{"message": {"content": "hello"}}]})
+
+    llm = LLM("http://llm/v1", "first", "", httpx.Client(transport=httpx.MockTransport(respond)))
+    assert llm.reword("hi") == "hello" and asked == [("first", "low"), ("second", None)]
