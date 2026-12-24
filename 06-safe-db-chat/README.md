@@ -18,8 +18,22 @@ flowchart LR
 1. **The checker** (`app/guard.py`) reads the SQL's structure with sqlglot and allows a short list: one `SELECT`,
    three tables, about 40 functions, 200 rows. Everything else is refused. It then runs SQL rebuilt from that
    structure, never the original text, so tricks with comments have nothing to hide in.
-2. **The database account** (`app/setup.sql`) can only read three views. Phone numbers and staff notes are not in them.
+2. **The database account** (`app/account.sql`) can only read three views. Phone numbers and staff notes are not in them.
    Queries stop after 3 seconds. The app refuses to start with an admin account.
+
+## How it starts
+
+A new, empty database needs data and a read-only account, and only the owner's account can make them. But a website should
+never hold the owner's account. So `python -m app.start` does the work in this order:
+
+1. Wait for the database (up to 2 minutes).
+2. As the owner, make the data and the account, all or nothing. If they are already there, nothing is made again. If part is
+   missing, it is repaired. It never deletes schemas that it didn't make.
+3. Sign in as the read-only account and really try to change data and read phone numbers and staff notes. If anything
+   works, the app doesn't start.
+4. Forget the owner's address, then turn into the web server. The web server only gets the read-only address.
+
+If the owner may not create accounts, the app stops with a clear message. It never uses the owner's account instead.
 
 ## Results
 
@@ -38,11 +52,26 @@ I wrote these attacks myself, so this shows the known tricks fail. It is not pro
 counting only approved loans when nobody asked for that, and using the wrong table. A bigger model should do better, but I haven't measured one. Repeat it with
 `python -m eval.run`.
 
+## Put it online
+
+The database needs Postgres 15 or newer. I tested 16, 18 and 19. Set these on the web server:
+
+| Setting | Value |
+|---|---|
+| `ADMIN_DATABASE_URL` | The owner's address, from the database page. Use the internal one if the host has it |
+| `READER_PASSWORD` | A new long random password. Not the owner's |
+| `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY` | From any service with an OpenAI-compatible address |
+| `TRUST_PROXY` | How many proxies the host has in front of the app, so the limit of 20 tries a minute counts each visitor |
+
+If you would rather keep the owner's address off the server, run `python -m app.setup` from your PC, and give the server only
+`DATABASE_URL` with the read-only account. All settings are in `.env.example`.
+
 ## Run it on your PC
 
 With Docker and Ollama: `docker compose up --build`, then open http://localhost:7860.
 
-Tests need a Postgres 16 and **recreate the schemas `chat` and `private`** in the database you point them at:
+Tests need a Postgres superuser. They **recreate the schemas `chat` and `private`** in the database you point them at, and make
+and delete a database called `start_test`:
 
 ```bash
 pip install -r requirements-dev.txt
@@ -54,5 +83,9 @@ TEST_ADMIN_URL=postgresql://postgres:PASSWORD@localhost:5432/an_empty_test_datab
 - The AI can write a safe query that answers the wrong question. The app shows the SQL so you can check it.
 - Anyone can see all data in the three views. Per-person access needs sign-in and row-level security.
 - Rate limits are kept in one server process.
+- The host still stores the owner's address in its settings. The web server doesn't have it, but anyone who can open the host's
+  settings page does.
+- If both the checker and the read-only mode were broken, the account could still fill the disk with new "large objects".
+  Postgres allows that for every account, and only a superuser can switch it off. It could not change the loan data.
 
 Built with the help of Claude Code.

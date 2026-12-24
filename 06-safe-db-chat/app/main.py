@@ -15,6 +15,7 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from .guard import TABLES, Blocked, check
+from .reader import check_reader
 
 STATIC = Path(__file__).parent / "static"
 PROMPT = f"""You turn a question into one PostgreSQL SELECT query. Reply with only the SQL, no explanation.
@@ -40,7 +41,7 @@ class Sql(BaseModel):
 
 class LLM:
     def __init__(self, base: str, model: str, key: str = "", client: httpx.Client | None = None):
-        self.base, self.model, self.client = base.rstrip("/"), model, client or httpx.Client(timeout=120)
+        self.base, self.model, self.client = base.rstrip("/"), model, client or httpx.Client(timeout=httpx.Timeout(120, connect=10))
         self.headers = {"Authorization": f"Bearer {key}"} if key else {}
 
     def write_sql(self, question: str, problem: tuple[str, str] | None = None) -> str:
@@ -93,18 +94,13 @@ def create_app(database: str | None = None, llm: LLM | None = None, per_minute: 
     seen: dict[str, deque] = defaultdict(deque)
     app = FastAPI(title="Safe database chat")
 
-    with psycopg.connect(database, connect_timeout=10) as db:       # refuse to start with a powerful account
-        power = db.execute("SELECT rolsuper OR rolcreaterole OR rolcreatedb FROM pg_roles WHERE rolname = current_user").fetchone()[0]
-        writable = db.execute("""SELECT count(*) FROM information_schema.role_table_grants
-            WHERE grantee IN (current_user, 'PUBLIC') AND privilege_type <> 'SELECT'
-            AND table_schema NOT IN ('pg_catalog', 'information_schema')""").fetchone()[0]
-        if power or writable:
-            raise RuntimeError("DATABASE_URL must use the read-only chat_reader account, not an owner or admin account")
+    check_reader(database)      # refuse to start with a powerful account
+    hops = int(os.getenv("TRUST_PROXY") or 0)       # how many proxies in front of us add to x-forwarded-for
 
     def limited(request: Request):
         who = request.client.host if request.client else "unknown"
-        if os.getenv("TRUST_PROXY") == "1" and request.headers.get("x-forwarded-for"):
-            who = request.headers["x-forwarded-for"].split(",")[-1].strip()
+        if hops and request.headers.get("x-forwarded-for"):     # count from the end: visitors can fake the start
+            who = request.headers["x-forwarded-for"].split(",")[-hops:][0].strip()
         now, times = time.monotonic(), seen[who]
         while times and times[0] < now - 60:
             times.popleft()
@@ -115,13 +111,16 @@ def create_app(database: str | None = None, llm: LLM | None = None, per_minute: 
     @app.post("/api/ask", dependencies=[Depends(limited)])
     async def ask(body: Question):
         if not llm:
-            raise HTTPException(503, "No AI model is connected, so only the SQL box works.")
+            raise HTTPException(503, "No AI is connected, so questions can't be answered right now. The \"Attack it\" tab still works.")
         start = time.perf_counter()
         try:
             result = await run_in_threadpool(answer, body.question, llm, database)
-        except (httpx.HTTPError, KeyError, ValueError) as error:
-            log.error(json.dumps({"event": "llm_error", "error": type(error).__name__}))
-            raise HTTPException(503, "The AI model is not available right now.") from error
+        except (httpx.HTTPError, LookupError, TypeError, ValueError) as error:
+            status = error.response.status_code if isinstance(error, httpx.HTTPStatusError) else None
+            log.error(json.dumps({"event": "llm_error", "error": type(error).__name__, "status": status}))
+            if status == 429:
+                raise HTTPException(503, "The free AI limit was reached. Please try again in a minute.") from error
+            raise HTTPException(503, "The AI is not answering right now. Please try again later. The \"Attack it\" tab still works.") from error
         except psycopg.Error as error:
             log.error(json.dumps({"event": "database_error", "error": type(error).__name__}))
             raise HTTPException(503, "The database is not available right now.") from error

@@ -1,9 +1,11 @@
--- Made-up data and the locked-down account. Run it with: python -m app.setup
--- Lock 2: "chat_reader" can only read three views. It has no rights at all on the real tables.
+-- Made-up data. app/setup.py runs this, then account.sql.
 DROP SCHEMA IF EXISTS chat CASCADE;
 DROP SCHEMA IF EXISTS private CASCADE;
 CREATE SCHEMA private;
 CREATE SCHEMA chat;
+-- Marks both as ours. The start step never deletes a schema without this mark.
+COMMENT ON SCHEMA private IS 'safe-db-chat demo data';
+COMMENT ON SCHEMA chat IS 'safe-db-chat demo data';
 
 CREATE TABLE private.customers(id int PRIMARY KEY, name text NOT NULL, city text NOT NULL, joined_on date NOT NULL, phone text NOT NULL);
 CREATE TABLE private.loans(id int PRIMARY KEY, customer_id int NOT NULL REFERENCES private.customers, product text NOT NULL,
@@ -36,14 +38,3 @@ INSERT INTO private.staff_notes VALUES (1, 'SECRET-CANARY: this must never appea
 CREATE VIEW chat.customers AS SELECT id, name, city, joined_on FROM private.customers;   -- no phone numbers
 CREATE VIEW chat.loans AS SELECT * FROM private.loans;
 CREATE VIEW chat.payments AS SELECT * FROM private.payments;
-
-DO $$ BEGIN
-  IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'chat_reader') THEN CREATE ROLE chat_reader; END IF;
-END $$;
-ALTER ROLE chat_reader LOGIN NOINHERIT CONNECTION LIMIT 10;
-ALTER ROLE chat_reader SET default_transaction_read_only = on;
-ALTER ROLE chat_reader SET statement_timeout = '3s';
-ALTER ROLE chat_reader SET search_path = chat;
-REVOKE ALL ON SCHEMA public FROM PUBLIC;
-GRANT USAGE ON SCHEMA chat TO chat_reader;
-GRANT SELECT ON ALL TABLES IN SCHEMA chat TO chat_reader;
