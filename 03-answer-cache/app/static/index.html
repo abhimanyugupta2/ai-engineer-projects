@@ -1,88 +1,402 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Smart answer cache</title><meta name="description" content="Ask a question twice, with small changes, and see the second answer come back from memory instead of from the AI.">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<title>Smart answer cache</title><meta name="description" content="A pond that remembers answers. Throw in a question, ask it again in other words, and see the answer come back from memory instead of from a paid AI.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
-:root{color-scheme:light;--ink:#17150c;--field:#ffcf1f;--on:#17150c;--act:#17150c;--acton:#ffffff;--tint:#fff7d9;--line:#d9c98a}
+:root{color-scheme:light;--ink:#0c3a40;--stone:#f5f3ec;--under:#d5d5c9;--sand:#efe3c8;--wetsand:#d8c79f;--leaf:#a9d57a;--coral:#ef604f;--deep:#0b5a61;--shade:rgb(7 72 78/.26)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(5vw,18px)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;font-weight:600}.top a{padding-block:10px}
-a{color:inherit;text-underline-offset:3px}h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,5vw,56px);font-weight:800}h2{font-size:clamp(27px,3.4vw,38px);font-weight:800}h3{font-size:19px;letter-spacing:0;line-height:1.3}
-p{margin:0;text-wrap:pretty}.hero{background:var(--field);color:var(--on);padding-bottom:clamp(36px,6vw,72px)}
-.split{display:grid;gap:clamp(28px,4vw,64px);padding-top:clamp(12px,3vw,40px)}@media(min-width:900px){.split{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
-.lead{font-size:19px;margin-top:16px;max-width:34em}
-label{display:block;font-weight:600;margin-bottom:6px}
-input,select,textarea{width:100%;min-height:52px;padding:12px 16px;border:0;border-radius:12px;font:inherit;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
-button{min-height:48px;padding:0 22px;border:0;border-radius:12px;font:700 17px Figtree,system-ui,sans-serif;cursor:pointer;background:var(--act);color:var(--acton)}
-button:hover{filter:brightness(1.08)}button[aria-disabled=true]{opacity:.55;cursor:default}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips button{min-height:44px;padding:8px 16px;border-radius:22px;font-weight:500;font-size:15px;text-align:left;background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
-:focus-visible{outline:3px solid var(--act);outline-offset:3px}
-.sheet{background:#fff;color:var(--ink);border-radius:16px;padding:clamp(20px,3vw,32px);box-shadow:0 18px 40px -18px rgb(0 0 0/.45)}
-.small{font-size:14.5px}.band{padding-block:clamp(44px,7vw,88px)}.tint{background:var(--tint)}
-.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:22px}.steps li{position:relative;padding-left:34px}
-.steps li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--act)}
-.steps li:not(:last-child)::after{content:"";position:absolute;left:6.5px;top:21px;bottom:-27px;width:3px;background:var(--act)}
-@media(min-width:900px){.steps{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:28px}.steps li{padding:34px 0 0}.steps li:not(:last-child)::after{left:16px;top:11.5px;bottom:auto;right:-28px;width:auto;height:3px}}
-.bars{display:grid;gap:14px;margin-top:28px}.bars div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.2em;gap:14px;align-items:center}
-.bars i{display:block;height:26px;border-radius:0 6px 6px 0;background:var(--line)}.bars .hi i{background:var(--act)}.bars b{text-align:right;font-variant-numeric:tabular-nums}
-@media(max-width:560px){.bars div{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.bars i{grid-row:2;grid-column:1/-1;height:18px}}
-.two{display:grid;gap:36px}@media(min-width:900px){.two{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:72px}}
-footer{background:var(--ink);color:#fff;padding-block:36px;font-size:15px}footer p+p{margin-top:10px}
-@media(prefers-reduced-motion:no-preference){.move{transition:all .5s cubic-bezier(.2,.8,.2,1)}}
-form label+input{margin-bottom:14px}.compare button{margin-top:2px}
-[data-demo=on] .off,[data-demo=off] .on{display:none}
-.ask{display:flex;gap:10px;flex-wrap:wrap}.ask input{flex:1 1 11em;margin:0}.ask button{min-height:52px}
-.tour{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.tour button{width:100%;height:auto;min-height:52px;padding:9px 16px;text-align:left;font-weight:500;font-size:16px;line-height:1.35;background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
-.tour b{display:block;font-size:14.5px;font-weight:700}
-.tally{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:20px;border-bottom:1.5px solid #eee6c8}
-.tour+*+#log:not(:empty){margin-top:20px;border-top:1.5px solid #eee6c8}.tally b{display:block;font-size:64px;font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-#log{list-style:none;margin:0;padding:0}#log li{padding-block:18px}#log li+li{border-top:1.5px solid #eee6c8}
-#log h3{overflow-wrap:anywhere}#log p{margin-top:6px;overflow-wrap:anywhere}.from{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 8px!important;font-size:15px}
-.from span{padding:3px 11px;border-radius:14px;font-weight:700;background:#17150c;color:#fff}.memory .from span{background:#ffcf1f;color:#17150c}.oops .from span{background:#b3261e}
-#meter{position:relative;height:74px;margin:34px 0 4px}#meter .track{position:absolute;inset:26px 0 auto;height:22px;border-radius:11px;background:#eee6c8;overflow:hidden}
-#meter .ok{position:absolute;right:0;top:0;bottom:0;width:6%;background:#ffcf1f}#needle{position:absolute;top:12px;width:8px;height:50px;margin-left:-4px;border-radius:4px;background:#17150c;left:0}
-.ends{display:flex;justify-content:space-between;font-size:14.5px}#score{font-size:64px;font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-#verdict{font-size:27px;font-weight:800;line-height:1.15;margin-bottom:6px}.reuse{color:#0a6b3d}.again{color:#b3261e}
-</style></head><body data-demo="off">
-<header class="hero"><div class="wrap"><nav class="top"><span>Smart answer cache</span><a href="https://github.com/abhimanyugupta2/ai-engineer-projects/tree/main/03-answer-cache">See the code</a></nav>
-<div class="split"><div id="left"><h1>Same question? Don't pay the AI twice</h1>
-<p class="lead on">Ask something, then ask it again in other words. If it means the same, the saved answer comes back from memory.</p>
-<p class="lead off">People ask the same thing in different words. This measures how close two questions are, and reuses the saved answer only when it's safe.</p>
-<div class="on"><form id="ask" style="margin-top:22px"><label for="q">Your question</label><div class="ask"><input id="q" maxlength="300" required autocomplete="off"><button id="send">Ask</button></div></form>
-<p class="small" style="margin-top:14px">Don't type personal details. An answer is kept for one hour, and anyone who asks the same thing gets it too.</p></div></div>
-<div class="sheet on" id="live"><div class="tally"><div><b id="paid">0</b><span id="paidword">answers from the AI</span></div><div><b id="free">0</b><span id="freeword">answers from memory</span></div></div>
-<h2 style="font-size:19px;letter-spacing:0;margin-top:20px">See it in four clicks</h2><ol class="tour" id="tour"></ol>
-<p id="empty" class="small" style="padding-top:16px">Answers appear here, with the time each one took and where it came from.</p><ol id="log" aria-live="polite"></ol></div></div>
-</div></header>
-<main><section class="band tint on" id="second"><div class="wrap"><div class="split" style="padding-top:0"><div id="pairleft"><h2>Test two questions yourself</h2><p class="lead">See how close two questions are, and whether one saved answer would do for both.</p>
-<form id="f" class="compare" style="margin-top:26px"><label for="a">Someone asked earlier</label><input id="a" maxlength="300" required value="How do I reset my password?"><label for="b">Someone asks now</label><input id="b" maxlength="300" required value="how will i reset password"><button id="go">Compare them</button></form></div>
-<div class="sheet" id="pair" aria-live="polite"><p id="verdict" class="reuse">Reuse the saved answer</p><p id="why">They mean the same thing, so the second one costs nothing.</p>
-<div id="meter"><div class="track"><div class="ok"></div></div><div id="needle" class="move"></div></div><div class="ends"><span>Different</span><span>Same meaning</span></div>
-<p id="score" style="margin-top:22px">98%</p><p class="small">similar. Yellow, from <span id="need">97%</span>, is always the same. From 80%, an AI checks.</p>
-<h3 style="margin-top:28px">Try a tricky pair</h3><div class="chips" id="try" style="margin-top:10px"></div></div></div></div></section>
-<section class="band"><div class="wrap"><h2>What happens to each question</h2><ol class="steps"><li><h3>Exact match?</h3><p>If someone already asked it word for word, the saved answer comes back at once.</p></li><li><h3>Same details?</h3><p>If a number or a word like "not" differs, the saved answer is refused, however similar the question looks.</p></li><li><h3>Same meaning?</h3><p>97% similar or more counts as the same. From 80%, a small AI says yes or no: would one answer fit both?</p></li><li><h3>Ask the AI</h3><p>Only then does the app pay for a full new answer, and saves it for next time.</p></li></ol></div></section><section class="band tint"><div class="wrap two"><div><h2>A quick AI check catches far more rewordings</h2><p class="lead">Tested on 60 support questions: 30 rewordings, such as "How do I cancel my subscription?" and "I want to stop my subscription", and 30 that only look alike. Neither version mixed up any of the look-alikes.</p></div><div class="bars"><div><span>Similarity score only</span><i style="width:0.5%"></i><b>0 of 30</b></div><div class=hi><span>With the AI check</span><i style="width:66.7%"></i><b>20 of 30</b></div></div></div>
-<div class="wrap" style="margin-top:clamp(36px,5vw,64px)"><h3>The price: more mistakes on hard questions</h3><p style="max-width:44em;margin-top:8px">On harder question pairs from Quora, the score alone catches 18% of the rewordings, and 93% of the answers it reuses are right. With the check it catches about 48%, but only about 79% are right. So an app where a wrong answer is costly should leave the check off. These tests used a small 3B AI; this page uses a bigger one that I haven't measured yet.</p></div></section></main>
-<footer><div class="wrap"><p class="off">On this public demo, no AI service is connected. It compares questions, and the cache itself runs for apps that have a key.</p><p class="on">Questions on this page go to an AI service on the internet. Its answers can be wrong.</p><p>One of <a href="https://github.com/abhimanyugupta2/ai-engineer-projects">six AI engineering projects</a>.</p></div></footer>
+html{background:var(--sand)}body{margin:0;color:var(--ink);font:500 17px/1.5 "Zen Maru Gothic","Hiragino Maru Gothic ProN",Quicksand,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}h1,h2,h3{font-weight:900;line-height:1.15;text-wrap:balance}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:19px;line-height:1.3}
+p{text-wrap:pretty}a{color:inherit;text-underline-offset:3px}b{font-weight:900}svg{overflow:visible}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.act{min-height:48px;padding:6px 22px;border-radius:26px 22px 28px 20px;background:var(--deep);color:#fff;font-weight:700;box-shadow:3px 5px 0 var(--shade)}.act:hover{background:#0d6b73}
+[aria-disabled=true]{opacity:.75;cursor:default}
+.small{font-size:15px;line-height:1.45}
+.slab{background:var(--stone);border-radius:38px 62px 44px 76px/52px 40px 70px 46px;padding:20px 24px 24px;box-shadow:inset -5px -8px 0 var(--under),inset 4px 5px 0 #fff,8px 13px 0 -1px var(--shade)}
+.wet,.dry{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.water{position:relative;overflow:clip;background:#5cc4bc}.water>*{position:relative}.water>.wet,.water>.dry,.water>.lip{position:absolute}
+.lip{left:0;top:-1px;width:100%;height:74px;pointer-events:none}.lip.end{top:auto;bottom:-1px;transform:scale(-1)}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:20px}.i{width:1.5em;height:1.5em;vertical-align:-.4em}
+
+/* the pond */
+#pond{min-height:max(100svh,700px);display:grid;grid-template:"say" auto "free" minmax(280px,1fr) "tell" auto "shore" auto/minmax(0,1fr);touch-action:pan-y}
+#say{grid-area:say;z-index:4;margin:12px 14px 0}.freebox{grid-area:free;pointer-events:none}#tell{grid-area:tell;z-index:4;margin:0 14px;align-self:start}#shore{grid-area:shore;z-index:4;padding:46px 16px 16px}
+#pond .dry{z-index:3}#rings{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#say{padding:14px 18px 18px}h1{font-size:25px}.who{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;font-weight:700;margin-bottom:2px}.who a{padding-block:10px;margin-block:-6px}
+.started .intro{display:none}#say>p+p,#say>h1+p{margin-top:5px;line-height:1.4}#cast{margin-top:8px;display:grid;gap:6px;line-height:1.35;font-size:16px}#cast li{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center;min-height:44px}
+#cast .home,.from svg{background:#86d8ce;border-radius:52% 48% 46% 54%/56% 50% 50% 44%;box-shadow:inset 2px 3px 0 #5bb9b1}#cast .home{width:48px;height:46px}#cast .tally{display:block}#cast .tally b{font-size:22px;line-height:1.1}@media(min-width:900px){#cast .small:not(:empty)::before{content:", "}}
+body:not(.started) .tally{display:none!important}
+@media(max-width:899px){.fresh #pond{grid-template-rows:auto minmax(150px,1fr) auto auto}.started[data-demo=on] .long,.wide{display:none}.started[data-demo=on] #cast{grid-template-columns:1fr 1fr}.started #cast .judge{display:none}.started h1{font-size:21px}#cast .small{display:block}.freebox{margin-bottom:26px}}
+.life{position:absolute;left:0;top:0;z-index:5;pointer-events:none;will-change:transform}
+#frog{width:84px;height:84px;margin:-42px}#fly{width:76px;height:76px;margin:-38px}#bird{width:190px;height:176px;margin:-88px -95px;z-index:8}#peb{width:46px;height:40px;margin:-20px -23px;z-index:4}#leaf{width:34px;height:34px;margin:-17px;z-index:9}
+#bird .w{transform-box:view-box;transform-origin:0 0;transition:transform .5s}#bird.rest .wl{transform:rotate(62deg) scale(.5,.42)}#bird.rest .wr{transform:rotate(-62deg) scale(.5,.42)}
+#bird.up .wl,#bird.up .wr{animation:flap .42s ease-in-out infinite alternate}@keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.62)}}
+#fly.up .f{animation:buzz .09s linear infinite alternate}@keyframes buzz{to{transform:scaleY(.72)}}
+#fly b{position:absolute;left:62px;top:-6px;padding:2px 12px;border-radius:16px;background:#fff;box-shadow:3px 4px 0 var(--shade);white-space:nowrap}
+#frog.hop .leg{transform:scaleY(1.5)}#frog .leg{transform-origin:0 14px;transition:transform .15s}
+#pads{position:absolute;inset:0;z-index:2;pointer-events:none}
+.pad{position:absolute;left:0;top:0;width:calc(var(--r)*2);height:calc(var(--r)*2);margin:calc(var(--r)*-1);border-radius:50%;pointer-events:auto;will-change:transform;touch-action:pan-y}
+.pad>svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(6px 9px 0 rgb(7 72 78/.3))}.pad .face{transition:scale .4s}.pad:hover .face,.pad:focus-visible .face{scale:1.05}
+.pad .q{position:absolute;inset:16% 13%;display:grid;place-items:center;font-size:max(15px,var(--r)*.235);font-weight:700;line-height:1.17;text-align:center;overflow-wrap:anywhere}.pad .q span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.pill{background:#fff;border-radius:15px;padding:2px 10px;font-size:14px;font-weight:700;line-height:1.35;white-space:nowrap;box-shadow:2px 4px 0 var(--shade)}
+.pad .pill{position:absolute;left:50%;bottom:-9px;translate:-50%}.pad.in .pill{background:var(--ink);color:#fff}
+.pad .fl{position:absolute;width:calc(var(--r)*.54);height:calc(var(--r)*.54);translate:-50% -50%;filter:none;inset:auto}
+.buoy{position:absolute;left:0;top:0;z-index:4;width:150px;height:44px;margin:-22px -75px;display:grid;place-items:center;cursor:ns-resize;touch-action:none;pointer-events:none}.buoy .pill{pointer-events:auto;padding:4px 12px;border:2px solid #fff;font-size:15px}.buoy:first-of-type .pill{border-color:var(--coral)}.buoy:hover .pill{background:#fff6d8}.buoy:focus-visible{outline:0;box-shadow:none}.buoy:focus-visible .pill{outline:3px solid var(--ink);outline-offset:2px}
+#tell h3{margin-top:6px;overflow-wrap:anywhere}#tell p{margin-top:6px;overflow-wrap:anywhere}#tell .from{display:flex;align-items:center;gap:8px;margin:0;font-weight:700}#tell .from svg{flex:none;width:30px;height:30px}#tell .act{margin-top:12px}
+#shore label{display:block;font-weight:700;margin-bottom:5px}.row{display:flex;gap:10px}.row input{flex:1;min-height:52px;padding:10px 18px;border:2px solid #8d9a86;border-radius:24px 28px 22px 30px;background:#fff}.row .act{min-height:52px}
+#shore .small{margin-top:8px}#stones{display:grid;gap:14px}
+.peb{width:100%;min-height:84px;padding:10px 20px 14px;text-align:left;line-height:1.25;border-radius:48% 52% 46% 54%/62% 54% 46% 38%;background:var(--c,#f8f5ee);box-shadow:inset -6px -9px 0 rgb(60 70 50/.14),inset 5px 6px 0 rgb(255 255 255/.75),5px 9px 0 rgb(94 74 30/.24);touch-action:none;position:relative}
+.peb small{display:block;font-size:14.5px;font-weight:700}.peb:hover{filter:brightness(1.03)}.peb.held{z-index:9;cursor:grabbing;box-shadow:inset -6px -9px 0 rgb(60 70 50/.14),inset 5px 6px 0 rgb(255 255 255/.75),18px 28px 0 rgb(20 60 60/.2)}
+#stones .peb{padding-inline:26px}.gone .peb{background:#e3d5b3;box-shadow:inset 6px 9px 0 rgb(94 74 30/.18)}
+@media(max-width:699px){#stones li:not(.next){display:none}}@media(min-width:700px) and (max-width:899px){#more{display:none}#stones{grid-template-columns:repeat(4,1fr)}#stones .peb{min-height:112px;padding-inline:18px}}
+@media(min-width:900px){#more{display:none}
+#pond{grid-template:"say free tell" 1fr "shore shore shore" auto/344px 1fr 350px;gap:0 12px;min-height:max(100svh,690px)}
+#say{margin:22px 0 0 24px;align-self:start;padding:20px 26px 26px}h1{font-size:36px;margin-top:4px}#say .long{font-size:17px}#cast{margin-top:14px;gap:12px}#tell{margin:22px 26px 0 0}
+#shore{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:36px;padding:50px 28px 22px;align-items:start}#stones{grid-template-columns:repeat(4,1fr);gap:18px}#stones .peb{min-height:112px;padding:14px 24px 18px}
+@media(prefers-reduced-motion:no-preference){.fresh .next .peb{animation:nudge .7s 1.6s 3}}}
+@keyframes nudge{30%{transform:translateY(-12px) rotate(-1.5deg)}60%{transform:translateY(0)}}
+
+/* two pads you can type on */
+.cove{padding-block:96px 104px}.head{max-width:620px}.head p{margin-top:8px}
+#tricky{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}#tricky .peb{width:auto;min-height:52px;padding:10px 22px 13px;font-weight:700;border-radius:30px 26px 32px 24px;touch-action:auto;--c:#fbfaf5;box-shadow:inset -4px -6px 0 rgb(60 70 50/.13),5px 8px 0 var(--shade)}
+#f{position:relative;margin-top:34px;height:560px}
+.big{position:absolute;left:0;width:calc(100% - 66px);max-width:330px;height:172px;will-change:transform}.big>svg{position:absolute;left:calc(50% - 86px);width:172px;height:172px;scale:1.5 1;filter:drop-shadow(5px 11px 0 rgb(7 72 78/.3))}.big use{transform-box:fill-box;transform-origin:center;transform:rotate(118deg)}
+.big label{position:absolute;inset:18px 0 auto;text-align:center;font-weight:700;font-size:15px}.big textarea{position:absolute;inset:44px 13% 30px;width:74%;resize:none;border:0;border-radius:14px;background:#dcf0bf;padding:7px 10px;text-align:center;font-weight:700;line-height:1.25;overflow:auto}
+#rope{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.tick{position:absolute;translate:-50% -50%}
+#gap{position:absolute;font-size:18px;translate:-50% -50%;padding:4px 14px;background:var(--ink);color:#fff}
+#verdict{max-width:760px;margin-top:30px}#verdict h3{font-size:26px}#verdict ol{margin:12px 0 14px;display:grid;gap:6px}#verdict li{display:grid;grid-template-columns:26px 1fr;gap:8px}#verdict li svg{width:22px;height:22px;margin-top:2px}
+@media(max-width:899px){.tick{width:62px;white-space:normal;text-align:center;line-height:1.15;padding:3px}}@media(min-width:900px){#f{height:310px}.big{width:262px;height:262px;top:38px}.big>svg{left:0;width:262px;height:262px;scale:1}.big label{top:44px}.big textarea{inset:74px 14% 58px;width:72%}.cove .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}}
+
+/* what it saves */
+.sand{position:relative;overflow:clip;padding-block:64px 72px}.sand>.wrap{position:relative}.cols{display:grid;gap:36px}@media(min-width:900px){.cols{grid-template-columns:1fr 1fr;gap:72px;align-items:center}}
+fieldset{border:0;margin:0;padding:0}legend{padding:0}.field{margin-top:22px}.field label,.field legend{display:flex;justify-content:space-between;gap:12px;font-weight:700;width:100%}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(#7d9b4e 50%,#637f3b 50%)}input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:#6f8d45}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:32px;margin-top:-12px;border:0;border-radius:52% 48% 46% 54%;background:#fdfcf8;box-shadow:inset -4px -5px 0 #cfcfc2,3px 5px 0 rgb(94 74 30/.28)}input[type=range]::-moz-range-thumb{width:38px;height:32px;border:0;border-radius:52% 48% 46% 54%;background:#fdfcf8;box-shadow:inset -4px -5px 0 #cfcfc2,3px 5px 0 rgb(94 74 30/.28)}
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.pick label{position:relative;width:auto;flex:1;justify-content:center;align-items:center;min-height:48px;padding:6px 14px;border-radius:26px 22px 28px 20px;background:#fbf8f0;box-shadow:inset -4px -6px 0 rgb(60 70 50/.13),3px 6px 0 rgb(94 74 30/.24);cursor:pointer;text-align:center}
+.pick input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}.pick label:has(:checked){background:var(--deep);color:#fff}.pick label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+#pool{position:relative;width:min(100%,430px);aspect-ratio:1;margin-inline:auto;border-radius:50% 48% 52% 49%/49% 52% 48% 51%;background:#d9c79c;box-shadow:inset 10px 14px 0 #c2ad7d,0 0 0 10px #f7edd6}
+#pool .water{position:absolute;left:50%;top:50%;width:100%;height:100%;border-radius:50%;translate:-50% -50%;box-shadow:0 0 0 5px #fff9}#pool .tag{position:absolute;z-index:2;left:50%;translate:-50%;text-align:center;line-height:1.2;padding:12px 24px 16px;white-space:nowrap}#pool .tag b{display:block;font-size:26px}
+#pool .tag.saved{top:-14px;display:flex;align-items:center;gap:10px;text-align:left}#pool .tag.saved svg{width:52px;height:52px}#pool .tag.paid{top:50%;translate:-50% -35%}
+
+/* the race */
+.race{padding-block:92px 100px}.lane{position:relative;height:112px;margin-top:14px}.lane::before{content:"";position:absolute;left:0;right:0;bottom:0;border-bottom:7px dotted #fff;opacity:.85}.lane .runner{position:absolute;left:0;top:44%;width:84px;height:84px;margin-top:-42px;will-change:transform}.lane.sky{height:138px}.lane.sky .runner{width:130px;height:120px;margin-top:-60px}
+.lane .pill{position:absolute;right:0;bottom:-18px;font-size:16px;padding:4px 14px}.bar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:24px}#clock{font-size:20px;font-variant-numeric:tabular-nums;padding:8px 18px;border-radius:22px;min-width:9.5em;text-align:center}
+#runner2.up .wl,#runner2.up .wr{animation:flap .3s ease-in-out infinite alternate}
+
+/* sixty test pairs */
+.beds{display:grid;gap:34px;margin-top:28px}@media(min-width:900px){.beds{grid-template-columns:1fr 1fr;gap:56px}}.bed h3{display:inline-block;padding:10px 20px 14px;font-size:18px}
+.bed div{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px;margin-top:14px}.bed button{height:50px;position:relative;border-radius:50%}.bed button svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(2px 4px 0 rgb(7 72 78/.28))}.bed button .fl{inset:9px;width:calc(100% - 18px);height:32px;filter:none;scale:0;transition:scale .35s}.bed button.hit .fl{scale:1}.bed button[aria-pressed=true]::after{content:"";position:absolute;inset:-4px;border:4px solid #fff;border-radius:50%}
+#seen{margin-top:26px;max-width:760px}#seen p{margin-top:4px}
+.switch{display:inline-flex;gap:14px;align-items:center;min-height:52px;font-weight:700;margin-top:18px}.switch i{flex:none;width:74px;height:38px;border-radius:20px;background:#7c9d97;position:relative;box-shadow:inset 3px 4px 0 rgb(0 0 0/.18);transition:background .3s}.switch i::after{content:"";position:absolute;left:3px;top:2px;width:36px;height:33px;border-radius:52% 48% 46% 54%;background:#fdfcf8;box-shadow:inset -4px -5px 0 #cfcfc2;transition:translate .3s}.switch[aria-checked=true] i{background:var(--deep)}.switch[aria-checked=true] i::after{translate:32px}
+.price{margin-top:30px}.price dl{display:grid;grid-template-columns:1fr auto auto;gap:8px 16px;margin:16px 0;max-width:560px}.price dt,.price dd{margin:0}.price dd{font-weight:900;text-align:right}.price .h{font-weight:700;font-size:15px}
+footer{position:relative;padding-block:40px 56px;overflow:clip}footer .wrap{position:relative}footer p+p{margin-top:10px}footer code{font:700 15px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+[data-demo=off] #cast .tally,[data-demo=on] .off,[data-demo=off] .on,[data-check=off] .chk,[data-check=on] .nochk{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body class="fresh" data-demo="off" data-check="off" data-same="0.97" data-maybe="0.8">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="g1" cx=".42" cy=".4" r=".7"><stop offset="0" stop-color="#c3e597"/><stop offset=".62" stop-color="#a6d276"/><stop offset="1" stop-color="#84b957"/></radialGradient>
+<symbol id="pad" viewBox="-100 -100 200 200"><path d="M52 0L89-15Q96-19 93-28A97 97 0 1 0 93 28Q96 19 89 15Z" fill="#5f9843"/><path d="M50-1L85-16Q91-20 88-27A92 92 0 1 0 87 26Q90 19 84 14Z" fill="url(#g1)"/><path d="M4 0Q30-34 50-70M4 0Q8-46-6-86M4 0Q-26-44-52-70M4 0Q-42-24-82-32M4 0Q-46 6-86 14M4 0Q-34 34-64 58M4 0Q-10 48-22 84M4 0Q22 44 34 80M4 0Q40 26 70 50" fill="none" stroke="#7fb356" stroke-width="2.4" stroke-linecap="round" opacity=".62"/><path d="M-80-28A85 85 0 0 1-22-82" fill="none" stroke="#e6f6cb" stroke-width="6" stroke-linecap="round" opacity=".85"/></symbol>
+<g id="p8"><path id="p" d="M0 0C-15-12-13-36 0-47C13-36 15-12 0 0Z"/><use href="#p" transform="rotate(45)"/><use href="#p" transform="rotate(90)"/><use href="#p" transform="rotate(135)"/><use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(225)"/><use href="#p" transform="rotate(270)"/><use href="#p" transform="rotate(315)"/></g>
+<symbol id="flower" viewBox="-50 -50 100 100"><circle cx="5" cy="8" r="40" fill="#2f6b45" opacity=".28"/><use href="#p8" fill="#e04d3e"/><use href="#p8" fill="#f5786a" transform="rotate(22.5) scale(.86)"/><use href="#p8" fill="#ffb3a6" transform="scale(.6)"/><circle r="10" fill="#ffd45e"/><circle cx="-2" cy="-2" r="5" fill="#fff0b3"/></symbol>
+<symbol id="frogS" viewBox="-50 -50 100 100"><g class="leg"><path d="M-14 16C-34 6-40 22-30 32C-36 36-42 42-45 47L-37 44L-35 49L-30 43L-26 47C-22 38-16 34-10 32Z" fill="#2f7a3d"/><path d="M14 16C34 6 40 22 30 32C36 36 42 42 45 47L37 44L35 49L30 43L26 47C22 38 16 34 10 32Z" fill="#2a6f38"/></g><path d="M-15-8C-28-12-34-22-33-30L-39-33L-33-35L-32-41L-28-35L-23-36L-26-30C-24-22-18-18-12-16ZM15-8C28-12 34-22 33-30L39-33L33-35L32-41L28-35L23-36L26-30C24-22 18-18 12-16Z" fill="#2f7a3d"/><path d="M0-38C13-38 19-28 20-16C23 4 18 34 0 38C-18 34-23 4-20-16C-19-28-13-38 0-38Z" fill="#46a04c"/><path d="M-6-34C-15-30-17-20-17-10C-19 6-15 26-4 33C-14 14-12-14-6-34Z" fill="#74c25a"/><path d="M-9-14C-12 4-9 20-4 30M9-14C12 4 9 20 4 30" fill="none" stroke="#c6e77f" stroke-width="3" stroke-linecap="round"/><circle cx="1" cy="0" r="2.6" fill="#2a6f38"/><circle cx="-2" cy="12" r="2" fill="#2a6f38"/><circle cx="-12" cy="-26" r="7.5" fill="#74c25a"/><circle cx="12" cy="-26" r="7.5" fill="#46a04c"/><circle cx="-13" cy="-28" r="4.6" fill="#ffe08a"/><circle cx="13" cy="-28" r="4.6" fill="#ffe08a"/><path d="M-16-29H-10M10-29H16" stroke="#0c2b2b" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="flyS" viewBox="-50 -50 100 100"><g class="f" fill="#e8fbff" stroke="#2b7f97" stroke-width="1.4" opacity=".9"><path d="M2-14C20-30 40-32 47-25C48-16 26-10 2-10ZM-2-14C-20-30-40-32-47-25C-48-16-26-10-2-10ZM2-8C22-10 38-2 42 6C36 12 18 4 2-5ZM-2-8C-22-10-38-2-42 6C-36 12-18 4-2-5Z"/></g><path d="M0-4L0 42" stroke="#0f6f8e" stroke-width="5" stroke-linecap="round"/><path d="M0 2V40" stroke="#6fd0dd" stroke-width="2" stroke-dasharray="4 5"/><ellipse cy="-10" rx="5.5" ry="9" fill="#0f6f8e"/><circle cx="-4" cy="-21" r="4.6" fill="#0c3a40"/><circle cx="4" cy="-21" r="4.6" fill="#0c3a40"/></symbol>
+<g id="wing"><path d="M4-20C32-48 76-52 118-22C109-18 105-13 102-5C93-8 88-1 85 8C76 3 70 8 66 17C56 10 48 17 44 25C32 18 20 24 4 30Z" fill="#fdfefc" stroke="#b5cbca" stroke-width="1.5"/><path d="M118-22C109-18 105-13 102-5C93-8 88-1 85 8C80 5 76 6 73 9L78-24C92-32 104-31 118-22Z" fill="#56808c"/><path d="M6-4C34-24 62-26 84-16M8 10C30-6 52-8 70 0" fill="none" stroke="#cfe0df" stroke-width="3" stroke-linecap="round"/></g>
+<symbol id="birdS" viewBox="-120 -100 240 222"><path d="M-3 40L-5 104L-11 114M-5 104L-2 115M3 40L5 104L11 114M5 104L2 115" stroke="#c98434" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-10 26L-5 60L0 54L5 60L10 26Z" fill="#dbe8e6" stroke="#b5cbca" stroke-width="1.5"/><g class="w wr"><use href="#wing"/></g><g class="w wl"><use href="#wing" transform="scale(-1 1)"/></g><path d="M0-34C11-28 14-8 12 12C10 28 5 36 0 40C-5 36-10 28-12 12C-14-8-11-28 0-34Z" fill="#fff" stroke="#b5cbca" stroke-width="1.5"/><path d="M-3-58L0-96L3-58Z" fill="#f0a93c"/><path d="M-6-28C-9-40-7-62 0-64C7-62 9-40 6-28Z" fill="#fff" stroke="#b5cbca" stroke-width="1.5"/><path d="M-3-60C-6-48-4-38 0-22C4-38 6-48 3-60C1-54-1-54-3-60Z" fill="#33525c"/></symbol>
+<symbol id="stoneS" viewBox="-23 -20 46 40"><ellipse cx="4" cy="6" rx="19" ry="14" fill="#07484e" opacity=".3"/><path d="M-19 1C-20-10-8-16 3-15C14-15 20-7 19 2C18 11 8 14-3 13C-12 13-18 9-19 1Z" fill="#c9cec4"/><path d="M-18-1C-18-11-7-15 3-14C12-13 17-7 16-1C14 6 6 8-3 8C-11 8-17 6-18-1Z" fill="#f7f6f0"/><circle cx="-6" cy="-6" r="1.4" fill="#b9beb2"/><circle cx="5" cy="-2" r="1.8" fill="#b9beb2"/><circle cx="8" cy="-8" r="1.1" fill="#b9beb2"/></symbol>
+<symbol id="leafS" viewBox="-17 -17 34 34"><path d="M-13 10C-14-6 0-15 14-14C15 0 5 14-13 10Z" fill="#fff8dd" stroke="#c9b06a" stroke-width="1.5"/><path d="M-8 5L6-7M-5 7L8-2M-9 0L1-9" stroke="#a48c4c" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="yes" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#2f7a3d"/><path d="M6 11.5L10 15L16 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="no" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#a3382a"/><path d="M7 7L15 15M15 7L7 15" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="dot" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="none" stroke="#5f7d7c" stroke-width="2.4"/><path d="M7 11H15" stroke="#5f7d7c" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="lipS" viewBox="0 0 1200 74" preserveAspectRatio="none"><path d="M0 0V52C120 74 210 66 330 48S560 40 700 58S960 74 1060 52S1160 40 1200 46V0Z" fill="#dff5ea" opacity=".4"/><path d="M0 0V40C120 62 210 54 330 36S560 28 700 46S960 62 1060 40S1160 28 1200 34V0Z" fill="#fff" opacity=".85"/><path d="M0 0V35C120 57 210 49 330 31S560 23 700 41S960 57 1060 35S1160 23 1200 29V0Z" fill="#d8c79f"/><path d="M0 0V24C120 44 210 38 330 20S560 12 700 30S960 45 1060 25S1160 14 1200 19V0Z" fill="#efe3c8"/></symbol>
+</defs></svg>
+<main>
+<section id="pond" class="water"><canvas class="wet" aria-hidden="true"></canvas><canvas class="dry" aria-hidden="true"></canvas>
+<svg id="rings" aria-hidden="true"><g fill="none" stroke-linecap="round"><path id="thread" stroke="#fff" stroke-width="3" stroke-dasharray="1 8"/><circle class="o" r="0" stroke="#07484e" stroke-opacity=".28" stroke-width="3"/><circle class="o" r="0" stroke="#fff" stroke-width="7" stroke-dasharray="0 13"/><circle class="n" r="0" stroke="#07484e" stroke-opacity=".28" stroke-width="3"/><circle class="n" r="0" stroke="#ef604f" stroke-width="9" stroke-dasharray="0 14"/></g></svg>
+<header id="say" class="slab block"><p class="who"><span>Smart answer cache</span><a href="https://github.com/abhimanyugupta2/ai-engineer-projects/tree/main/03-answer-cache">See the code</a></p>
+<h1>This pond remembers answers</h1><p class="long intro">Throw in a question. Then ask it again in other words.</p><p class="tally">Closer means more alike.<span class="wide"> Drag a ring to try another rule.</span></p>
+<ul id="cast"><li><span class="home" data-of="frog"></span><span><span class="long">Same meaning? The frog brings the saved answer.</span><span class="tally"><b id="free">0</b> from memory<span class="small" id="freetime"></span></span></span></li>
+<li><span class="home" data-of="bird"></span><span><span class="long">New? The bird asks a paid AI.</span><span class="tally"><b id="paid">0</b> from the AI<span class="small" id="paidtime"></span></span></span></li>
+<li class="judge chk"><span class="home" data-of="fly"></span><span class="long">Unsure? A small AI decides.</span></li></ul></header>
+<div id="free0" class="freebox"></div><ul id="pads" aria-label="Your questions with a saved answer"></ul>
+<button class="buoy" id="b1" role="slider" hidden aria-label="What if: how alike counts as the same" aria-valuemin="61" aria-valuemax="99"><span class="pill"></span></button><button class="buoy chk" id="b2" role="slider" hidden aria-label="What if: from where a small AI checks" aria-valuemin="60" aria-valuemax="98"><span class="pill"></span></button>
+<div id="tell" class="slab block" aria-live="polite" hidden></div>
+<div id="shore"><ol id="stones" aria-label="Questions to throw in"></ol><p id="more" hidden>All four are in the pond. Drag a ring to try another rule, tap a pad to read it, or ask something of your own.</p>
+<form id="ask"><label for="q">Or write your own question</label><div class="row"><input id="q" maxlength="300" required autocomplete="off"><button class="act" id="send">Throw it in</button></div>
+<p class="small on">Don't type personal details. An answer is kept for one hour, and anyone who asks the same thing gets it too.</p><p class="small off">No AI is connected to this page, so it shows what the cache would do, without answers.</p></form></div>
+<svg id="peb" class="life" aria-hidden="true" hidden><use href="#stoneS"/></svg><svg id="frog" class="life" aria-hidden="true"><use href="#frogS"/></svg><div id="fly" class="life chk" aria-hidden="true"><svg width="76" height="76"><use href="#flyS"/></svg><b hidden>Yes</b></div><svg id="bird" class="life rest" aria-hidden="true"><use href="#birdS"/></svg><svg id="leaf" class="life" aria-hidden="true" hidden><use href="#leafS"/></svg>
+</section>
+
+<section id="cove" class="water cove"><canvas class="wet" aria-hidden="true"></canvas><svg class="lip" aria-hidden="true"><use href="#lipS"/></svg><svg class="lip end" aria-hidden="true"><use href="#lipS"/></svg><div class="wrap">
+<div class="split"><div class="slab head"><h2>Would one answer do for both?</h2><p>Write on the two pads. The more alike the questions are, the closer the pads float.</p></div><div id="tricky"></div></div>
+<form id="f"><svg id="rope" aria-hidden="true"><path stroke="#07484e" stroke-opacity=".28" stroke-width="3"/><path class="out" stroke="#fff" stroke-width="6" stroke-dasharray="0 13" stroke-linecap="round" stroke-opacity=".75"/><path class="same" stroke="#ef604f" stroke-width="10" stroke-dasharray="0 13" stroke-linecap="round"/><path stroke="#fff" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/></svg>
+<div class="big" id="pa"><svg aria-hidden="true"><use href="#pad"/></svg><label for="a">Asked before</label><textarea id="a" maxlength="300" required rows="3">How do I reset my password?</textarea></div>
+<span class="pill tick" id="t1"></span><span class="pill tick chk" id="t2"></span><div class="big" id="pb"><svg aria-hidden="true"><use href="#pad"/></svg><label for="b">Asked now</label><textarea id="b" maxlength="300" required rows="3">how will i reset password</textarea></div><b class="pill" id="gap"></b></form>
+<div class="slab" id="verdict"><div aria-live="polite"><h3 id="v"></h3><p id="why"></p></div><ol id="trace"></ol><button class="act" id="go" form="f">Decide</button></div>
+</div></section>
+
+<section class="sand"><canvas class="dry" aria-hidden="true"></canvas><div class="wrap cols"><div><h2>What could it save?</h2><p style="margin-top:8px">The whole hollow is what you would pay the AI. The water is what you still pay with this in between.</p>
+<div class="field"><label for="perday"><span>Questions a day</span><output id="o1"></output></label><input type="range" id="perday" min="0" max="12" value="5"></div>
+<div class="field"><label for="each"><span>Price of one AI answer</span><output id="o2"></output></label><input type="range" id="each" min="0" max="8" value="4"></div>
+<fieldset class="field"><legend>How often do questions repeat?</legend><div class="pick" id="often"></div></fieldset>
+<p class="small" style="margin-top:20px">The saved share comes from a simulation: 2,000 made-up requests, without the small AI. <span id="exact"></span> So the saving comes from repeats, not from clever matching. The price is yours to set. A month here is 30 days.</p></div>
+<div id="pool"><div class="slab tag saved"><svg aria-hidden="true"><use href="#flower"/></svg><span><b id="kept"></b>saved a month</span></div><div class="water"><canvas class="wet" aria-hidden="true"></canvas></div><div class="slab tag paid"><b id="still"></b>still paid a month</div></div></div></section>
+
+<section class="water race"><canvas class="wet" aria-hidden="true"></canvas><svg class="lip" aria-hidden="true"><use href="#lipS"/></svg><svg class="lip end" aria-hidden="true"><use href="#lipS"/></svg><div class="wrap"><div class="slab head"><h2>Memory against the AI, at real speed</h2><p id="racetext"></p></div>
+<div class="lane"><svg class="runner" id="runner1" aria-hidden="true"><use href="#frogS" transform="rotate(90 42 42)"/></svg><span class="pill" id="end1">Memory</span></div><div class="lane sky"><svg class="runner" id="runner2" aria-hidden="true"><use href="#birdS" transform="rotate(90 65 60)"/></svg><span class="pill" id="end2">AI</span></div>
+<div class="bar"><button class="act" id="race">Start the race</button><b class="pill" id="clock" role="status">0.0 seconds</b></div></div></section>
+
+<section class="sand" style="padding-block:44px 40px"><canvas class="dry" aria-hidden="true"></canvas><div class="wrap"><h2>Is the small AI worth it?</h2><p style="max-width:44em;margin-top:8px">I tested 60 pairs of support questions: 30 rewordings and 30 that only look alike. Each pad below is one real pair. Tap one to read it, and switch the small AI off and on.</p><button class="switch" id="sw" role="switch" aria-checked="true"><i></i><span>Small AI check</span></button></div></section>
+<section class="water" style="padding-block:86px 110px"><canvas class="wet" aria-hidden="true"></canvas><svg class="lip" aria-hidden="true"><use href="#lipS"/></svg><svg class="lip end" aria-hidden="true"><use href="#lipS"/></svg><div class="wrap">
+<div class="beds" id="beds"></div><div class="slab" id="seen" aria-live="polite"></div>
+<div class="slab price"><h3>The price: more mistakes on hard questions</h3><p style="margin-top:4px">Measured on 2,500 harder question pairs from Quora:</p><dl><dt></dt><dd class="h">Score only</dd><dd class="h">With small AI</dd><dt>Rewordings caught</dt><dd>18%</dd><dd>about 48%</dd><dt>Reused answers that were right</dt><dd>93%</dd><dd>about 79%</dd></dl><p>So an app where a wrong answer is costly should leave the check off. I measured this with a small 3B AI. This page uses a bigger one that I haven't measured yet.</p></div></div></section>
+</main>
+<footer><canvas class="dry" aria-hidden="true"></canvas><div class="wrap"><p class="on">Questions on this page go to an AI service on the internet. Its answers can be wrong. You never see what other visitors asked.</p><p class="off">On this public demo, no AI service is connected. The cache itself runs for apps that have a key.</p>
+<p>An app starts using the cache by changing one address, because it speaks the same format as OpenAI's API.</p><p>One of <a href="https://github.com/abhimanyugupta2/ai-engineer-projects">six AI engineering projects</a>. <a href="https://github.com/abhimanyugupta2/ai-engineer-projects/tree/main/03-answer-cache">See the code</a>.</p></div></footer>
 <script>
-const $=id=>document.getElementById(id),make=(tag,text)=>{const x=document.createElement(tag);x.textContent=text;return x},demo=document.body.dataset.demo==='on';
-let paid=0,free=0,busy=false;
-const wait=(on,list)=>{busy=on;list.forEach(x=>x.setAttribute('aria-disabled',on))};      // not 'disabled', which would lose the keyboard's place
-function entry(kind,label,note,question,text){const li=make('li',''),top=make('p','');li.className=kind;top.className='from';top.append(make('span',label),make('i',note));top.lastChild.style.fontStyle='normal';li.append(top,make('h3',question),make('p',text));$('empty').hidden=true;$('log').prepend(li);while($('log').children.length>6)$('log').lastChild.remove();const at=li.getBoundingClientRect();if(at.top+90>innerHeight||at.top<0)$('live').scrollIntoView({block:'start'})}
-async function ask(question){if(busy)return;const all=[$('send'),...$('tour').querySelectorAll('button')];wait(true,all);$('send').textContent='Asking…';const start=performance.now();
-try{const r=await fetch('api/demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question})}),d=await r.json();if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Please check your question.');
-const s=(performance.now()-start)/1000,took=s<.1?'Under 0.1 seconds':s.toFixed(1)+' seconds',memory=d.from==='memory';memory?free++:paid++;$('paid').textContent=paid;$('free').textContent=free;$('paidword').textContent=paid===1?'answer from the AI':'answers from the AI';$('freeword').textContent=free===1?'answer from memory':'answers from memory';
-entry(memory?'memory':'ai',memory?'From memory':'From the AI',took+(memory?d.match==='exact'?'. This question was asked here before.':d.match==='checked'?'. A quick check found that it means the same as an earlier question.':'. Nearly the same question was asked here before.':d.saved?'. No saved question means the same. This answer is now saved.':'. This one was not saved, because it may be incomplete.'),question,d.answer)}
-catch(e){entry('oops','No answer','',question,e instanceof TypeError?'The server could not be reached. Please try again.':e.message)}finally{wait(false,all);$('send').textContent='Ask'}}
-if(demo){for(const [name,q] of [['1. Ask something','How do I reset my password?'],['2. Ask it a little differently','how will i reset password'],['3. Ask it in other words','What should I do if I forgot my password?'],['4. A question that only looks similar','How do I change my username?']]){const li=make('li',''),x=make('button','');x.type='button';x.append(make('b',name),q);x.onclick=()=>{$('q').value=q;ask(q)};li.append(x);$('tour').append(li)}
-$('ask').onsubmit=e=>{e.preventDefault();ask($('q').value)}}else{$('left').append($('f'));$('live').replaceWith($('pair'));$('second').remove()}
-const place=s=>$('needle').style.left=Math.max(1,Math.min(99,(s-.5)*200))+'%';
-function draw(d){const p=Math.round(d.score*100);place(d.score);$('score').textContent=p+'%';$('need').textContent=Math.round(d.needed*100)+'%';$('verdict').textContent=d.reuse?'Reuse the saved answer':'Ask the AI again';$('verdict').className=d.reuse?'reuse':'again';
-$('why').textContent=d.reuse?d.checked?'They are worded differently, but a quick AI check says that one answer fits both.':'They mean the same thing, so the second one costs nothing.':d.checked===false?'They look alike, but a quick AI check says that one answer does not fit both.':!d.same_details?'A number or a word like "not" is different, so the right answer may be different too.':demo&&d.checked===null&&d.score>=.8?'They look alike, but the AI that checks them has reached its free limit. To be safe, the saved answer is not reused.':'They are not close enough to be sure that one answer fits both.'}
-async function compare(){if(busy)return;wait(true,[$('go')]);$('verdict').className='';$('verdict').textContent='Comparing…';$('why').textContent='';
-try{const r=await fetch('api/compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({first:$('a').value,second:$('b').value})}),d=await r.json();if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Please check both questions.');draw(d)}
-catch(e){$('verdict').textContent='That didn\'t work';$('why').textContent=e instanceof TypeError?'The server could not be reached. Please try again.':e.message}finally{wait(false,[$('go')])}}
-for(const [name,a,b] of [['Other words','How do I cancel my subscription?','I want to stop my subscription'],['One word off','How do I unblock my card?','How do I unblock my account?'],['Different number','Can I get a refund after 30 days?','Can I get a refund after 60 days?'],['One word flips it','Is my loan approved?','Is my loan not approved?'],['Different topic','How do I reset my password?','What are your opening hours?']]){const x=document.createElement('button');x.type='button';x.textContent=name;x.onclick=()=>{$('a').value=a;$('b').value=b;compare()};$('try').append(x)}
-$('f').onsubmit=e=>{e.preventDefault();compare()};place(.981);
+const $=id=>document.getElementById(id),D=document.body.dataset,demo=D.demo==='on',checks=D.check==='on',SAME=+D.same,MAYBE=+D.maybe,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const el=(tag,cls,...kids)=>{const x=document.createElement(tag);if(cls)x.className=cls;x.append(...kids);return x},sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const art=(id,cls='')=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS(s.namespaceURI,'use');u.setAttribute('href','#'+id);s.setAttribute('aria-hidden','true');s.setAttribute('class',cls);s.append(u);return s};
+const dice=n=>()=>(n=n*16807%2147483647)/2147483647,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=p=>1-(1-p)**3;
+const chord=s=>Math.sqrt(Math.max(0,2-2*s));                       // the straight line between two meanings: this is what the pond draws
+const pct=s=>[SAME,MAYBE].some(c=>Math.round(s*100)/100>=c!==s>=c)?(s*100).toFixed(1)+'%':Math.round(s*100)+'%';     // never round across a rule
+const secs=ms=>ms<100?'under 0.1 seconds':(ms/1000).toFixed(1)+' seconds';
+const digits=t=>(t.match(/\d+(?:[.,]\d+)*/g)||[]).sort().join(' '),differs=(a,b)=>digits(a)!==digits(b)?'number':'not';
+async function post(url,body){let r;try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}catch{throw Error('The server could not be reached. Please try again.')}
+const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:r.status===422?'Please check the text. It can have up to 300 letters.':'The server is busy or waking up. Please try again in a minute.');return d}
+
+/* Water: a small wave simulation. Every cell is about 4 pixels wide, and the browser smooths it. The floor below bends with the waves. */
+const waters=[],acts=new Map();let raf=0,last=0,rest=0;
+class Water{
+constructor(box,seed){Object.assign(this,{box,seed,seen:false,live:false,last:null});this.cv=box.querySelector('.wet');this.cx=this.cv.getContext('2d',{alpha:false});waters.push(this);
+new IntersectionObserver(e=>{this.seen=e[0].isIntersecting;if(this.seen)wake()}).observe(box);new ResizeObserver(()=>this.size()).observe(box);
+box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect(),k=box.clientWidth/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k,[a,b]=this.last||[x,y],d=Math.hypot(x-a,y-b);this.last=[x,y];for(let i=Math.min(4,Math.ceil(d/14));i>0;i--)this.drop(a+(x-a)/i,b+(y-b)/i,11,Math.min(d,30)*.22)},{passive:true});
+box.addEventListener('pointerleave',()=>this.last=null)}
+size(){const W=this.box.clientWidth,H=this.box.clientHeight,c=this.c=Math.max(4,Math.sqrt(W*H/6e4)),w=Math.ceil(W/c),h=Math.ceil(H/c);if(!W||w===this.w&&h===this.h)return;Object.assign(this,{w,h,a:new Float32Array(w*h),b:new Float32Array(w*h)});this.cv.width=w;this.cv.height=h;this.img=this.cx.createImageData(w,h);this.floor=this.bed();this.draw()}
+bed(){const {w,h,c:cell}=this,k=document.createElement('canvas'),x=k.getContext('2d'),r=dice(this.seed);k.width=w;k.height=h;const g=x.createLinearGradient(0,0,w*.6,h);g.addColorStop(0,'#8fe0d2');g.addColorStop(.5,'#53c3bb');g.addColorStop(1,'#2fa9a8');x.fillStyle=g;x.fillRect(0,0,w,h);
+for(let i=w*h/210;i>0;i--){const s=1+r()**3*6,X=r()*w,Y=r()*h,q=r()*3;for(const [o,col] of [[.7,'rgb(7 82 88/.22)'],[0,['rgb(238 226 190/.34)','rgb(120 178 140/.36)','rgb(230 244 232/.3)','rgb(42 128 126/.3)'][r()*4|0]]]){x.fillStyle=col;x.beginPath();x.ellipse(X+o,Y+o,s,s*.72,q,0,7);x.fill()}}
+const d=x.getImageData(0,0,w,h).data,T=6.2832,n=.005;
+for(let y=0,j=0;y<h;y++)for(let X=0;X<w;X++,j+=4){const p=X*cell/520*T%T-250,q=y*cell/520*T%T-250;let i=p,l=q,s=1;for(let m=1;m<5;m++){const t=(4+this.seed)*(1-3.5/m),a=p+Math.cos(t-i)+Math.sin(t+l);l=q+Math.sin(t-l)+Math.cos(t+i);i=a;s+=1/Math.hypot(p/(Math.sin(i+t)/n),q/(Math.cos(l+t)/n))}
+const v=Math.min(1,Math.abs(1.17-(s/4)**1.4)**8)*74;d[j]+=v;d[j+1]+=v*.92;d[j+2]+=v*.8}return d}
+drop(x,y,r,power){if(calm||!this.w)return;const {w,h,c,a}=this;x/=c;y/=c;r/=c;for(let j=Math.max(1,y-r|0);j<=Math.min(h-2,y+r);j++)for(let i=Math.max(1,x-r|0);i<=Math.min(w-2,x+r);i++){const d=((i-x)**2+(j-y)**2)/(r*r);if(d<1)a[j*w+i]-=power*(1-d)}this.live=true;wake()}
+step(){const {a,b,w,h}=this;let top=0;for(let y=1;y<h-1;y++)for(let i=y*w+1,e=i+w-2;i<e;i++){let v=((a[i-1]+a[i+1]+a[i-w]+a[i+w])*.5-b[i])*.978;if(v<.03&&v>-.03)v=0;b[i]=v;if(v>top)top=v}this.a=b;this.b=a;this.live=top>.2;if(!this.live){a.fill(0);b.fill(0)}}
+slope(x,y){const {a,w,h,c}=this,i=clamp(y/c|0,1,h-2)*w+clamp(x/c|0,1,w-2);return[a[i-1]-a[i+1],a[i-w]-a[i+w]]}
+draw(){const {a,w,h,floor:f,img}=this,p=img.data;for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i++){const j=i*4;let k=j,L=0;if(x&&y&&x<w-1&&y<h-1){const u=a[i-1]-a[i+1],v=a[i-w]-a[i+w];if(u||v){k=(clamp(y+Math.round(v*.4),0,h-1)*w+clamp(x+Math.round(u*.4),0,w-1))*4;L=-(u+v)*5;if(L>30)L+=(L-30)*.8}}p[j]=f[k]+L;p[j+1]=f[k+1]+L;p[j+2]=f[k+2]+L;p[j+3]=255}this.cx.putImageData(img,0,0)}}
+
+/* One clock for everything that moves. It stops when nothing does. */
+const wake=()=>{if(!raf&&!document.hidden)raf=requestAnimationFrame(tick)};
+document.addEventListener('visibilitychange',()=>{last=0;wake()});
+function tick(t){raf=0;const ms=last?Math.min(50,t-last):16;last=t;rest+=ms;const n=Math.min(3,rest/16.6|0);rest%=16.6;let on=false;
+for(const w of waters)if(w.live){if(!w.seen){w.live=false;w.a.fill(0);w.b.fill(0);w.draw();continue}for(let i=0;i<n&&w.live;i++)w.step();if(n)w.draw();on=true}
+for(const [k,a] of [...acts]){a.t+=ms;const p=Math.min(1,a.t/a.ms);a.fn(p);if(p===1){if(acts.get(k)===a)acts.delete(k);a.done(true)}on=true}
+if(drift(ms/16.6))on=true;if(on)wake();else last=0}
+function go(key,ms,fn){acts.get(key)?.done(false);acts.delete(key);return new Promise(done=>{if(calm){fn(1);return done(true)}acts.set(key,{t:0,ms,fn,done});wake()})}
+
+/* The pond. Distances from the newest question are exact; the angles are chosen so that the pads fit together. */
+const pond=$('pond'),lake=new Water(pond,3),box=e=>{const a=e.getBoundingClientRect(),b=pond.getBoundingClientRect();return{x:a.left-b.left,y:a.top-b.top,w:a.width,h:a.height}};
+let pads=[],cur=null,hint=null,busy=false,mid={x:0,y:0},K=300,W=0,shoreY=600,ids=0,rule={n:SAME,o:MAYBE};
+const links=new Map(),stone={x:0,y:0,tx:0,ty:0,vx:0,vy:0,on:false},ring={n:0,o:0},key=(a,b)=>Math.min(a.id,b.id)+'-'+Math.max(a.id,b.id),edge=x=>shoreY+Math.sin(x*.006+.6)*12+Math.sin(x*.0171+2)*6;
+const link=p=>!cur||p===cur.pad?null:cur.pad?links.get(key(cur.pad,p)):cur.scores.get(p),counts=(l,n=rule.n)=>l&&l.same&&l.s>=n,focus=()=>cur?.pad||stone;
+function arrange(){W=pond.clientWidth;const f=box($('free0')),R=W<700?50:W>1700?80:64,low=v=>v>0?v*v:0;mid={x:f.x+f.w/2,y:f.y+f.h/2};K=Math.min(clamp(W*.258,330,460),Math.min(f.w,f.h)/2/chord(MAYBE)*.94);shoreY=$('shore').offsetTop+22;
+const r1=K*chord(rule.n),r2=K*chord(rule.o),walls=[...pond.querySelectorAll('.block')].filter(e=>!e.hidden).map(box),others=pads.filter(p=>p!==cur?.pad);walls.push({x:mid.x-46,y:mid.y-r1-16,w:92,h:32});if(checks)walls.push({x:mid.x-70,y:mid.y+r2-16,w:140,h:32});
+for(const p of pads){p.r=R;p.b.style.setProperty('--r',R+'px')}const me=focus();me.tx=mid.x;me.ty=mid.y;
+const cost=(p,x,y)=>{let c=low(R+10-x)+low(x+R+10-W)+low(R+10-y)+low(y+R+16-edge(x));for(const o of walls)c+=low(R+12-Math.hypot(x-clamp(x,o.x,o.x+o.w),y+9-clamp(y+9,o.y,o.y+o.h)));
+for(const q of others)if(q!==p){const d=Math.hypot(x-q.tx,y-q.ty),l=links.get(key(p,q));c+=low(2*R+10-d)+(l?(d-K*chord(l.s))**2*.02:0)}return c+Math.hypot(x-p.x,y-p.y)*.3};
+for(let round=0;round<6;round++)for(const p of others){const l=link(p),far=l?K*chord(l.s):K,least=r2+R*.5;let best=1/0;for(let i=0;i<40;i++)for(const q of l&&l.s>=rule.o?[1]:[1,.9,.8,.7,.6]){const d=q===1?far:Math.max(far*q,Math.min(far,least)),x=mid.x+Math.cos(i*.157)*d,y=mid.y+Math.sin(i*.157)*d,c=cost(p,x,y)+(1-q)*300;if(c<best){best=c;p.tx=x;p.ty=y}}}
+if(calm)for(const o of [stone,...pads]){o.x=o.tx;o.y=o.ty}if(ring.n>1&&!acts.has('ring'))spread(400);label();settle();wake();if(calm)drift(1)}
+function drift(dt){let on=false;for(const o of [stone,...pads]){const dx=o.tx-o.x,dy=o.ty-o.y;if(Math.abs(dx)+Math.abs(dy)+Math.abs(o.vx)+Math.abs(o.vy)>.3){o.vx=(o.vx+dx*.014*dt)*.86**dt;o.vy=(o.vy+dy*.014*dt)*.86**dt;o.x+=o.vx*dt;o.y+=o.vy*dt;on=true;if(Math.hypot(o.vx,o.vy)>1.5&&(o.b||o.on))lake.drop(o.x,o.y,16,.7)}else{o.x=o.tx;o.y=o.ty;o.vx=o.vy=0}
+const [u,v]=lake.live?lake.slope(o.x,o.y):[0,0];if(o.b)o.b.style.transform=`translate(${o.x-u*2}px,${o.y-v*2}px)`;else if(o.on)$('peb').style.transform=`translate(${o.x-u*2}px,${o.y-v*2}px)`}circles();return on}
+function circles(){const f=focus();for(const c of $('rings').querySelectorAll('circle')){c.setAttribute('cx',f.x);c.setAttribute('cy',f.y);c.setAttribute('r',ring[c.getAttribute('class')])}
+$('b1').hidden=$('b2').hidden=!cur||ring.n<24;$('b1').style.transform=`translate(${f.x}px,${f.y-ring.n}px)`;$('b2').style.transform=`translate(${f.x}px,${f.y+ring.o}px)`;const t=ring.n>24&&(hint&&hint!==cur?.pad?hint:cur?.near);$('thread').setAttribute('d',t&&pads.includes(t)?`M${f.x} ${f.y}L${t.x} ${t.y}`:'')}
+const spread=ms=>{const a={...ring};return go('ring',ms,p=>{ring.n=a.n+(K*chord(rule.n)-a.n)*ease(p);ring.o=a.o+((checks?K*chord(rule.o):0)-a.o)*ease(p);circles()})};
+function label(){for(const p of pads){const l=link(p);p.pill.hidden=!l;p.b.classList.toggle('in',!!counts(l));if(l)p.pill.textContent=pct(l.s)+(l.same||l.s<MAYBE?'':differs(cur.q,p.q)==='number'?', other number':', “not” differs')}
+for(const [b,v,t] of [['b1',rule.n,rule.n===SAME?' same':' same?'],['b2',rule.o,rule.o===MAYBE?' small AI checks':' small AI checks?']]){$(b).firstChild.textContent=Math.round(v*100)+'%'+t;$(b).setAttribute('aria-valuenow',Math.round(v*100))}}
+
+/* The animals */
+const zoo={frog:{s:.56},bird:{s:.3},fly:{s:.62}};
+function put(n,x,y,s,turn=0){Object.assign(zoo[n],{x,y});$(n).style.transform=`translate(${x}px,${y}px) rotate(${turn}deg) scale(${s})`}
+function home(n){const h=pond.querySelector(`[data-of=${n}]`);if(!h.offsetParent)return{x:W+90,y:80,s:.6};const b=box(h);return{x:b.x+24,y:b.y+22,s:zoo[n].s}}
+const settle=()=>{for(const n in zoo)if(!zoo[n].out){const h=home(n);put(n,h.x,h.y,h.s)}};
+function move(n,to,ms,big=1,hop=0){const z=zoo[n],a={x:z.x,y:z.y,s:z.now??z.s},turn=Math.atan2(to.y-a.y,to.x-a.x)*57.3+90;z.out=true;return go(n,ms,p=>{const e=n==='frog'?p:p*p*(3-2*p);z.now=a.s+(big-a.s)*e;const bow=n==='bird'?Math.sin(p*3.14)*60:0;put(n,a.x+(to.x-a.x)*e+bow,a.y+(to.y-a.y)*e-Math.sin(p*3.14)*hop*.35,z.now+Math.sin(p*3.14)*hop/160,p<1?turn:0);if(z.cargo){const c=$('leaf');c.style.transform=`translate(${z.x}px,${z.y}px)`}})}
+async function back(n){const h=home(n);$(n).classList.remove('hop');await move(n,h,n==='frog'?520:900,h.s,n==='frog'?60:0);zoo[n].out=false;zoo[n].now=undefined;$(n).classList.remove('up');if(n==='bird')$('bird').classList.add('rest');settle()}
+const carry=(n,on)=>{zoo[n].cargo=on;$('leaf').toggleAttribute('hidden',!on)};
+async function frogFetches(from,to){const f=$('frog');f.classList.add('hop');await move('frog',from,560,1,90);lake.drop(from.x,from.y,22,7);f.classList.remove('hop');carry('frog',true);await (calm?0:sleep(160));f.classList.add('hop');await move('frog',{x:to.x+4,y:to.y-8},480,1,70);lake.drop(to.x,to.y,22,8);carry('frog',false);back('frog')}
+function birdLeaves(){const b=$('bird');b.classList.remove('rest');b.classList.add('up');return move('bird',{x:W+170,y:-130},1100,1)}
+async function birdReturns(to,full){zoo.bird.x=W*.5;zoo.bird.y=-150;carry('bird',full);await move('bird',to,1000,1);if(full)lake.drop(to.x,to.y,20,9);carry('bird',false);back('bird')}
+
+/* Pads = saved answers. A flower on a pad = that answer was used again and nobody paid. */
+function grow(q,a,at){const text=el('span','',q.length>58?q.slice(0,55).trim()+'…':q),face=art('pad','face'),b=el('button','pad',face,el('span','q',text)),p={id:++ids,q,a,uses:0,x:at.x,y:at.y,tx:at.x,ty:at.y,vx:0,vy:0,b,pill:el('span','pill')};
+face.style.rotate=-100-ids*37%30+'deg';p.pill.hidden=true;b.type='button';b.append(p.pill);b.onclick=()=>open(p);b.onpointerenter=b.onfocus=()=>{hint=p;circles()};b.onpointerleave=b.onblur=()=>{hint=null;circles()};p.li=el('li','',b);$('pads').append(p.li);if(!calm)b.animate([{scale:0},{scale:1.08,offset:.7},{scale:1}],{duration:700,easing:'ease-out'});pads.push(p);return p}
+function bloom(p){p.uses++;if(p.uses>5)return;const f=art('flower','fl'),t=[-.95,.95,2.2,0,3.1][p.uses-1];f.style.left=50+Math.cos(t)*49+'%';f.style.top=50+Math.sin(t)*49+'%';p.b.append(f);if(!calm)f.animate([{scale:0,rotate:'-90deg'},{scale:1,rotate:'0deg'}],{duration:600,easing:'ease-out'})}
+function tell(...kids){const t=$('tell'),was=t.hidden;t.hidden=false;t.replaceChildren(...kids);if(was)arrange()}
+const from=(id,text)=>el('p','from',art(id),el('span','',text)),bold=(tag,text)=>el(tag,'',text);
+function open(p){if(busy)return;stone.on=false;$('peb').toggleAttribute('hidden',true);rule={n:SAME,o:MAYBE};cur={q:p.q,pad:p};tell(from('pad','A saved answer'),bold('h3',p.q),bold('p',p.a||'No AI is connected here, so there is no answer to show.'),el('p','small',(p.uses?`Used again ${p.uses===1?'once':p.uses+' times'}, and nobody paid. `:'')+(pads.length>1?'The distances are now measured from this pad.':'')));arrange();spread(500)}
+
+/* What if the rings were bigger? Worked out from the numbers on the pads, nothing is asked. */
+function whatIf(which,v){if(busy||!cur)return;v=Math.round(clamp(v,which==='n'?.61:.6,which==='n'?.99:.98)*100)/100;if(v===rule[which])return;rule[which]=v;if(which==='n')rule.o=Math.min(rule.o,v-.01);else rule.n=Math.max(rule.n,v+.01);label();spread(120);
+const all=pads.filter(p=>link(p)),same=all.filter(p=>counts(link(p))),maybe=all.filter(p=>link(p).same&&link(p).s>=rule.o&&!same.includes(p)),back=el('button','act','Back to the real rule');back.onclick=()=>{rule={n:SAME,o:MAYBE};spread(400);label();cur.pad?open(cur.pad):cur.show?.();$('b1').focus()};
+tell(from('flower',`What if ${Math.round(rule.n*100)}% alike was enough?`),bold('h3',!all.length?'There is no other pad to measure yet':same.length?`${same.length} of ${all.length} would count as the same`:'No other pad would count as the same'),
+...(same.length?[bold('p','They would get one answer: '+[cur.q,...same.map(p=>p.q)].map(q=>`“${q}”`).join(', '))]:[]),...(checks&&maybe.length?[bold('p',`The small AI would check ${maybe.length} more.`)]:[]),
+...(rule.n<=.92?[bold('p','Careful: “How do I log in?” and “How do I log out?” are 92% alike, so this rule would mix them up.')]:[]),el('p','small',`Only a what-if, from the numbers on the pads. The real rule here is ${Math.round(SAME*100)}%${checks?`, and the small AI checks from ${Math.round(MAYBE*100)}%`:''}.`),back)}
+for(const [id,w] of [['b1','n'],['b2','o']]){const b=$(id);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);b.held=true};b.onpointermove=e=>{if(!b.held)return;const p=pond.getBoundingClientRect(),f=focus(),d=Math.hypot(e.clientX-p.left-f.x,e.clientY-p.top-f.y);whatIf(w,1-(d/K)**2/2)};b.onpointerup=b.onpointercancel=()=>b.held=false;
+b.onkeydown=e=>{const s={ArrowUp:.01,ArrowRight:.01,ArrowDown:-.01,ArrowLeft:-.01}[e.key];if(s){e.preventDefault();whatIf(w,rule[w]+s)}}}
+
+/* Throwing in a question */
+const times=[];
+function lock(on){busy=on;for(const b of pond.querySelectorAll('.peb,#send'))b.setAttribute('aria-disabled',on);$('send').textContent=on?'Wait…':'Throw it in'}
+async function toss(a,b){const s=$('peb');s.removeAttribute('hidden');stone.on=false;await go('peb',620,p=>s.style.transform=`translate(${a.x+(b.x-a.x)*p}px,${a.y+(b.y-a.y)*p-Math.sin(p*3.14)*70}px) rotate(${p*200}deg) scale(${1+Math.sin(p*3.14)*.7})`);Object.assign(stone,{x:b.x,y:b.y,vx:0,vy:0,on:true});lake.drop(b.x,b.y,20,24)}
+async function ask(q,start,land){q=q.trim();if(busy)return;if(!/[\p{L}\p{N}_]/u.test(q)){tell(from('no','Nothing thrown in'),bold('p','Please type a question first.'));return}
+lock(true);document.body.classList.remove('fresh');document.body.classList.add('started');rule={n:SAME,o:MAYBE};const mine=cur={q,pad:null,scores:new Map()},t0=performance.now();let took,done=false,left=false,looked=null;
+const reply=demo?post('api/demo',{question:q}).finally(()=>{took=performance.now()-t0;done=true}):null;reply?.catch(()=>{});
+const clock=el('span','','');clock.setAttribute('aria-hidden','true');const doing=bold('p','The frog looks for a saved answer.'),status=el('p','from',art('frogS'),el('span','','Looking in the pond ',clock));tell(status,bold('h3',q),doing);$('peb').toggleAttribute('hidden',true);stone.on=false;
+Object.assign(ring,{n:0,o:0});await new Promise(r=>setTimeout(r,30));arrange();const see=pond.getBoundingClientRect(),f=box($('free0'));if(see.top+f.y<-20||see.top+f.y+f.h>innerHeight)scrollTo({top:scrollY+see.top+Math.max(0,f.y-90),behavior:calm?'auto':'smooth'});
+const beat=setInterval(()=>{clock.textContent=Math.round((performance.now()-t0)/1000)+' s';if(stone.on)lake.drop(stone.x,stone.y,17,20)},1000);
+// The map waits until the answer is there, or until the AI is surely busy with it, so that it doesn't slow down the measured time.
+const map=pads.length?(reply?Promise.race([reply.catch(()=>{}),sleep(700)]):sleep(0)).then(()=>post('api/map',{texts:[q,...pads.map(p=>p.q)]})).then(m=>{pads.forEach((p,i)=>{mine.scores.set(p,{s:m.scores[0][i+1],same:m.same_details[0][i+1]});pads.forEach((r,j)=>j>i&&links.set(key(p,r),{s:m.scores[i+1][j+1],same:m.same_details[i+1][j+1]}))});
+const best=closest(mine);if(best){mine.near=best;if(checks&&best.l.s>=MAYBE&&best.l.s<SAME&&best.l.same)looked=look(best)}arrange()}).catch(()=>{}):Promise.resolve();
+let bird=0,small=false;const depart=()=>{if(done||!demo)return;if(looked&&!small){small=true;status.replaceChildren(art('flyS'),el('span','','Asking the small AI ',clock));doing.textContent='Alike, but not clearly the same. A small AI checks whether one answer fits both.';bird=setTimeout(depart,2600);return}left=true;status.replaceChildren(art('birdS'),el('span','','Asking the AI ',clock));doing.textContent=(small?'No “yes” so far':'No saved answer came back')+', so the bird asks the paid AI. This can take 6 seconds or more.';birdLeaves()};bird=setTimeout(depart,1500);
+await toss(start,land||mid);if(land)arrange();spread(800);
+try{const d=reply?await reply:(await map,closest(mine)&&counts(link(closest(mine)),SAME)?{from:'memory',match:'similar',saved:true,answer:closest(mine).a}:{from:'ai',match:'none',saved:true});clearTimeout(bird);clearInterval(beat);
+const memory=d.from==='memory',hit=memory&&(demo?pads.find(p=>p.a===d.answer):closest(mine));if(demo){times.push({memory,ms:took});tally()}
+const why=el('p','small',''),show=mine.show=()=>tell(from(memory?'frogS':'birdS',demo?`${memory?'From memory':'From the AI'} in ${secs(took)}`:memory?'The cache would reuse this':'The cache would ask the AI'),bold('h3',q),bold('p',d.answer||(demo?'':memory?'The saved answer would come back at once, and nobody would pay.':'No AI is connected here, so there is no new answer to show.')),why);show();
+await Promise.race([map,sleep(9000)]);why.textContent=reason(mine,d,hit,memory);
+await looked;if(memory){if(d.match==='checked'&&looked){$('fly').lastChild.hidden=false;if(!calm)await sleep(700)}if(left)back('bird');await frogFetches(hit||{x:W-30,y:120},stone);if(hit)bloom(hit);else{const p=become(mine,d.answer);p.theirs=true;bloom(p)}}
+else{if(!left)await birdLeaves();await birdReturns(stone,true);if(d.saved)become(mine,d.answer)}arrange();circles()}
+catch(e){clearTimeout(bird);clearInterval(beat);tell(from('no','No answer'),bold('h3',q),bold('p',e.message),...(pads.length?[el('p','small','Nothing was saved. The pads still work.')]:[]));$('q').value=q;$('peb').toggleAttribute('hidden',true);stone.on=false;if(left)birdReturns({x:mid.x,y:mid.y},false);cur=pads.length?{q:pads.at(-1).q,pad:pads.at(-1)}:null;arrange();spread(300);if(!cur)Object.assign(ring,{n:0,o:0})}
+finally{$('fly').lastChild.hidden=true;if(zoo.fly.out)back('fly');lock(false);next()}}
+function become(m,a){m.near=null;stone.on=false;$('peb').toggleAttribute('hidden',true);const p=grow(m.q,a,stone);for(const [r,l] of m.scores)links.set(key(p,r),l);m.pad=p;while(pads.length>(W<700?5:7)){const o=pads.shift();o.li.remove()}return p}
+function closest(m){let best=null;for(const [p,l] of m.scores)if(pads.includes(p)&&(!best||l.s>best.l.s))best=Object.assign(p,{l});return best}
+async function look(p){const f=$('fly');f.classList.add('up');await move('fly',{x:(p.tx+mid.x)/2,y:(p.ty+mid.y)/2-30},900,1);f.classList.remove('up')}
+function reason(m,d,hit,memory){const p=closest(m),l=p?.l,how=p&&pct(l.s)+' alike';
+if(memory){if(!hit)return d.match==='checked'?'The small AI said that it means the same as something that was asked here in the last hour. Their words stay private, so this pad shows yours.':'Someone already asked this in the last hour. Their words stay private, so this pad shows yours.';const h=m.scores.get(hit);
+return d.match==='exact'?'These are the same words as before.':d.match==='checked'?`${h?pct(h.s)+' alike. ':''}The small AI said yes: one answer fits both questions.`:`${h?pct(h.s)+' alike. ':''}From ${Math.round(SAME*100)}% it counts as the same question.`}
+const end=d.saved?demo?' The new answer is now saved on a pad.':'':' This answer may be incomplete, so it was not saved.';if(!p)return(demo?'No saved answer was close enough, so the AI was paid once.':'There is nothing in the pond yet.')+end;
+return(l.s>=MAYBE&&!l.same?`${how}, but ${differs(m.q,p.q)==='number'?'the number is different':'only one of them says “not”'}, so the saved answer is refused.`:l.s>=SAME?`${how}, but that saved answer is gone by now.`:l.s>=MAYBE?checks?`Your closest question is ${how}. The small AI did not say yes, so its answer is not reused.`:`Your closest question is ${how}. ${Math.round(SAME*100)}% is needed.`:`Your closest question is only ${how}. That is too far away for its answer.`)+end}
+function tally(){for(const [k,m] of [['free',true],['paid',false]]){const t=times.filter(x=>x.memory===m);$(k).textContent=t.length;$(k+'time').textContent=t.length?`${t.length>1?'about ':''}${secs(t.reduce((a,x)=>a+x.ms,0)/t.length).replace('seconds','s')}`:''}ready()}
+
+/* Stones on the shore: tap one, or drag it into the water */
+[['Start here: ask something','How do I reset my password?'],['Now ask it a little differently','how will i reset password'],['Ask it in other words','What should I do if I forgot my password?'],['Ask what only looks similar','How do I change my username?']].forEach(([name,q],i)=>{const b=el('button','peb',el('small','',name),q),li=el('li','',b);b.type='button';b.style.setProperty('--c',['#f8f5ee','#e7ece6','#f3ebdc','#e3eaea'][i]);let at=null,moved=false;
+const throwIt=(start,land)=>{if(busy)return;li.classList.add('gone');b.firstChild.textContent='Throw it in again';next();ask(q,start,land)};
+b.onpointerdown=e=>{if(busy||e.button)return;at=[e.clientX,e.clientY];moved=false;b.setPointerCapture(e.pointerId)};
+b.onpointermove=e=>{if(!at)return;const x=e.clientX-at[0],y=e.clientY-at[1];if(moved||Math.hypot(x,y)>7){moved=true;b.classList.add('held');b.style.transform=`translate(${x}px,${y}px) scale(.94)`}};
+b.onpointerup=b.onpointercancel=e=>{if(!at)return;at=null;b.classList.remove('held');b.style.transform='';if(!moved)return;const p=pond.getBoundingClientRect(),x=e.clientX-p.left,y=e.clientY-p.top;if(e.type==='pointerup'&&y>0&&y<edge(x))throwIt({x,y:y-30},{x,y})};
+b.onclick=()=>{if(moved){moved=false;return}const o=box(b);throwIt({x:o.x+o.w/2,y:o.y+20})};$('stones').append(li)});
+function next(){const li=[...$('stones').children],n=li.find(x=>!x.classList.contains('gone'));li.forEach(x=>x.classList.toggle('next',x===n));$('more').hidden=!!n;arrange()}
+$('ask').onsubmit=e=>{e.preventDefault();const o=box($('send'));ask($('q').value,{x:o.x+o.w/2,y:o.y})};
+
+/* Everything on dry land is painted once */
+const greens=['#5f9a3f','#7fb84e','#4b8540','#9acb62'];
+function paper(cv){const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,devicePixelRatio||1),c=cv.getContext('2d');cv.width=w*d;cv.height=h*d;c.scale(d,d);return[c,w,h]}
+function rock(c,x,y,s,r){const q=r()*.8-.4,col=['#f4f1e8','#dfe3da','#e9dfca','#cfd8d4'][r()*4|0],o=(dx,dy,k,f)=>{c.fillStyle=f;c.beginPath();c.ellipse(x+dx*s,y+dy*s,s*k,s*k*.74,q,0,7);c.fill()};o(.22,.3,1,'rgb(50 60 40/.24)');o(0,0,1,'#b9bcae');o(-.05,-.09,.92,col);o(-.3,-.3,.34,'rgb(255 255 255/.6)')}
+function blades(c,x,y,n,len,a,b,r){const all=[...Array(n)].map((_,i)=>{const t=a+(b-a)*(i+r())/n,l=len*(.55+r()*.45);return[Math.cos(t)*l,Math.sin(t)*l,(r()-.5)*l*.4,3+r()*3.5,greens[r()*4|0],r()*16-8]});for(const s of [1,0])for(const [X,Y,k,w,col,o] of all){const p=x+o+s*12,q=y+s*17;c.fillStyle=s?'rgb(7 72 78/.2)':col;c.beginPath();c.moveTo(p-w,q);c.quadraticCurveTo(p+X*.5+k-w,q+Y*.5,p+X,q+Y);c.quadraticCurveTo(p+X*.5+k+w,q+Y*.5,p+w,q);c.fill()}}
+function grains(c,w,y,h,r){for(let i=w*(h-y)/900;i>0;i--){c.fillStyle=r()<.5?'rgb(150 122 70/.35)':'rgb(255 255 255/.7)';c.beginPath();c.arc(r()*w,y+r()*(h-y),.7+r()*1.1,0,7);c.fill()}}
+function shore(){const [c,w,h]=paper(pond.querySelector('.dry')),r=dice(11),line=(o,f)=>{c.beginPath();c.moveTo(0,h+9);for(let x=0;x<=w+12;x+=12)c.lineTo(x,edge(x)+o);c.lineTo(w+12,h+9);c.fillStyle=f;c.fill()};
+line(-38,'rgb(223 245 234/.28)');line(-18,'rgb(223 245 234/.42)');line(-5,'#fffdf4');line(0,'#d8c79f');line(15,'#efe3c8');grains(c,w,shoreY+34,h,r);for(let i=0;i<w/46;i++){const x=r()*w;rock(c,x,edge(x)+(r()-.62)*34,3+r()**2*13,r)}
+blades(c,w+6,-6,w<900?9:30,w<900?90:250,1.75,3,r);if(w>=900){blades(c,-4,edge(0)+4,18,150,-1.5,-.1,r);blades(c,w+4,edge(w)+8,14,120,-3,-1.7,r);rock(c,w*.985,edge(w)+16,26,r);rock(c,30,edge(20)+22,22,r)}}
+function sand(cv,i){const [c,w,h]=paper(cv),r=dice(29+i*7);grains(c,w,0,h,r);if(w>1240)for(let k=0;k<7;k++)rock(c,(r()<.5?0:w-60)+r()*60,r()*h,5+r()*16,r);else for(let k=0;k<5;k++)rock(c,r()*w,h-8-r()*16,3+r()*8,r);if(w>900){blades(c,w+4,h*.9,16,110,-3,-1.8,r);if(i%2)blades(c,-4,h*.3,12,90,-1.2,.2,r)}}
+
+/* Two pads you can type on */
+const cove=new Water($('cove'),8);let pairNo=0,pairAt=0,typing,pair={score:.981,same_details:true,checked:null,first:$('a').value,second:$('b').value},sure=true;
+function gap(){const f=$('f'),flat=innerWidth>=900,L=flat?f.clientWidth:f.clientHeight,size=flat?262:172,G=L-2*size,g=s=>G*clamp(chord(s)/chord(.42),0,1),at=flat?169:Math.min(165,f.clientWidth/2-33),d=g(pair.score),xy=(p,o=0)=>flat?[size+p,at+o]:[at+o,size+p];
+$('pb').style.transform=flat?`translate(${size+d}px)`:`translateY(${size+d}px)`;const line=(p,q)=>{const a=xy(p),b=xy(q);return`M${a}L${b}`},[a,b,c,e]=$('rope').children;a.setAttribute('d',line(0,G+40));b.setAttribute('d',line(g(SAME)+12,G+40));c.setAttribute('d',line(6,g(SAME)));e.setAttribute('d',[SAME,MAYBE].map(s=>flat?`M${size+g(s)} 26V${at}`:`M${at} ${size+g(s)}H${at*2+6}`).join(''));
+for(const [t,s] of [['t1',SAME],['t2',MAYBE]]){const [x,y]=flat?[size+g(s),14]:[at*2+31,size+g(s)];$(t).style.left=x+'px';$(t).style.top=y+'px'}$('t1').textContent=Math.round(SAME*100)+'% same';$('t2').textContent=Math.round(MAYBE*100)+'% unsure';const [x,y]=xy(d/2);$('gap').style.left=x+'px';$('gap').style.top=y+'px';$('gap').textContent=pct(pair.score)}
+function judge(){const d=pair,s=d.score,need=d.same_details&&s>=MAYBE&&s<SAME&&checks,reuse=d.same_details&&(s>=SAME||d.checked===true),wait=need&&!sure,kind=differs(d.first,d.second);
+$('v').textContent=wait?'Not sure yet':reuse?'Reuse the saved answer':'Ask the AI again';$('why').textContent=wait?'They look alike, but the score alone can\'t tell. Press “Decide” to ask the small AI.':reuse?d.checked?'They are worded differently, but one answer fits both.':'They mean the same thing, so the second one costs nothing.':!d.same_details?'The right answer may be different too, however alike they look.':need?d.checked===false?'They look alike, but one answer does not fit both.':'They look alike, but the small AI could not say. To be safe, the saved answer is not reused.':'They are not close enough to be sure that one answer fits both.';
+const rows=[[d.same_details?'yes':'no',d.same_details?'No different numbers, and no extra “not”.':kind==='number'?'The numbers are different.':'Only one of them says “not” or “never”.'],[s>=SAME?'yes':need?'dot':'no',s>=SAME?`${pct(s)} alike. From ${Math.round(SAME*100)}% it counts as the same.`:need?`${pct(s)} alike. That is not sure enough, so a small AI decides.`:s>=MAYBE?`${pct(s)} alike. ${Math.round(SAME*100)}% is needed.`:`${pct(s)} alike. That is too far apart.`]];
+if(checks)rows.push(!need?['dot','The small AI is not needed here.']:!sure?['dot','The small AI has not been asked yet.']:d.checked===true?['yes','The small AI said yes.']:d.checked===false?['no','The small AI said no.']:['dot','The small AI gave no clear answer, or it has reached its free limit.']);
+$('trace').replaceChildren(...rows.map(([m,t])=>el('li','',art(m),el('span','',t))));gap()}
+async function compare(full){const first=$('a').value.trim(),second=$('b').value.trim(),n=++pairNo;clearTimeout(typing);if(!first||!second)return;pairAt=Date.now();$('go').setAttribute('aria-disabled',full);if(full){$('v').textContent='Comparing…';$('why').textContent=checks?'If they only look alike, the small AI is asked too. That can take a few seconds.':'';$('go').textContent='Wait…'}
+try{const d=await post(full?'api/compare':'api/map',full?{first,second}:{texts:[first,second]});if(n!==pairNo)return;pair={first,second,score:full?d.score:d.scores[0][1],same_details:full?d.same_details:d.same_details[0][1],checked:full?d.checked:null};sure=full;judge();const b=$('pb').getBoundingClientRect(),o=$('cove').getBoundingClientRect();cove.drop(b.left-o.left+b.width/2,b.top-o.top+b.height/2,60,8)}
+catch(e){if(n===pairNo){$('v').textContent='That didn\'t work';$('why').textContent=e.message;$('trace').replaceChildren()}}finally{if(n===pairNo){$('go').setAttribute('aria-disabled',false);$('go').textContent='Decide'}}}
+for(const t of [$('a'),$('b')]){t.oninput=()=>{clearTimeout(typing);typing=setTimeout(compare,Math.max(900,3000-Date.now()+pairAt),false)};t.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('f').requestSubmit()}}}
+$('f').onsubmit=e=>{e.preventDefault();if($('go').getAttribute('aria-disabled')!=='true')compare(true)};
+for(const [name,a,b] of [['Other words','How do I cancel my subscription?','I want to stop my subscription'],['One word off','How do I unblock my card?','How do I unblock my account?'],['Different number','Can I get a refund after 30 days?','Can I get a refund after 60 days?'],['One word flips it','Is my loan approved?','Is my loan not approved?'],['Different topic','How do I reset my password?','What are your opening hours?']]){const x=el('button','peb',name);x.type='button';x.onclick=()=>{$('a').value=a;$('b').value=b;compare(true)};$('tricky').append(x)}
+
+/* What it saves: the shares are the README's simulated ones */
+const pool=new Water(document.querySelector('#pool .water'),5),per=[100,200,500,1000,2000,5000,10000,20000,50000,100000,200000,500000,1000000],cents=[.0001,.0002,.0005,.001,.002,.005,.01,.02,.05],shares=[['A little',28.9,29.8],['Medium',50.2,50.7],['A lot',73,73.5]],cash=v=>'$'+v.toLocaleString('en-US',{maximumFractionDigits:v<100?2:0,minimumFractionDigits:v<100?2:0});
+shares.forEach(([n],i)=>{const x=el('input');x.type='radio';x.name='often';x.value=i;x.checked=i===1;$('often').append(el('label','',x,n))});
+function save(){const n=per[$('perday').value],p=cents[$('each').value],[,only,share]=shares[document.querySelector('[name=often]:checked').value],all=n*p*30;$('o1').textContent=n.toLocaleString('en-US');$('o2').textContent='$'+p;$('perday').setAttribute('aria-valuetext',n);$('each').setAttribute('aria-valuetext','$'+p);$('kept').textContent=cash(all*share/100);$('still').textContent=cash(all*(1-share/100));
+$('exact').textContent=`Here it saves ${share}% of the cost. Exact repeats alone would save ${only.toFixed(1)}%.`;pool.box.style.scale=Math.sqrt(1-share/100);pool.drop(pool.box.clientWidth*.5,pool.box.clientHeight*.4,40,9)}
+for(const x of [$('perday'),$('each'),$('often')])x.addEventListener('input',save);
+
+/* The race, with the real times of this visit */
+const stream=new Water(document.querySelector('.race'),6),pick=m=>times.findLast(t=>t.memory===m);
+function ready(){const m=pick(true),a=pick(false);$('racetext').textContent=!demo?'This needs an AI, and none is connected to this page.':m&&a?`Your last answer from memory took ${secs(m.ms)}. Your last answer from the AI took ${secs(a.ms)}. Watch what that feels like.`:`The race uses the real waiting times of your own visit. ${m||a?`Still missing: an answer from ${m?'the AI':'memory'}.`:'Throw two questions into the pond first.'}`;$('race').textContent=m&&a||!demo?'Start the race':'Go to the pond';$('race').hidden=!demo}
+$('race').onclick=async()=>{const m=pick(true),a=pick(false);if(!m||!a){pond.scrollIntoView({behavior:calm?'auto':'smooth'});pond.querySelector('.next .peb,#q')?.focus({preventScroll:true});return}
+const all=Math.max(m.ms,a.ms),run=[[1,m.ms],[2,a.ms]];$('end1').textContent='Memory';$('end2').textContent='AI';$('runner2').classList.add('up');
+if(await go('race',all,p=>{for(const [n,ms] of run){const r=$('runner'+n),q=Math.min(1,p*all/ms),l=r.parentNode,x=q*(l.clientWidth-r.clientWidth);r.style.transform=`translate(${x}px,${n===1&&q<1?-Math.abs(Math.sin(q*12))*22:0}px)`;if(q<1)stream.drop(l.offsetLeft+x+40,l.offsetTop+l.parentNode.offsetTop+50,14,1.4);else $('end'+n).textContent=secs(ms)}$('clock').textContent=calm?'':(p*all/1000).toFixed(1)+' seconds'})){$('runner2').classList.remove('up');const n=Math.round(a.ms/Math.max(50,m.ms));$('clock').textContent=n>1?`Memory was ${m.ms<50?'more than ':''}${n} times faster`:'This time both took about as long'}};
+
+/* The sixty real test pairs: question, question, how alike (%), what the small AI said (y, n, or nothing if it was not asked) */
+const tests=`How can I track my order?|Where can I see the status of my order?|85.6|y
+I forgot my password, what should I do?|How do I get back in if I can't remember my password?|88.1|
+How do I change my delivery address?|can i update the address for my delivery|92.3|y
+How long does shipping take?|How many days does delivery take?|86.3|n
+How do I cancel my subscription?|I want to stop my subscription|92.1|y
+What are your opening hours?|When are you open?|89.8|y
+How do I contact customer support?|How can I talk to someone from support?|82.6|y
+Can I pay with PayPal?|Do you accept PayPal?|90.8|n
+How do I return an item?|What is the process for sending a product back?|82.1|y
+Where can I download my invoice?|How do I get a copy of my invoice?|89.3|y
+My card was declined, why?|Why was my card payment rejected?|88.3|y
+How do I delete my account?|how to close my account permanently|83.5|y
+Do you ship to Canada?|Can I get my order delivered to Canada?|85.8|n
+How do I turn on two-factor authentication?|how can i enable 2FA|80.8|
+How do I change my email address?|I need to update the email on my account|84.1|y
+What is the minimum order amount?|What's the smallest amount I can order for?|89.3|y
+When will I get my refund?|How long until my refund arrives?|92|n
+How do I report a lost card?|I lost my card, how do I report it?|96.8|y
+Is there a student discount?|Do students get a discount?|95.2|y
+The app keeps crashing, how do I fix it?|What can I do if the app crashes all the time?|91.4|n
+Can I change my order after placing it?|Is it possible to edit an order I already placed?|89.3|y
+How do I redeem a gift card?|How can I use my gift card?|88.3|y
+What documents do I need for a loan?|Which papers are required to apply for a loan?|88.8|y
+How do I stop getting marketing emails?|How can I unsubscribe from your newsletter?|76.9|
+Is my payment information safe?|How secure are my payment details?|92.9|y
+How do I upgrade my plan?|How can I move to a higher plan?|83.3|n
+Why can't I log in?|Why am I not able to log in to my account?|89.8|y
+Do you offer free shipping?|Is delivery free?|80.9|y
+How do I book an appointment?|how to make an appointment|95.4|y
+Can I use one account on two devices?|Is it possible to use the same account on 2 devices?|95.9|
+How do I activate my card?|How do I cancel my card?|77.4|
+How do I close my account?|How do I open an account?|76.7|
+How do I unblock my card?|How do I unblock my account?|92.7|n
+Can I get a refund within 30 days?|Can I get a refund within 60 days?|91.7|
+Is delivery to Goa available?|Is delivery to Pune available?|84.9|n
+How do I turn on notifications?|How do I turn off notifications?|87.6|n
+Why was my payment accepted twice?|Why was my payment not accepted?|87.3|
+How do I change my password?|How do I change my username?|85.6|n
+What is the fee for sending money?|What is the fee for receiving money?|94.2|n
+Can I return an opened item?|Can I return an unopened item?|90.1|n
+How do I add a user to my team?|How do I remove a user from my team?|82.4|n
+When does my free trial start?|When does my free trial end?|92.6|n
+How do I upgrade my plan?|How do I downgrade my plan?|83.8|n
+What is the maximum loan amount?|What is the minimum loan amount?|87.7|n
+Do you deliver on Sundays?|Do you deliver on Saturdays?|86.4|n
+How do I increase my credit limit?|How do I check my credit limit?|84.4|n
+Can I pay before delivery?|Can I pay after delivery?|92.4|n
+How do I update the app on iPhone?|How do I update the app on Android?|86.6|n
+What is the interest rate on a home loan?|What is the interest rate on a car loan?|88.4|n
+Where is my order?|Where is my refund?|78.2|
+Why is my order late?|Why is my order cancelled?|83.2|n
+Can I transfer money to a friend?|Can I request money from a friend?|88.7|n
+How do I download the app?|How do I delete the app?|70.2|
+Is the basic plan free?|Is the premium plan free?|84.7|n
+How much does the monthly plan cost?|How much does the yearly plan cost?|88.9|n
+Who can see my profile?|Who can edit my profile?|84|n
+What happens if I pay on time?|What happens if I don't pay on time?|93.8|
+How do I log in?|How do I log out?|91.5|n
+Can I use the card in India?|Can I use the card outside India?|94.7|n
+How do I change the delivery date?|How do I change the delivery address?|90|n`.split('\n').map(l=>l.split('|')),beds=['Rewordings: one answer fits both','Look-alikes: they need two answers'].map((t,i)=>{const g=el('div'),h=el('h3','slab',t);g.setAttribute('role','group');g.setAttribute('aria-label',t);tests.slice(i*30,i*30+30).forEach((p,k)=>{const b=el('button','',art('pad'),art('flower','fl'));b.type='button';b.firstChild.style.rotate=k*83+'deg';b.setAttribute('aria-label',`Pair ${k+1}: ${p[0]} / ${p[1]}`);b.tabIndex=k?-1:0;b.onclick=()=>read(i,k);b.onkeydown=e=>{const s={ArrowRight:1,ArrowLeft:-1,ArrowDown:Math.round(g.clientWidth/56),ArrowUp:-Math.round(g.clientWidth/56)}[e.key];if(s){e.preventDefault();read(i,clamp(k+s,0,29));g.children[clamp(k+s,0,29)].focus()}};g.append(b)});const bed=el('div','bed',h,g);$('beds').append(bed);return bed});
+let on=true,at=[0,4];new Water($('beds').closest('.water'),13);
+function read(i,k){at=[i,k];document.querySelectorAll('.bed button').forEach((b,n)=>{const me=n===i*30+k;b.setAttribute('aria-pressed',me);if(n/30>>0===i)b.tabIndex=me?0:-1});const [a,b,s,c]=tests[i*30+k],same=i===0;
+$('seen').replaceChildren(bold('h3',`“${a}” and “${b}”`),bold('p',pct(s/100)+' alike. '+(!on?'That is below 97%, so the score alone does not reuse the answer.':c==='y'?'The small AI said yes.':c==='n'?'The small AI said no.':+s<80?'That is below 80%, so the small AI was not asked.':'A number or a “not” is different, so the small AI was not asked.')),bold('p',(on&&c==='y')===same?same?'Right: the saved answer is used again.':'Right: a new answer is paid for.':'Missed: a new answer is paid for, though the saved one would do.'))}
+function flip(){$('sw').setAttribute('aria-checked',on);beds.forEach((bed,i)=>{let n=0;bed.querySelectorAll('button').forEach((b,k)=>{const h=on&&tests[i*30+k][3]==='y';n+=h;b.classList.toggle('hit',h)});bed.firstChild.textContent=i?`Look-alikes: ${n} of 30 mixed up`:`Rewordings: ${n} of 30 caught`});read(...at)}
+$('sw').onclick=()=>{on=!on;flip()};
+
+/* Start */
+const paint=()=>{arrange();shore();document.querySelectorAll('.sand>.dry,footer>.dry').forEach(sand);gap();settle();if(cur&&!busy){ring.n=K*chord(rule.n);ring.o=checks?K*chord(rule.o):0}circles()};
+let sized='';new ResizeObserver(()=>{const s=pond.clientWidth+'x'+pond.clientHeight+'x'+$('shore').offsetTop;if(s!==sized){sized=s;paint()}else settle()}).observe(pond);
+judge();save();ready();flip();next();paint();document.fonts?.ready.then(paint);
+if(!calm)[[.62,.3],[.45,.62],[.72,.55]].forEach(([x,y],i)=>setTimeout(()=>lake.drop(pond.clientWidth*x,shoreY*y,16,16),500+i*650));
 </script></body></html>

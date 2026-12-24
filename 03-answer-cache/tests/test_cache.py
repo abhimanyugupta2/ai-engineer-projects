@@ -131,6 +131,34 @@ def test_keys_compare_page_and_limit():
     assert c.get("/").status_code == c.get("/health").status_code == 200
 
 
+def test_map_gives_every_pair_without_the_ai_and_keeps_nothing():
+    up = Upstream()
+    c = app(up, demo_model="m")
+    d = c.post("/api/map", json={"texts": ["reset 30", "change 30", "weather", "not reset 30"]}).json()
+    assert [[round(x, 2) for x in row] for row in d["scores"]] == [[1, 0.98, 0, 1], [0.98, 1, 0, 0.98], [0, 0, 1, 0], [1, 0.98, 0, 1]]
+    assert d["same_details"][0] == [True, True, False, False] and set(d) == {"scores", "same_details"}
+    assert not up.calls and demo(c, "reset 30").json()["from"] == "ai"                         # so the map did not save the question
+
+
+@pytest.mark.parametrize("texts", [["only one"], ["a"] * 13, ["a", ""], ["a", "b" * 301], "a, b", None])
+def test_map_refuses_too_few_too_many_or_too_long(texts):
+    assert app(Upstream()).post("/api/map", json={"texts": texts}).status_code == 422
+
+
+def test_map_and_compare_share_one_limit_per_visitor():
+    c = app(Upstream(), per_minute=2)
+    texts, pair = {"texts": ["reset", "weather"]}, {"first": "reset", "second": "weather"}
+    assert [c.post("/api/map", json=texts).status_code, c.post("/api/compare", json=pair).status_code, c.post("/api/map", json=texts).status_code] == [200, 200, 429]
+
+
+def test_page_gets_the_rules_this_server_uses(monkeypatch):
+    assert 'data-check="off" data-same="0.97" data-maybe="0.8"' in app(Upstream()).get("/").text
+    monkeypatch.setenv("CHECK_MODEL", "judge")
+    monkeypatch.setenv("THRESHOLD", "0.95")
+    monkeypatch.setenv("MAYBE", "0.7")
+    assert 'data-check="on" data-same="0.95" data-maybe="0.7"' in app(Upstream()).get("/").text
+
+
 def demo(c, question):
     return c.post("/api/demo", json={"question": question})
 

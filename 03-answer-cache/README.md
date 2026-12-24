@@ -3,6 +3,24 @@
 **Live demo: https://answer-cache.onrender.com** (the first visit can take a minute). Ask a question, ask it again in
 other words, and see whether the answer came from the AI or from memory. You can also test any two questions.
 
+## What you can do on the page
+
+The page is a pond seen from above. A question is a pebble, a saved answer is a lily pad, and distance is difference in meaning.
+
+- **Throw in a question** (tap or drag a stone, or type your own). A frog brings a saved answer back, a bird fetches a new one from
+  the AI, and a dragonfly is the small AI that checks questions which are only alike. A flower on a pad is an answer used again.
+- **See how alike your questions are.** Distances from the newest question are the real ones (the straight line between the two
+  embeddings), except that pads outside the outer ring may be drawn closer when the pond is small.
+- **Drag the two rings** to see which pads a looser rule would mix up. This is a what-if, worked out in the browser.
+- **Type on two pads** and watch them drift to their real distance. "Decide" gives the full verdict and the reason, rule by rule.
+- **Work out a saving** with sliders. It only uses the three simulated results below.
+- **Race memory against the AI** with the real waiting times of your own visit.
+- **Read the 60 test pairs** below one by one, and switch the small AI off and on.
+
+It only shows your own questions. The numbers come from `POST /api/map`, which takes 2 to 12 short texts
+(`{"texts": ["...", "..."]}`) and returns how alike each pair is and whether numbers and negatives match. It makes no AI call, keeps
+nothing, and shares its limit per visitor with `/api/compare`.
+
 AI services charge for every question, even when somebody asked the same thing a minute ago. This sits between
 an app and the AI service, remembers answers, and reuses one when a new question means the same thing. An app
 starts using it by changing one address, because it speaks the same format as OpenAI's API.
@@ -95,8 +113,8 @@ python -m pytest -q
 uvicorn --factory app.main:create_app
 ```
 
-Open http://localhost:8000 to compare two questions. Set `LLM_BASE_URL` and `LLM_MODEL` (see `.env.example`) to turn on the
-demo. With Docker, `docker compose up --build` also starts Redis (then open http://localhost:7860). To use the cache from an
+Open http://localhost:8000. Without an AI, the page shows what the cache would do. Set `LLM_BASE_URL` and `LLM_MODEL` (see
+`.env.example`) to get answers. With Docker, `docker compose up --build` also starts Redis (then open http://localhost:7860). To use the cache from an
 app, set `LLM_BASE_URL` and `CLIENT_KEYS`:
 
 ```python

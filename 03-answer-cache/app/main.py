@@ -9,6 +9,7 @@ import threading
 import time
 from collections import defaultdict, deque
 from pathlib import Path
+from typing import Annotated
 
 import httpx
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
@@ -38,6 +39,10 @@ DEMO_RULES = """You answer questions from visitors on a public demo page.
 class Pair(BaseModel):
     first: str = Field(min_length=1, max_length=300)
     second: str = Field(min_length=1, max_length=300)
+
+
+class Texts(BaseModel):
+    texts: list[Annotated[str, Field(min_length=1, max_length=300)]] = Field(min_length=2, max_length=12)
 
 
 class Question(BaseModel):
@@ -136,7 +141,10 @@ def create_app(embed=None, store=None, upstream: httpx.Client | None = None, key
     demo_limit = Limiter(demo_per_minute or int(os.getenv("DEMO_RATE_LIMIT", "10")),
                          int(os.getenv("DAILY_LLM_LIMIT", "200")) if demo_daily is None else demo_daily)
     locks = [threading.Lock() for _ in range(64)]
-    page = (STATIC / "index.html").read_text(encoding="utf-8").replace('data-demo="off"', f'data-demo="{"on" if demo_on else "off"}"')
+    page = (STATIC / "index.html").read_text(encoding="utf-8")
+    for name, old, new in (("demo", "off", "on" if demo_on else "off"), ("check", "off", "on" if check_model else "off"),
+                           ("same", THRESHOLD, cut), ("maybe", MAYBE, maybe)):      # the page draws the rules this server really uses
+        page = page.replace(f'data-{name}="{old}"', f'data-{name}="{new}"', 1)
     app = FastAPI(title="Smart answer cache")
 
     def caller(authorization: str = Header("")) -> str:
@@ -268,6 +276,14 @@ def create_app(embed=None, store=None, upstream: httpx.Client | None = None, key
             checked = second_opinion(pair.second, pair.first)
         return {"score": round(score, 3), "needed": cache.threshold, "same_details": details, "checked": checked,
                 "reuse": details and (score >= cache.threshold or bool(checked))}
+
+    @app.post("/api/map")
+    def map_questions(sent: Texts, request: Request):
+        """How alike a visitor's own questions are, so that the page can draw them as a map. No AI call, and nothing is kept."""
+        compare_limit.check(request)
+        v = cache.embed(sent.texts)
+        return {"scores": [[round(float(x), 3) for x in row] for row in v @ v.T],
+                "same_details": [[same_details(a, b) for b in sent.texts] for a in sent.texts]}
 
     @app.get("/health")
     def health(request: Request):
