@@ -144,8 +144,10 @@ def create_app(database: str | None = None, llm: LLM | None = None, per_minute: 
         return result
 
     @app.get("/health")
-    def health():
-        return {"status": "ok", "llm": llm.model if llm else None}
+    def health(request: Request):
+        # Without a made-up header, "proxies" is the right number for TRUST_PROXY.
+        seen_by = request.headers.get("x-forwarded-for")
+        return {"status": "ok", "llm": llm.model if llm else None, "proxies": len(seen_by.split(",")) if seen_by else 0}
 
     @app.get("/")
     def home():
