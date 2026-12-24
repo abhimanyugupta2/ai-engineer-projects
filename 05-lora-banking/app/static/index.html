@@ -1,12 +1,57 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bank message topics</title><style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0f12);--ink:light-dark(#33121a,#fdecef);--band:light-dark(#ff8fa3,#6b1f31);--soft:light-dark(#ffe8ec,#33191f);--bar:light-dark(#b3203f,#ff8fa3)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}header{background:var(--band);padding:32px 16px}.in{max-width:680px;margin:auto}h1{margin:0 0 8px;font-size:32px;line-height:1.1}p{margin:6px 0}main{padding:24px 16px}
-label{display:block;font-weight:600;margin-bottom:4px}input{width:100%;min-height:46px;padding:8px 12px;border:2px solid #b3203f;border-radius:8px;font:inherit;background:#fff;color:#33121a}button{min-height:46px;margin-top:12px;padding:0 20px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font:600 16px system-ui;cursor:pointer}button:disabled{opacity:.6}
-#out{min-height:210px;margin-top:20px}.t{margin:14px 0}.t b{display:flex;justify-content:space-between;gap:12px}.bar{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--bar)}small{font-size:14px}:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}</style></head><body>
-<header><div class="in"><h1>What does this customer need?</h1><p>A small AI model, trained on 9,000 example messages, sorts a bank customer's message into one of 77 topics.</p></div></header>
-<main class="in"><form id="f"><label for="t">Customer's message</label><input id="t" minlength="2" maxlength="300" required value="My new card still hasn't come in the post"><button id="go">Find the topic</button></form><div id="out" aria-live="polite"></div><p><small>It always picks one of its 77 topics, even for a message about something else. Don't enter real account details.</small></p></main>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bank message topics</title><meta name="description" content="A small AI model, trained for one job, sorts a bank customer message into one of 77 topics.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#3a0a24;--field:#ff9dbb;--on:#3a0a24;--act:#b8004a;--acton:#ffffff;--tint:#fff0f5;--line:#e9a9bf}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;font-weight:600}.top a{padding-block:10px}
+a{color:inherit;text-underline-offset:3px}h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,56px);font-weight:800}h2{font-size:clamp(27px,3.4vw,38px);font-weight:800}h3{font-size:19px;letter-spacing:0;line-height:1.3}
+p{margin:0;text-wrap:pretty}.hero{background:var(--field);color:var(--on);padding-bottom:clamp(36px,6vw,72px)}
+.split{display:grid;gap:clamp(28px,4vw,64px);padding-top:clamp(12px,3vw,40px)}@media(min-width:900px){.split{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+.lead{font-size:19px;margin-top:16px;max-width:34em}
+label{display:block;font-weight:600;margin-bottom:6px}
+input,select,textarea{width:100%;min-height:52px;padding:12px 16px;border:0;border-radius:12px;font:inherit;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+button{min-height:48px;padding:0 22px;border:0;border-radius:12px;font:700 17px Figtree,system-ui,sans-serif;cursor:pointer;background:var(--act);color:var(--acton)}
+button:hover{filter:brightness(1.08)}button:disabled{opacity:.55;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips button{min-height:44px;padding:8px 16px;border-radius:22px;font-weight:500;font-size:15px;text-align:left;background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+.sheet{background:#fff;color:var(--ink);border-radius:16px;padding:clamp(20px,3vw,32px);box-shadow:0 18px 40px -18px rgb(0 0 0/.45)}
+.small{font-size:14.5px}.band{padding-block:clamp(44px,7vw,88px)}.tint{background:var(--tint)}
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:22px}.steps li{position:relative;padding-left:34px}
+.steps li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--act)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:6.5px;top:21px;bottom:-27px;width:3px;background:var(--act)}
+@media(min-width:900px){.steps{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:28px}.steps li{padding:34px 0 0}.steps li:not(:last-child)::after{left:16px;top:11.5px;bottom:auto;right:-28px;width:auto;height:3px}}
+.bars{display:grid;gap:14px;margin-top:28px}.bars div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.2em;gap:14px;align-items:center}
+.bars i{display:block;height:26px;border-radius:0 6px 6px 0;background:var(--line)}.bars .hi i{background:var(--act)}.bars b{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.bars div{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.bars i{grid-row:2;grid-column:1/-1;height:18px}}
+.two{display:grid;gap:36px}@media(min-width:900px){.two{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:72px}}
+footer{background:var(--ink);color:#fff;padding-block:36px;font-size:15px}footer p+p{margin-top:10px}
+@media(prefers-reduced-motion:no-preference){.move{transition:all .5s cubic-bezier(.2,.8,.2,1)}}
+textarea{min-height:96px;resize:vertical}form button{margin-top:12px}
+#rack{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:clamp(4px,.7vw,8px)}#rack i{aspect-ratio:4/3;border-radius:5px;background:#fbe0e9;box-shadow:inset 0 5px 0 rgb(58 10 36/.07)}
+#rack .w1{background:#b8004a}#rack .w2{background:#e8729c}#rack .w3{background:#f3a9c2}
+#top{margin-top:22px;display:grid;gap:12px}#top div{display:flex;justify-content:space-between;gap:14px;align-items:baseline}#top .first{font-size:clamp(25px,3vw,34px);font-weight:800;line-height:1.1;letter-spacing:-.02em}#top b{font-variant-numeric:tabular-nums}
+</style></head><body>
+<header class="hero"><div class="wrap"><nav class="top"><span>Bank message topics</span><a href="https://github.com/abhimanyugupta2/ai-engineer-projects/tree/main/05-lora-banking">See the code</a></nav>
+<div class="split"><div><h1>One small AI, trained for one job</h1><p class="lead">It reads a bank customer's message and drops it into one of 77 pigeonholes, so it reaches the right team.</p>
+<form id="f" style="margin-top:26px"><label for="t">Customer's message</label><textarea id="t" minlength="2" maxlength="300" required>My new card still hasn't come in the post</textarea><button id="go">Sort this message</button></form><div class="chips" id="try"></div></div>
+<div class="sheet" aria-live="polite"><div id="rack" aria-hidden="true"></div><div id="top"></div></div></div>
+</div></header>
+<main><section class="band"><div class="wrap"><h2>How it was trained</h2><ol class="steps"><li><h3>Start with a small model</h3><p>SmolLM2 has 135 million numbers inside. It knows English, but nothing about banks.</p></li><li><h3>Freeze it</h3><p>Those numbers stay as they are, so training fits on an ordinary computer.</p></li><li><h3>Train a small add-on</h3><p>This method is called LoRA. It learned from about 9,000 example messages in 33 minutes.</p></li><li><h3>Test it on new messages</h3><p>3,080 messages that it never saw in training decide the score below.</p></li></ol></div></section><section class="band tint"><div class="wrap two"><div><h2>The add-on turns 65% into 91%</h2><p class="lead">Messages sorted into the right topic. Simple word counting is a strong rival: it is far faster and only 2.4 points behind.</p></div><div class="bars"><div><span>Model, no add-on</span><i style="width:64.8%"></i><b>64.8%</b></div><div><span>Word counting</span><i style="width:89.0%"></i><b>89.0%</b></div><div class=hi><span>Model with add-on</span><i style="width:91.4%"></i><b>91.4%</b></div></div></div></section></main>
+<footer><div class="wrap"><p>It always picks one of its 77 topics, even for a message about something else. Don't enter real account details. Training messages come from the public Banking77 dataset.</p><p>One of <a href="https://github.com/abhimanyugupta2/ai-engineer-projects">six AI engineering projects</a>.</p></div></footer>
 <script>
-const $=id=>document.getElementById(id),el=(t,s,c)=>{const e=document.createElement(t);if(s)e.textContent=s;if(c)e.className=c;return e};
-$('f').onsubmit=async e=>{e.preventDefault();$('go').disabled=true;$('out').textContent='Reading…';try{const r=await fetch('api/classify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:$('t').value})}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Please check the message.');
-$('out').replaceChildren(...d.topics.map(t=>{const w=el('div','','t'),b=el('b'),bar=el('div','','bar'),i=el('i'),pc=Math.round(t.confidence*100);b.append(el('span',t.topic.replaceAll('_',' ')),el('span',pc+'%'));i.style.width=pc+'%';bar.append(i);w.append(b,bar);return w}))}catch(err){$('out').textContent=err.message}finally{$('go').disabled=false}};
+const TOPICS=["activate_my_card", "age_limit", "apple_pay_or_google_pay", "atm_support", "automatic_top_up", "balance_not_updated_after_bank_transfer", "balance_not_updated_after_cheque_or_cash_deposit", "beneficiary_not_allowed", "cancel_transfer", "card_about_to_expire", "card_acceptance", "card_arrival", "card_delivery_estimate", "card_linking", "card_not_working", "card_payment_fee_charged", "card_payment_not_recognised", "card_payment_wrong_exchange_rate", "card_swallowed", "cash_withdrawal_charge", "cash_withdrawal_not_recognised", "change_pin", "compromised_card", "contactless_not_working", "country_support", "declined_card_payment", "declined_cash_withdrawal", "declined_transfer", "direct_debit_payment_not_recognised", "disposable_card_limits", "edit_personal_details", "exchange_charge", "exchange_rate", "exchange_via_app", "extra_charge_on_statement", "failed_transfer", "fiat_currency_support", "get_disposable_virtual_card", "get_physical_card", "getting_spare_card", "getting_virtual_card", "lost_or_stolen_card", "lost_or_stolen_phone", "order_physical_card", "passcode_forgotten", "pending_card_payment", "pending_cash_withdrawal", "pending_top_up", "pending_transfer", "pin_blocked", "receiving_money", "Refund_not_showing_up", "request_refund", "reverted_card_payment?", "supported_cards_and_currencies", "terminate_account", "top_up_by_bank_transfer_charge", "top_up_by_card_charge", "top_up_by_cash_or_cheque", "top_up_failed", "top_up_limits", "top_up_reverted", "topping_up_by_card", "transaction_charged_twice", "transfer_fee_charged", "transfer_into_account", "transfer_not_received_by_recipient", "transfer_timing", "unable_to_verify_identity", "verify_my_identity", "verify_source_of_funds", "verify_top_up", "virtual_card_not_working", "visa_or_mastercard", "why_verify_identity", "wrong_amount_of_cash_received", "wrong_exchange_rate_for_cash_withdrawal"];
+const $=id=>document.getElementById(id),el=(t,s,c)=>{const e=document.createElement(t);if(s)e.textContent=s;if(c)e.className=c;return e},nice=t=>(t[0].toUpperCase()+t.slice(1)).replaceAll('_',' ').replace(/[?]$/,'');
+const holes=TOPICS.map(t=>{const i=el('i','','move');i.title=nice(t);$('rack').append(i);return i});
+function draw(topics){holes.forEach(h=>h.className='move');topics.slice(0,3).forEach((t,n)=>holes[TOPICS.indexOf(t.topic)]?.classList.add('w'+(n+1)));
+$('top').replaceChildren(...topics.slice(0,3).map((t,n)=>{const d=el('div','',n?'':'first');d.append(el('span',nice(t.topic)),el('b',t.confidence<.01?'under 1%':Math.round(t.confidence*100)+'%'));return d}))}
+async function run(){$('go').disabled=true;try{const r=await fetch('api/classify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:$('t').value})}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Please check the message.');draw(d.topics)}
+catch(e){$('top').replaceChildren(el('p',e instanceof TypeError?'The server could not be reached. Please try again.':e.message))}finally{$('go').disabled=false}}
+for(const q of ['I forgot my passcode','Why was I charged twice?','What is the weather today?']){const b=el('button',q);b.type='button';b.onclick=()=>{$('t').value=q;run()};$('try').append(b)}
+$('f').onsubmit=e=>{e.preventDefault();run()};
+draw([{topic:'card_arrival',confidence:.94},{topic:'topping_up_by_card',confidence:.026},{topic:'card_swallowed',confidence:.008}]);
 </script></body></html>

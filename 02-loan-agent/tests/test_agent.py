@@ -142,3 +142,33 @@ def test_model_failure_limits_and_pages():
     assert say(c, s).status_code == 429
     assert c.get("/api/chats/nope").status_code == 404
     assert c.get("/").status_code == c.get("/staff").status_code == c.get("/health").status_code == 200
+
+
+@pytest.mark.parametrize("approve, words", [(True, "Your call is booked for"), (False, "Which other day")])
+def test_asking_twice_does_not_leave_the_customer_waiting(approve, words):
+    c, s, _ = start(use("book_callback", day=weekday(), at="11:00", reason="x"))      # this model only ever asks to book
+    assert say(c, s).json()["waiting_for_staff"]
+    done = c.post(f"/api/staff/requests/{s}", json={"approve": approve}, headers=STAFF).json()
+    assert not done["waiting_for_staff"] and words in done["messages"][-1]["text"]
+    assert say(c, s, "Another time then").json()["waiting_for_staff"]                 # a new message may ask again
+
+
+def test_page_knows_a_reply_is_still_coming_after_approval():
+    """Between the approval and the reply the chat is not waiting for staff, but the page must keep asking."""
+    during = {}
+
+    class Slow(Script):
+        def invoke(self, messages):
+            if len(self.replies) == 1:                       # the reply after the approval
+                during.update(c.get(f"/api/chats/{s}").json())
+            return super().invoke(messages)
+
+    model = Slow(use("book_callback", day=weekday(), at="11:00", reason="x"), AIMessage("Your call is booked."))
+    c = TestClient(create_app(model, ":memory:", "k"))
+    s = c.post("/api/chats", json={"customer": "C01"}).json()["session"]
+    say(c, s)
+    assert c.get(f"/api/chats/{s}").json()["working"] is False
+    c.post(f"/api/staff/requests/{s}", json={"approve": True}, headers=STAFF)
+    assert during["working"] and not during["waiting_for_staff"]
+    after = c.get(f"/api/chats/{s}").json()
+    assert not after["working"] and after["messages"][-1]["text"] == "Your call is booked."

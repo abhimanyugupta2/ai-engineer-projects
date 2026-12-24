@@ -103,6 +103,20 @@ def recent(messages: list[AnyMessage]) -> list[AnyMessage]:
     return messages[start:]
 
 
+def decision(messages: list[AnyMessage]) -> str | None:
+    """What to tell the customer if staff already decided on a call since their last message."""
+    for m in reversed(messages):
+        if isinstance(m, HumanMessage):
+            return None
+        if isinstance(m, ToolMessage) and m.name == "book_callback":
+            result = json.loads(m.content)
+            if "ok" in result:
+                return result["ok"].replace("Callback booked", "Your call is booked")
+            if "declined" in result:
+                return "Our team can't take a call at that time. Which other day and time suit you?"
+    return None
+
+
 def build_agent(model, store: Store, checkpointer, today: Callable[[], date] = date.today):
     brain = model.bind_tools(list(TOOLS.values()), tool_choice="auto")   # some servers need this said
 
@@ -113,6 +127,11 @@ def build_agent(model, store: Store, checkpointer, today: Callable[[], date] = d
         if state.get("rounds", 0) >= MAX_ROUNDS:
             return {"messages": [AIMessage("I'm having trouble with this. Would you like me to pass you to a colleague?")]}
         reply = brain.invoke([SystemMessage(rules(today(), store.application(who(config)))), *recent(state["messages"])])
+        told = decision(state["messages"])
+        if told and any(c["name"] in NEEDS_APPROVAL for c in reply.tool_calls):
+            # Staff already decided. A small model may ask again, which would keep the customer waiting for ever.
+            log.warning(json.dumps({"event": "asked_twice"}))
+            reply = AIMessage(told)
         return {"messages": [reply], "rounds": state.get("rounds", 0) + 1}
 
     def parse(call: dict) -> tuple[BaseModel | None, str | None]:

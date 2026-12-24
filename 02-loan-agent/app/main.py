@@ -18,7 +18,7 @@ from langgraph.types import Command
 from pydantic import BaseModel, Field
 
 from .agent import build_agent
-from .store import Store
+from .store import STEPS, Store
 
 STATIC = Path(__file__).parent / "static"
 logging.basicConfig(level=logging.INFO, format="%(message)s")
@@ -109,7 +109,9 @@ def create_app(model=None, data: str | None = None, staff_key: str | None = None
 
     @app.get("/api/customers")
     def customers():
-        return store.rows("SELECT id, name FROM customers ORDER BY id")   # made-up people, for the demo menu
+        # Made-up people, for the demo menu and the checklist beside the chat.
+        return [{**c, "missing": STEPS[c["missing"]][0]} for c in
+                store.rows("SELECT id, name, amount, missing FROM customers ORDER BY id")]
 
     @app.post("/api/chats", dependencies=[Depends(limited)])
     def new_chat(body: NewChat):
@@ -121,7 +123,9 @@ def create_app(model=None, data: str | None = None, staff_key: str | None = None
 
     @app.get("/api/chats/{session}")
     def read_chat(session: str):
-        return view(config(session))
+        # Look at the lock first: if no reply was being written, the chat read next is complete.
+        setup, working = config(session), locks[session].locked()
+        return {**view(setup), "working": working}
 
     @app.post("/api/chats/{session}", dependencies=[Depends(limited)])
     def send(session: str, body: Message):

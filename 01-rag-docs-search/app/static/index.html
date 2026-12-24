@@ -1,33 +1,71 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Handbook search</title>
+<title>Handbook search</title><meta name="description" content="Ask a company handbook a question in everyday words and see the exact passage that answers it.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Literata:wght@400;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#eaf4fb);--sky:light-dark(#4fb3e8,#17496b);--on:light-dark(#0b1a2d,#fff);--soft:light-dark(#e3f3fc,#12263d);--hot:#ff7a1a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
-header{background:var(--sky);color:var(--on);padding:40px 16px}.in{max-width:800px;margin:auto}h1{margin:0 0 6px;font-size:34px;line-height:1.1}header p{margin:0 0 18px}
-form{display:flex;gap:8px;flex-wrap:wrap}input{flex:1 1 260px;min-width:0;padding:13px;border:2px solid #10223a;border-radius:8px;font:inherit;background:#fff;color:#10223a}
-button{min-height:44px;padding:0 18px;border:0;border-radius:8px;font:600 16px system-ui;cursor:pointer;background:var(--hot);color:#1c0d00}button:disabled{opacity:.6}
-#try{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#try button{background:transparent;color:inherit;border:1.5px solid currentColor;font-weight:400;font-size:15px}
-main{padding:24px 16px}#answer{font-size:20px;white-space:pre-wrap;overflow-wrap:anywhere}#note,#time,footer{font-size:14px}
-details{background:var(--soft);border-radius:8px;padding:12px 14px;margin:10px 0}summary{cursor:pointer}details p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}a{color:inherit}
-:focus-visible{outline:3px solid var(--hot);outline-offset:2px}footer{padding:16px}
+:root{color-scheme:light;--ink:#101a3c;--field:#1f3fd1;--on:#ffffff;--act:#1f3fd1;--acton:#ffffff;--tint:#eef1ff;--line:#b9c4f5}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;font-weight:600}.top a{padding-block:10px}
+a{color:inherit;text-underline-offset:3px}h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,56px);font-weight:800}h2{font-size:clamp(27px,3.4vw,38px);font-weight:800}h3{font-size:19px;letter-spacing:0;line-height:1.3}
+p{margin:0;text-wrap:pretty}.hero{background:var(--field);color:var(--on);padding-bottom:clamp(36px,6vw,72px)}
+.split{display:grid;gap:clamp(28px,4vw,64px);padding-top:clamp(12px,3vw,40px)}@media(min-width:900px){.split{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+.lead{font-size:19px;margin-top:16px;max-width:34em}
+label{display:block;font-weight:600;margin-bottom:6px}
+input,select,textarea{width:100%;min-height:52px;padding:12px 16px;border:0;border-radius:12px;font:inherit;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+button{min-height:48px;padding:0 22px;border:0;border-radius:12px;font:700 17px Figtree,system-ui,sans-serif;cursor:pointer;background:var(--act);color:var(--acton)}
+button:hover{filter:brightness(1.08)}button:disabled{opacity:.55;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips button{min-height:44px;padding:8px 16px;border-radius:22px;font-weight:500;font-size:15px;text-align:left;background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+.sheet{background:#fff;color:var(--ink);border-radius:16px;padding:clamp(20px,3vw,32px);box-shadow:0 18px 40px -18px rgb(0 0 0/.45)}
+.small{font-size:14.5px}.band{padding-block:clamp(44px,7vw,88px)}.tint{background:var(--tint)}
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:22px}.steps li{position:relative;padding-left:34px}
+.steps li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--act)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:6.5px;top:21px;bottom:-27px;width:3px;background:var(--act)}
+@media(min-width:900px){.steps{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:28px}.steps li{padding:34px 0 0}.steps li:not(:last-child)::after{left:16px;top:11.5px;bottom:auto;right:-28px;width:auto;height:3px}}
+.bars{display:grid;gap:14px;margin-top:28px}.bars div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.2em;gap:14px;align-items:center}
+.bars i{display:block;height:26px;border-radius:0 6px 6px 0;background:var(--line)}.bars .hi i{background:var(--act)}.bars b{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.bars div{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.bars i{grid-row:2;grid-column:1/-1;height:18px}}
+.two{display:grid;gap:36px}@media(min-width:900px){.two{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:72px}}
+footer{background:var(--ink);color:#fff;padding-block:36px;font-size:15px}footer p+p{margin-top:10px}
+@media(prefers-reduced-motion:no-preference){.move{transition:all .5s cubic-bezier(.2,.8,.2,1)}}
+.hero button#go{background:#ffe14a;color:#101a3c}.hero :focus-visible{outline-color:#ffe14a}
+form{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}form input{flex:1 1 240px}
+.book{font-family:Literata,Georgia,serif;font-size:18px;line-height:1.6}.book h2{font:600 24px/1.25 Literata,Georgia,serif;letter-spacing:0;margin:4px 0 14px}
+.book .small,.book a,.book summary{font-family:Figtree,system-ui,sans-serif}.asked{color:#4a5680}
+mark{background:#ffe14a;color:inherit;padding:1px 2px;border-radius:3px}
+#answer{white-space:pre-wrap;overflow-wrap:anywhere}#written{background:#eef1ff;border-radius:12px;padding:16px 18px;margin-bottom:22px}#written:empty{display:none}
+.more{border-top:1.5px solid #d5dbf7;margin-top:22px}.more details{border-bottom:1.5px solid #d5dbf7}.more summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:16px}.more p{font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere;padding-bottom:12px}
 </style></head><body>
-<header><div class="in"><h1>Ask the company handbook</h1><p>Answers come only from GitLab's public handbook, with the page they came from.</p>
-<form id="form"><input id="q" aria-label="Your question" maxlength="500" minlength="3" required placeholder="How much can I spend on a hotel?"><button id="go">Ask</button></form><div id="try"></div></div></header>
-<main class="in"><div id="answer" aria-live="polite"></div><p id="note"></p><div id="sources"></div><p id="time"></p></main>
-<footer class="in">A learning project, not affiliated with GitLab. Handbook text is a saved copy and may be out of date. Questions are logged to improve the app, so don't enter personal details.</footer>
+<header class="hero"><div class="wrap"><nav class="top"><span>Handbook search</span><a href="https://github.com/abhimanyugupta2/ai-engineer-projects/tree/main/01-rag-docs-search">See the code</a></nav>
+<div class="split"><div><h1>Ask a <span style="white-space:nowrap">110-page</span> company handbook</h1><p class="lead">Type a question in your own words. You get the exact passage that answers it, and a clear no when the handbook doesn't say.</p>
+<form id="form"><input id="q" aria-label="Your question" maxlength="500" minlength="3" required placeholder="How long is parental leave?"><button id="go">Ask</button></form><div class="chips" id="try"></div></div>
+<article class="sheet book" aria-live="polite" id="out"></article></div>
+</div></header>
+<main><section class="band"><div class="wrap"><h2>What happens when you press Ask</h2><ol class="steps"><li><h3>Two searches run</h3><p>One looks for your exact words. The other looks for the same meaning in different words.</p></li><li><h3>Results are merged</h3><p>A passage that both searches like moves up the list.</p></li><li><h3>A second, careful read</h3><p>A slower model reads the best matches next to your question and puts them in order again.</p></li><li><h3>Answer or honest no</h3><p>If nothing fits well enough, the app says so. It never fills the gap with a guess.</p></li></ol></div></section><section class="band tint"><div class="wrap two"><div><h2>The careful second read helps most</h2><p class="lead">How often the right passage came first, on 34 test questions written in different words from the handbook.</p></div><div class="bars"><div><span>Exact words</span><i style="width:26.0%"></i><b>26%</b></div><div><span>Same meaning</span><i style="width:41.0%"></i><b>41%</b></div><div><span>Both merged</span><i style="width:44.0%"></i><b>44%</b></div><div><span>With second read</span><i style="width:56.0%"></i><b>56%</b></div><div class=hi><span>Plus nearby text</span><i style="width:59.0%"></i><b>59%</b></div></div></div></section></main>
+<footer><div class="wrap"><p>A learning project, not affiliated with GitLab. The handbook text is a saved copy of GitLab's public handbook and may be out of date. Questions are logged to improve the app, so don't enter personal details.</p><p>One of <a href="https://github.com/abhimanyugupta2/ai-engineer-projects">six AI engineering projects</a>.</p></div></footer>
 <script>
-const $=id=>document.getElementById(id),el=(t,s)=>{const e=document.createElement(t);e.textContent=s;return e};
-for(const q of ['How long is parental leave?','What can I spend on meals while travelling?','Can I wipe my own laptop when I leave?']){const b=el('button',q);b.type='button';b.onclick=()=>{$('q').value=q;ask()};$('try').append(b)}
+const $=id=>document.getElementById(id),el=(t,s,c)=>{const e=document.createElement(t);if(s)e.textContent=s;if(c)e.className=c;return e};
+const common=new Set('a an and are as at be can do does for from how i if in is it long many me much my not of on one or should the there this to was what when where which who will with you your have get before after any'.split(' '));
+const words=q=>q.toLowerCase().match(/[a-z0-9]+/g)?.filter(w=>w.length>2&&!common.has(w)).map(w=>w.replace(/(ing|ed|es|s)$/,''))||[];
+// Starts at the sentence that shares most words with the question. Words that are rare in the passage count more.
+function excerpt(text,q){const ws=words(q),lines=text.split(/\n+|(?<=[.!?])\s+(?=[A-Z])/).map(s=>s.replace(/^[-*]\s*/,'').trim()).filter(Boolean);has=(s,w)=>s.toLowerCase().includes(w);let best=0;
+const rare=ws.map(w=>1/Math.max(1,lines.filter(s=>has(s,w)).length)),number=/how (much|many|long|far|early)|budget|limit|cap\b/i.test(q);
+const scores=lines.map(s=>ws.reduce((n,w,i)=>n+(has(s,w)?rare[i]:0),0)+(number&&/\d/.test(s)?.5:0));scores.forEach((s,i)=>{if(s>scores[best])best=i});
+const p=el('p');lines.slice(best,best+3).join(' ').split(/([A-Za-z0-9]+)/).forEach(t=>p.append(ws.some(w=>t.toLowerCase().startsWith(w))?el('mark',t):t));return p}
+function draw(d,q,example){const all=[el('p',(example?'Example: ':'You asked: ')+q,'small asked')],used=d.sources.filter(s=>s.used),show=d.answer&&used.length?used:d.sources;
+if(d.answer){const a=el('p',d.answer);a.id='answer';if(!show.length){all.push(el('h2',d.answer),el('p','Nothing in the handbook matched well enough, so the app won\'t guess.'));$('out').replaceChildren(...all);return}a.id='written';all.push(a)}
+const [s,...rest]=show;all.push(el('h2',s.heading?s.heading.split(' > ').pop():s.title),excerpt(s.text,q));const a=el('a',(d.answer?`[${s.n}] `:'')+'Open "'+s.title+'" in the handbook','small');a.href=s.url;a.target='_blank';a.rel='noopener';const l=el('p');l.style.marginTop='14px';l.append(a);all.push(l);
+if(rest.length){const m=el('div','','more');for(const r of rest.slice(0,4)){const x=el('details');x.append(el('summary',(d.answer?`[${r.n}] `:'')+r.title+(r.heading?': '+r.heading.split(' > ').pop():'')),el('p',r.text));m.append(x)}all.push(m)}
+if(!example)all.push(el('p',`Searched 2,228 passages in ${(d.timing.search_ms/1000).toFixed(1)} seconds.`,'small asked'));$('out').replaceChildren(...all)}
+for(const q of ['How long is parental leave?','Can I wipe my own laptop when I leave?','How do I bake bread?']){const b=el('button',q);b.type='button';b.onclick=()=>{$('q').value=q;ask()};$('try').append(b)}
 let busy=false;
-async function ask(){if(busy||!$('form').reportValidity())return;busy=true;$('go').disabled=true;$('answer').textContent='Searching…';$('note').textContent=$('time').textContent='';$('sources').replaceChildren();
-try{const r=await fetch('api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:$('q').value})}),d=await r.json();
-if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Please type a question of 3 to 500 characters.');
-$('answer').textContent=d.answer||'';$('note').textContent=d.note||'';
-const cited=d.sources.filter(s=>s.used),show=d.answer?cited:d.sources;
-if(show.length)$('sources').append(el('h2',d.answer?'Sources':'Best matches'));
-for(const s of show){const x=document.createElement('details'),a=el('a','Open the page');a.href=s.url;a.target='_blank';a.rel='noopener';x.append(el('summary',`[${s.n}] ${s.title}${s.heading?' > '+s.heading:''}`),el('p',s.text),a);$('sources').append(x)}
-$('time').textContent=`Search ${d.timing.search_ms} ms, answer ${d.timing.answer_ms} ms`;
-}catch(e){$('answer').textContent=e instanceof TypeError?'The server could not be reached. Please try again.':e.message}finally{busy=false;$('go').disabled=false}}
+async function ask(){if(busy||!$('form').reportValidity())return;busy=true;$('go').disabled=true;const q=$('q').value;$('out').replaceChildren(el('p','You asked: '+q,'small asked'),el('h2','Reading the handbook…'),el('p','This takes about five seconds on a free server.'));if(innerWidth<900)$('out').scrollIntoView({block:'start'});
+try{const r=await fetch('api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})}),d=await r.json();
+if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Please type a question of 3 to 500 characters.');draw(d,q)
+}catch(e){$('out').replaceChildren(el('h2','That didn\'t work'),el('p',e instanceof TypeError?'The server could not be reached. Please try again.':e.message))}finally{busy=false;$('go').disabled=false}}
 $('form').onsubmit=e=>{e.preventDefault();ask()};
+draw({"answer": null, "note": "The AI model is not responding, so here are the best matching passages.", "timing": {"search_ms": 710, "answer_ms": 1}, "sources": [{"n": 1, "title": "Global Travel and Expense Policy", "heading": "4. PROCEDURES > Hotels", "url": "https://handbook.gitlab.com/handbook/finance/expenses/#hotels", "text": "- When you book Hotels through Navan Travel, hotel room charges and the applicable taxes will be paid directly by GitLab through a central virtual card - the same way the company handles flights and train travel. The virtual card details will appear in Navan, our travel and expense platform, 24 hours before check-in and the hotel will automatically charge your room and taxes to this card.\n- If you do not incur any additional hotel charges, there will be no need to submit an expense report for your stay.\n- You will still be required to provide a personal credit card at check-in for any potential charges, such as room service, parking, minibar, or other extras.\n- Incidental expenses that are business-related and within policy still are required to be submitted through an expense report.\n- Further information can be found on Navan Help Centre\n- When hotel rooms are booked outside Navan - approval required by Manager and AP Admin.\n- Hotel stays are reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms, with a 7 day booking lead time.\n- However, the lodging policy in Navan is set up as a “Dynamic Policy” which calculates a fair market price for every search based on travel dates and destinations. This allows for some room in price in case the $300 USD limit is really not applicable to that area. And similar to airfare, any purchases that are over 20% of the Dynamic Policy will be flagged for further review by your manager.\n- Alway…", "used": false}, {"n": 2, "title": "Global Travel and Expense Policy", "heading": "4. PROCEDURES > 4.1 NON-TRAVEL RELATED EXPENSES > Co-Working Space - Monthly", "url": "https://handbook.gitlab.com/handbook/finance/expenses/#co-working-space---monthly", "text": "- Coworking space is reimbursable for monthly space and one-off days during business travel. Pre-Approval is needed prior to submitting claims.\n- $700.00 Limit per month.\n- The space should be located within a commutable distance (+-50km) of the Team Member's primary residence in their country of employment, with exception to One-off days (day passes) if the Team Member is traveling for business. This is for tax reasons.\n- Co-working spaces must be professionally managed facilities whose primary business purpose is providing shared workspace services. Leasing of apartments, private properties, or facilities where co-working is offered as a secondary or ancillary service (such as gyms, country clubs, golf clubs, hotels, cafes, or recreational venues) is prohibited. Only dedicated co-working providers whose core business model centers on workspace rental are acceptable.\n- Coworking space is not reimbursable while on personal travel.\n- If more than 5 days are booked in the month, then Manager and Finance approval (via submitting a request under the `Service Catalog > Travel & Expenses (T&E) > Shared Desk Fee Reimbursement` page of Compass) is required and needs to be obtained prior to submission of expenses.\n- Copy of approved email must be submitted with first month submission.\n- No contracts are allowed to be under the GitLab name and it must be under the Team Members name.\n- The co-working space must be submitted monthly in the month it pertains to with full receipts to be pr…", "used": false}]},'What is the hotel budget for one night?',true);
 </script></body></html>

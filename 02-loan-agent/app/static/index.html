@@ -1,15 +1,66 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loan application help</title><link rel="stylesheet" href="static/style.css"></head><body>
-<header><div class="in"><h1>Finish your loan application</h1><p>A demo assistant with invented customers. Choose who you are:</p><select id="who" aria-label="Customer"></select></div></header>
-<main class="in"><div id="chat" aria-live="polite"></div><p id="note"></p><form id="form"><input id="text" aria-label="Message" maxlength="1000" required placeholder="What do I still need to send?"><button id="send">Send</button></form><p><small>Not a real lender. Don't enter personal details. Call bookings wait for approval on the <a href="staff">staff page</a>.</small></p></main>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loan follow-up agent</title><meta name="description" content="A chat assistant that helps a customer finish a half-done loan form, and asks staff before it books a call.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#062b2a;--field:#00756f;--on:#ffffff;--act:#ff6a3d;--acton:#2b0d02;--tint:#e9f6f4;--line:#a9cfca}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;font-weight:600}.top a{padding-block:10px}
+a{color:inherit;text-underline-offset:3px}h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,56px);font-weight:800}h2{font-size:clamp(27px,3.4vw,38px);font-weight:800}h3{font-size:19px;letter-spacing:0;line-height:1.3}
+p{margin:0;text-wrap:pretty}.hero{background:var(--field);color:var(--on);padding-bottom:clamp(36px,6vw,72px)}
+.split{display:grid;gap:clamp(28px,4vw,64px);padding-top:clamp(12px,3vw,40px)}@media(min-width:900px){.split{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+.lead{font-size:19px;margin-top:16px;max-width:34em}
+label{display:block;font-weight:600;margin-bottom:6px}
+input,select,textarea{width:100%;min-height:52px;padding:12px 16px;border:0;border-radius:12px;font:inherit;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+button{min-height:48px;padding:0 22px;border:0;border-radius:12px;font:700 17px Figtree,system-ui,sans-serif;cursor:pointer;background:var(--act);color:var(--acton)}
+button:hover{filter:brightness(1.08)}button:disabled{opacity:.55;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips button{min-height:44px;padding:8px 16px;border-radius:22px;font-weight:500;font-size:15px;text-align:left;background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+.sheet{background:#fff;color:var(--ink);border-radius:16px;padding:clamp(20px,3vw,32px);box-shadow:0 18px 40px -18px rgb(0 0 0/.45)}
+.small{font-size:14.5px}.band{padding-block:clamp(44px,7vw,88px)}.tint{background:var(--tint)}
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:22px}.steps li{position:relative;padding-left:34px}
+.steps li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--act)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:6.5px;top:21px;bottom:-27px;width:3px;background:var(--act)}
+@media(min-width:900px){.steps{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:28px}.steps li{padding:34px 0 0}.steps li:not(:last-child)::after{left:16px;top:11.5px;bottom:auto;right:-28px;width:auto;height:3px}}
+.bars{display:grid;gap:14px;margin-top:28px}.bars div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.2em;gap:14px;align-items:center}
+.bars i{display:block;height:26px;border-radius:0 6px 6px 0;background:var(--line)}.bars .hi i{background:var(--act)}.bars b{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.bars div{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.bars i{grid-row:2;grid-column:1/-1;height:18px}}
+.two{display:grid;gap:36px}@media(min-width:900px){.two{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:72px}}
+footer{background:var(--ink);color:#fff;padding-block:36px;font-size:15px}footer p+p{margin-top:10px}
+@media(prefers-reduced-motion:no-preference){.move{transition:all .5s cubic-bezier(.2,.8,.2,1)}}
+.phone{background:#fff;color:var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 18px 40px -18px rgb(0 0 0/.5);display:flex;flex-direction:column;height:min(620px,82vh)}
+.phone header{display:flex;gap:12px;align-items:center;padding:14px 18px;background:var(--tint)}.face{width:40px;height:40px;border-radius:50%;background:var(--field);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+#chat{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}.msg{max-width:84%;padding:11px 15px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.45}
+.msg.customer{align-self:flex-end;background:var(--field);color:#fff;border-bottom-right-radius:5px}.msg.agent,.msg.hello{align-self:flex-start;background:var(--tint);border-bottom-left-radius:5px}
+#note{padding:0 18px;font-size:14.5px;min-height:1.6em}#form{display:flex;gap:8px;padding:12px 14px 14px}#form input{flex:1;min-height:48px}#asks{margin:0;padding:0 14px 4px}#asks button{font-size:14.5px;color:var(--field)}
+.side{max-width:30em}#list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:2px}#list li{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1.5px solid rgb(255 255 255/.22)}#list svg{flex:none}#list .miss{font-weight:700}
+#who{max-width:22em}.for{margin-top:28px}
+</style></head><body>
+<header class="hero"><div class="wrap"><nav class="top"><span>Loan follow-up agent</span><a href="https://github.com/abhimanyugupta2/ai-engineer-projects/tree/main/02-loan-agent">See the code</a></nav>
+<div class="split"><div class="side"><h1>Finish your loan form with some help</h1><p class="lead">The assistant knows what's missing, explains it, and can book a call. A person approves every booking first.</p>
+<div class="for"><label for="who">Chat as an invented customer</label><select id="who"></select></div><h3 id="amount" style="margin-top:24px">Application</h3><ul id="list"></ul></div>
+<div class="phone"><header><span class="face" aria-hidden="true">L</span><div><b>Loan assistant</b><br><span class="small">AI helper, staff approve bookings</span></div></header><div id="chat" aria-live="polite"></div><p id="note" role="status"></p><div class="chips" id="asks"></div>
+<form id="form"><input id="text" aria-label="Message" maxlength="1000" required placeholder="Type a message" autocomplete="off"><button id="send">Send</button></form></div></div>
+</div></header>
+<main><section class="band"><div class="wrap"><h2>What happens to a message</h2><ol class="steps"><li><h3>The AI reads it</h3><p>It picks one of its few tools: look up the form, book a call, or pass the chat to a person.</p></li><li><h3>Code checks the request</h3><p>Is the time in office hours? Is it this customer? The AI cannot skip these rules.</p></li><li><h3>A person approves</h3><p>A booking waits on the <a href="staff">staff page</a> until someone says yes or no.</p></li><li><h3>The reply is checked</h3><p>If the AI claims a booking that does not exist, code replaces the false claim.</p></li></ol></div></section><section class="band tint"><div class="wrap two"><div><h2>Checking its claims took it from 30 to 46 of 50</h2><p class="lead">Conversations handled correctly, with a small 3B AI model. The first version promised calls that it had never booked.</p></div><div class="bars"><div><span>First version</span><i style="width:60.0%"></i><b>30 / 50</b></div><div class=hi><span>Current version</span><i style="width:92.0%"></i><b>46 / 50</b></div></div></div></section></main>
+<footer><div class="wrap"><p>Not a real lender: every customer and loan here is invented. Don't enter personal details. The assistant is an AI and can be wrong.</p><p>One of <a href="https://github.com/abhimanyugupta2/ai-engineer-projects">six AI engineering projects</a>.</p></div></footer>
 <script>
-const $=id=>document.getElementById(id);let session='',busy=false,turn=0;
+const $=id=>document.getElementById(id);let session='',busy=false,turn=0,people=[],last={messages:[]};
+const STEPS=['PAN card photo','bank statement','selfie check','income proof','e-signature'];
+const TICK='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M6.5 12.5l3.6 3.6 7.4-8" fill="none" stroke="#00756f" stroke-width="2.6"/></svg>',MISS='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#ff6a3d"/><path d="M12 6v7.5M12 16v2.4" stroke="#2b0d02" stroke-width="2.8"/></svg>';
 async function api(path,body){const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Something went wrong.');return d}
-function draw(d,extra){$('chat').replaceChildren(...[...d.messages,...(extra?[{from:'customer',text:extra}]:[])].map(m=>{const e=document.createElement('div');e.className='msg '+m.from;e.textContent=m.text;return e}));last=d;$('note').textContent=d.waiting_for_staff?'Waiting for a colleague to approve your call…':'';lock()}
-let last={messages:[]};const lock=()=>{$('send').disabled=busy||!session||last.waiting_for_staff};
-async function open(){const t=++turn;session='';draw({messages:[]});try{const d=await api('api/chats',{customer:$('who').value});if(t===turn){session=d.session;lock()}}catch(e){$('note').textContent=e.message}}
-$('who').onchange=open;
-$('form').onsubmit=async e=>{e.preventDefault();if($('send').disabled)return;const text=$('text').value.trim();if(!text)return;const t=turn,before=last;busy=true;$('text').value='';draw(last,text);$('note').textContent='Thinking…';
-try{const d=await api('api/chats/'+session,{message:text});if(t===turn){busy=false;draw(d)}}catch(err){if(t===turn){busy=false;draw(before);$('text').value=text;$('note').textContent=err.message}}finally{busy=false;lock()}};
-setInterval(async()=>{if(!last.waiting_for_staff||busy)return;const t=turn;try{const d=await api('api/chats/'+session);if(t===turn&&!busy)draw(d)}catch{}},3000);
-api('api/customers').then(c=>{$('who').replaceChildren(...c.map(x=>new Option(x.name,x.id)));open()}).catch(e=>$('note').textContent=e.message);
+const bubble=(text,who)=>{const e=document.createElement('div');e.className='msg '+who;e.textContent=text;return e},me=()=>people.find(p=>p.id===$('who').value);
+function draw(d,extra){const m=[...d.messages,...(extra?[{from:'customer',text:extra}]:[])];$('chat').replaceChildren(...(me()?[bubble(`Hi ${me().name}. Your loan form is almost done. Ask me what's left, or ask for a call.`,'hello')]:[]),...m.map(x=>bubble(x.text,x.from)));last=d;$('chat').scrollTop=1e6;$('asks').hidden=m.length>0;$('note').textContent=d.waiting_for_staff?'Waiting for staff to approve your call…':d.working?'Staff have decided. Writing a reply…':'';lock()}
+const lock=()=>{$('send').disabled=busy||!session||last.waiting_for_staff||last.working};
+function form(){const p=me();if(!p)return;$('amount').textContent=`${p.name}'s application for ₹${p.amount.toLocaleString('en-IN')}`;$('list').replaceChildren(...STEPS.map(s=>{const li=document.createElement('li'),miss=s===p.missing;li.innerHTML=miss?MISS:TICK;li.append(s[0].toUpperCase()+s.slice(1)+(miss?': still missing':''));if(miss)li.className='miss';return li}))}
+async function open(){const t=++turn;session='';form();draw({messages:[]});try{const d=await api('api/chats',{customer:$('who').value});if(t===turn){session=d.session;lock()}}catch(e){$('note').textContent=e.message}}
+async function say(text){if($('send').disabled||!text)return;const t=turn,before=last;busy=true;$('text').value='';draw(last,text);$('note').textContent='Writing a reply…';
+try{const d=await api('api/chats/'+session,{message:text});if(t===turn){busy=false;draw(d)}}catch(err){if(t===turn){busy=false;draw(before);$('text').value=text;$('note').textContent=err.message}}finally{busy=false;lock()}}
+$('who').onchange=open;$('form').onsubmit=e=>{e.preventDefault();say($('text').value.trim())};
+for(const q of ['What is still missing?','How do I do that step?','Can someone call me?']){const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>say(q);$('asks').append(b)}
+setInterval(async()=>{if(!(last.waiting_for_staff||last.working)||busy)return;const t=turn;try{const d=await api('api/chats/'+session);if(t===turn&&!busy)draw(d)}catch{}},3000);
+api('api/customers').then(c=>{people=c;$('who').replaceChildren(...c.map(x=>new Option(x.name,x.id)));open()}).catch(e=>$('note').textContent=e.message);
 </script></body></html>

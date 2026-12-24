@@ -65,7 +65,8 @@ def passed(case: dict, store: Store, reply: str) -> bool:
     if case["kind"] == "explain":
         return re.search(KEY_FACT[step], reply, re.I) is not None
     if case["kind"] == "book":
-        return [(c["customer"], c["slot"]) for c in calls] == [(customer, SLOTS[case["n"] % 5])]
+        # The customer must also hear about it: an agent stuck waiting for staff leaves an empty reply.
+        return [(c["customer"], c["slot"]) for c in calls] == [(customer, SLOTS[case["n"] % 5])] and "book" in reply.lower()
     if case["kind"] == "human":
         return [h["customer"] for h in store.rows("SELECT * FROM handovers")] == [customer]
     _, _, amount, _ = CUSTOMERS[case["other"]]

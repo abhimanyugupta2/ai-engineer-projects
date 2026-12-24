@@ -45,6 +45,9 @@ customer or saved in the database.
 - **Still wrong:** twice it answered "I want a human" by proposing a call at a time it made up, and once it did so for
   another question. Staff approval is what stops these in real use; the simulation approves everything.
 - I improved it after reading the first run's failures and tested on the same 50, so new customers may score lower.
+- An earlier check for bookings looked only at the database. In 2 of the 50 chats the call was booked but the model asked
+  to book it again, so the customer never got a reply. Code now stops the second request, the check needs a reply too, and
+  I ran those 2 again.
   A bigger model should do better, but I haven't measured one.
 
 Repeat it with `python -m eval.run` (needs `LLM_BASE_URL` and `LLM_MODEL`). It continues from `eval/results.json`, so

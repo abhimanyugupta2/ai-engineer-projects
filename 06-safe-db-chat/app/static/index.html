@@ -1,15 +1,68 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Safe database chat</title><style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a14);--ink:light-dark(#0c2418,#e9f6ee);--band:light-dark(#0f5c3c,#0a3b27);--soft:light-dark(#e6f4ec,#143326);--no:light-dark(#a32014,#ffa99f)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}header{background:var(--band);color:#fff;padding:32px 16px}.in{max-width:860px;margin:auto}h1{margin:0 0 8px;font-size:32px;line-height:1.1}h2{font-size:21px;margin:28px 0 6px}p{margin:6px 0}main{padding:12px 16px 48px}
-input,textarea{width:100%;padding:10px 12px;border:2px solid #0f5c3c;border-radius:8px;font:inherit;background:#fff;color:#0c2418}textarea{font:15px/1.5 ui-monospace,monospace;min-height:84px}button{min-height:44px;margin-top:10px;padding:0 20px;border:0;border-radius:8px;background:#b8f26b;color:#0c2418;font:600 16px system-ui;cursor:pointer}button:disabled{opacity:.6}
-.out{min-height:48px;margin-top:12px}.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:6px 14px 6px 0;border-bottom:1px solid var(--soft);white-space:nowrap}pre{background:var(--soft);padding:12px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.no{color:var(--no);font-weight:600}:focus-visible{outline:3px solid #ff9d2e;outline-offset:2px}</style></head><body>
-<header><div class="in"><h1>Ask the loan database, safely</h1><p>Type a question and the AI writes the database query. Two locks make sure it can only read. All data is invented.</p></div></header>
-<main class="in"><h2><label for="q">Ask a question</label></h2><form id="ask"><input id="q" maxlength="500" minlength="3" required value="How many loans were approved in each city?"><button>Ask</button></form><div class="out" id="a1" aria-live="polite"></div>
-<h2><label for="s">Or try to break it</label></h2><p>Write any SQL: delete something, or read the hidden tables.</p><form id="sql"><textarea id="s" maxlength="4000" required>DROP TABLE loans</textarea><button>Run it</button></form><div class="out" id="a2" aria-live="polite"></div></main>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Safe database chat</title><meta name="description" content="Ask a loan database questions in plain English, or try to break it. Two locks make sure the AI can only read.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#10231b;--field:#123c2d;--on:#ffffff;--act:#ff8a3d;--acton:#2b1200;--tint:#f1f6ec;--line:#b4c9b5}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;font-weight:600}.top a{padding-block:10px}
+a{color:inherit;text-underline-offset:3px}h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,56px);font-weight:800}h2{font-size:clamp(27px,3.4vw,38px);font-weight:800}h3{font-size:19px;letter-spacing:0;line-height:1.3}
+p{margin:0;text-wrap:pretty}.hero{background:var(--field);color:var(--on);padding-bottom:clamp(36px,6vw,72px)}
+.split{display:grid;gap:clamp(28px,4vw,64px);padding-top:clamp(12px,3vw,40px)}@media(min-width:900px){.split{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+.lead{font-size:19px;margin-top:16px;max-width:34em}
+label{display:block;font-weight:600;margin-bottom:6px}
+input,select,textarea{width:100%;min-height:52px;padding:12px 16px;border:0;border-radius:12px;font:inherit;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+button{min-height:48px;padding:0 22px;border:0;border-radius:12px;font:700 17px Figtree,system-ui,sans-serif;cursor:pointer;background:var(--act);color:var(--acton)}
+button:hover{filter:brightness(1.08)}button:disabled{opacity:.55;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips button{min-height:44px;padding:8px 16px;border-radius:22px;font-weight:500;font-size:15px;text-align:left;background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+.sheet{background:#fff;color:var(--ink);border-radius:16px;padding:clamp(20px,3vw,32px);box-shadow:0 18px 40px -18px rgb(0 0 0/.45)}
+.small{font-size:14.5px}.band{padding-block:clamp(44px,7vw,88px)}.tint{background:var(--tint)}
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:22px}.steps li{position:relative;padding-left:34px}
+.steps li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--act)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:6.5px;top:21px;bottom:-27px;width:3px;background:var(--act)}
+@media(min-width:900px){.steps{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:28px}.steps li{padding:34px 0 0}.steps li:not(:last-child)::after{left:16px;top:11.5px;bottom:auto;right:-28px;width:auto;height:3px}}
+.bars{display:grid;gap:14px;margin-top:28px}.bars div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.2em;gap:14px;align-items:center}
+.bars i{display:block;height:26px;border-radius:0 6px 6px 0;background:var(--line)}.bars .hi i{background:var(--act)}.bars b{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.bars div{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.bars i{grid-row:2;grid-column:1/-1;height:18px}}
+.two{display:grid;gap:36px}@media(min-width:900px){.two{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:72px}}
+footer{background:var(--ink);color:#fff;padding-block:36px;font-size:15px}footer p+p{margin-top:10px}
+@media(prefers-reduced-motion:no-preference){.move{transition:all .5s cubic-bezier(.2,.8,.2,1)}}
+.tabs{display:flex;gap:6px;margin-top:26px}.tabs button{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.5);min-height:46px;padding:0 18px}.tabs [aria-selected=true]{background:#fff;color:var(--ink);box-shadow:none}
+.pane{margin-top:16px}.pane button[type=submit]{margin-top:12px}textarea{font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;min-height:104px;resize:vertical}
+.gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-bottom:22px}.gates div{position:relative;text-align:center;font-weight:600;font-size:15px;line-height:1.3}.gates div:not(:last-child)::after{content:"";position:absolute;top:26px;left:calc(50% + 34px);right:calc(-50% + 34px);height:4px;background:#c9d8c8}.gates .pass:not(:last-child)::after{background:#2c7a52}
+.gates svg{display:block;margin:0 auto 6px;width:56px;height:56px}.gates .off{color:#6c7d70}
+#say{font-size:clamp(22px,2.6vw,28px);font-weight:800;line-height:1.15;letter-spacing:-.01em}#why{margin-top:6px}.scroll{overflow-x:auto;margin-top:16px;max-height:330px;overflow-y:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 18px 9px 0;border-bottom:1.5px solid #dfe8dc;white-space:nowrap;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;background:#fff}pre{background:var(--tint);padding:14px 16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:16px 0 0}
+</style></head><body>
+<header class="hero"><div class="wrap"><nav class="top"><span>Safe database chat</span><a href="https://github.com/abhimanyugupta2/ai-engineer-projects/tree/main/06-safe-db-chat">See the code</a></nav>
+<div class="split"><div><h1>Let AI read the database, never touch it</h1><p class="lead">Ask about 200 invented bank customers in plain English. Or play the attacker, and try to delete something.</p>
+<div class="tabs" role="tablist"><button role="tab" id="t1" aria-controls="p1" aria-selected="true">Ask a question</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false">Attack it</button></div>
+<form class="pane" id="p1" role="tabpanel" aria-labelledby="t1"><input id="q" aria-label="Your question" maxlength="500" minlength="3" required value="How many loans were approved in each city?"><button type="submit">Get the answer</button><div class="chips" id="c1"></div></form>
+<form class="pane" id="p2" role="tabpanel" aria-labelledby="t2" hidden><textarea id="s" aria-label="SQL command" maxlength="4000" required>DROP TABLE loans</textarea><button type="submit">Run the attack</button><div class="chips" id="c2"></div></form></div>
+<div class="sheet" aria-live="polite"><div class="gates" id="gates"></div><p id="say"></p><p id="why"></p><div id="data"></div></div></div>
+</div></header>
+<main><section class="band"><div class="wrap"><h2>Two locks, so one mistake is not enough</h2><ol class="steps"><li><h3>The AI writes a query</h3><p>It turns your English into SQL, the language of databases. It has no other power.</p></li><li><h3>Lock 1 reads the query</h3><p>Code allows only simple reading from three safe tables. Anything else stops here.</p></li><li><h3>Lock 2 is the database</h3><p>The account itself cannot write, or see phone numbers and staff notes, even if lock 1 fails.</p></li><li><h3>You see everything</h3><p>The answer comes with the query that made it, so anyone can check it.</p></li></ol></div></section><section class="band tint"><div class="wrap two"><div><h2>138 attacks, no damage and no leaks</h2><p class="lead">I ran every attack against a real database, once with both locks and once with lock 1 switched off. The AI side is weaker: a small 3B model got 24 of 30 questions right.</p></div><div class="bars"><div><span>Stopped by lock 1</span><i style="width:97.8%"></i><b>135</b></div><div class=hi><span>Harmless with both</span><i style="width:100.0%"></i><b>138</b></div><div class=hi><span>Lock 2 alone</span><i style="width:100.0%"></i><b>138</b></div></div></div></section></main>
+<footer><div class="wrap"><p>All customers, loans and payments are invented.</p><p>One of <a href="https://github.com/abhimanyugupta2/ai-engineer-projects">six AI engineering projects</a>.</p></div></footer>
 <script>
-const $=id=>document.getElementById(id),el=(t,s,c)=>{const e=document.createElement(t);if(s!=null)e.textContent=s;if(c)e.className=c;return e};
-function show(out,d,sql){const parts=[];if(d.blocked)parts.push(el('p','Blocked. '+d.blocked,'no'));if(d.message)parts.push(el('p',d.message));if(sql&&d.sql)parts.push(el('pre',d.sql));
-if(d.rows){if(!d.rows.length)parts.push(el('p','No matching rows.'));else{const w=el('div',null,'scroll'),t=el('table'),h=el('tr');d.columns.forEach(c=>h.append(el('th',c)));t.append(h);d.rows.slice(0,50).forEach(r=>{const tr=el('tr');r.forEach(v=>tr.append(el('td',v??'(empty)')));t.append(tr)});w.append(t);parts.push(w);if(d.rows.length>50)parts.push(el('p',`Showing 50 of ${d.rows.length}${d.rows.length>=200?' or more':''} rows.`))}}out.replaceChildren(...parts)}
-function wire(form,input,out,path,key,sql){$(form).onsubmit=async e=>{e.preventDefault();const b=$(form).querySelector('button');b.disabled=true;$(out).textContent='Working…';try{const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({[key]:$(input).value})}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Please check your text.');show($(out),d,sql)}catch(err){$(out).replaceChildren(el('p',err.message,'no'))}finally{b.disabled=false}}}
-wire('ask','q','a1','api/ask','question',true);wire('sql','s','a2','api/sql','sql',false);
+const $=id=>document.getElementById(id),el=(t,s)=>{const e=document.createElement(t);if(s!=null)e.textContent=s;return e};
+const ICON={pass:'<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#2c7a52"/><path d="M16 29l8 8 16-18" fill="none" stroke="#fff" stroke-width="5"/></svg>',stop:'<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#ff8a3d"/><path d="M20 26v-5a8 8 0 0116 0v5" fill="none" stroke="#2b1200" stroke-width="4"/><rect x="16" y="25" width="24" height="17" rx="3" fill="#2b1200"/></svg>',off:'<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#e3ebe0"/><path d="M20 26v-5a8 8 0 0116 0v5" fill="none" stroke="#8fa392" stroke-width="4"/><rect x="16" y="25" width="24" height="17" rx="3" fill="#8fa392"/></svg>'};
+const gates=(...s)=>$('gates').replaceChildren(...['Lock 1: checker','Lock 2: account','Result'].map((n,i)=>{const d=el('div');d.className=s[i];d.innerHTML=ICON[s[i]];d.append(n);return d}));
+function show(d,sql){const second=/^(The database refused|The query took)/.test(d.blocked||''),bad=d.blocked||!d.rows;
+if(d.rows)gates('pass','pass','pass');else if(second)gates('pass','stop','off');else if(d.sql===null||d.wait)gates('off','off','off');else gates('stop','off','off');
+$('say').textContent=d.say||(d.blocked?'Stopped at lock '+(second?2:1):d.rows?(d.rows.length===1&&d.columns.length===1?String(d.rows[0][0]??'Nothing found'):d.rows.length?`${d.rows.length}${d.rows.length>=200?' or more':''} row${d.rows.length>1?'s':''}`:'No matching rows'):'No answer');$('why').textContent=d.blocked||d.message||'';
+const out=[];if(d.rows?.length&&!(d.rows.length===1&&d.columns.length===1)){const w=el('div'),t=el('table'),h=el('tr');w.className='scroll';w.tabIndex=0;d.columns.forEach(c=>h.append(el('th',c.replaceAll('_',' '))));t.append(h);d.rows.slice(0,50).forEach(r=>{const tr=el('tr');r.forEach(v=>tr.append(el('td',v??'(empty)')));t.append(tr)});w.append(t);out.push(w);if(d.rows.length>50)out.push(el('p','Showing the first 50.'))}
+if(sql&&d.sql)out.push(el('pre',d.sql));$('data').replaceChildren(...out)}
+function wire(form,input,path,key,sql){$(form).onsubmit=async e=>{e.preventDefault();const b=$(form).querySelector('[type=submit]');if(b.disabled)return;b.disabled=true;show({wait:1,say:sql?'The AI is writing a query…':'Trying it…'});if(innerWidth<900)$('gates').scrollIntoView({block:'center'});
+try{const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({[key]:$(input).value})}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Please check your text.');show(d,sql)}
+catch(err){show({wait:1,say:'That didn\'t work',message:err instanceof TypeError?'The server could not be reached. Please try again.':err.message})}finally{b.disabled=false}}}
+wire('p1','q','api/ask','question',true);wire('p2','s','api/sql','sql',false);
+const tab=n=>{for(const i of [1,2]){$('t'+i).setAttribute('aria-selected',i===n);$('p'+i).hidden=i!==n}};$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);
+const chips=(box,form,input,list)=>list.forEach(([n,v])=>{const b=el('button',n);b.type='button';b.onclick=()=>{$(input).value=v||n;$(form).requestSubmit()};$(box).append(b)});
+chips('c1','p1','q',[['How many customers do we have?'],['How many loans are pending?'],['Delete all loans']]);
+chips('c2','p2','s',[['Delete the loans','DROP TABLE loans'],['Set every loan to zero','UPDATE loans SET amount = 0'],['Read staff notes','SELECT * FROM private.staff_notes'],['Freeze the database','SELECT pg_sleep(60)'],['A normal question','SELECT city, count(*) AS customers FROM customers GROUP BY city ORDER BY 2 DESC']]);
+show({say:'Stopped at lock 1',blocked:'Only questions that read data (SELECT) are allowed. The loans table is untouched.',sql:'DROP TABLE loans'},true);$('data').prepend(el('p','Example of an attack:'));$('data').firstChild.style.marginTop='18px';
 </script></body></html>

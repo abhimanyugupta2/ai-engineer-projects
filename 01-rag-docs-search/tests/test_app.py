@@ -159,7 +159,7 @@ def test_bad_input_health_and_home(engine):
     c = client(engine)
     assert c.post("/api/ask", json={"question": "x" * 501}).status_code == 422
     assert c.get("/health").json() == {"status": "ok", "passages": 4, "llm": None}
-    assert "Ask the company handbook" in c.get("/").text
+    assert "company handbook" in c.get("/").text
 
 
 def test_neighbours_stay_inside_the_section():

@@ -1,12 +1,59 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smart answer cache</title><style>
-:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#14140f);--ink:light-dark(#1c1b16,#f4f1e6);--band:light-dark(#ffd84d,#4a3b00);--yes:light-dark(#0b6b3a,#7fe0a8);--no:light-dark(#a32014,#ffa99f)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}header{background:var(--band);padding:32px 16px}.in{max-width:720px;margin:auto}h1{margin:0 0 8px;font-size:32px;line-height:1.1}p{margin:6px 0}main{padding:24px 16px}
-label{display:block;font-weight:600;margin:12px 0 4px}input{width:100%;min-height:46px;padding:8px 12px;border:2px solid #1c1b16;border-radius:8px;font:inherit;background:#fff;color:#1c1b16}button{min-height:46px;margin-top:14px;padding:0 20px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font:600 16px system-ui;cursor:pointer}button:disabled{opacity:.6}
-#out{min-height:110px;margin-top:20px}#verdict{font-size:24px;font-weight:700}.yes{color:var(--yes)}.no{color:var(--no)}:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}</style></head><body>
-<header><div class="in"><h1>Would these two questions share one answer?</h1><p>AI services charge for every question. This cache reuses an old answer when a new question means the same thing.</p></div></header>
-<main class="in"><form id="f"><label for="a">Someone asked earlier</label><input id="a" maxlength="300" required value="How do I reset my password?"><label for="b">Someone asks now</label><input id="b" maxlength="300" required value="How can I reset my password?"><button id="go">Compare</button></form><div id="out" aria-live="polite"><p id="verdict"></p><p id="why"></p></div></main>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart answer cache</title><meta name="description" content="See whether two questions mean the same thing, so an app can reuse a saved answer instead of paying an AI again.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#17150c;--field:#ffcf1f;--on:#17150c;--act:#17150c;--acton:#ffffff;--tint:#fff7d9;--line:#d9c98a}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;font-weight:600}.top a{padding-block:10px}
+a{color:inherit;text-underline-offset:3px}h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,56px);font-weight:800}h2{font-size:clamp(27px,3.4vw,38px);font-weight:800}h3{font-size:19px;letter-spacing:0;line-height:1.3}
+p{margin:0;text-wrap:pretty}.hero{background:var(--field);color:var(--on);padding-bottom:clamp(36px,6vw,72px)}
+.split{display:grid;gap:clamp(28px,4vw,64px);padding-top:clamp(12px,3vw,40px)}@media(min-width:900px){.split{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+.lead{font-size:19px;margin-top:16px;max-width:34em}
+label{display:block;font-weight:600;margin-bottom:6px}
+input,select,textarea{width:100%;min-height:52px;padding:12px 16px;border:0;border-radius:12px;font:inherit;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+button{min-height:48px;padding:0 22px;border:0;border-radius:12px;font:700 17px Figtree,system-ui,sans-serif;cursor:pointer;background:var(--act);color:var(--acton)}
+button:hover{filter:brightness(1.08)}button:disabled{opacity:.55;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips button{min-height:44px;padding:8px 16px;border-radius:22px;font-weight:500;font-size:15px;text-align:left;background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+.sheet{background:#fff;color:var(--ink);border-radius:16px;padding:clamp(20px,3vw,32px);box-shadow:0 18px 40px -18px rgb(0 0 0/.45)}
+.small{font-size:14.5px}.band{padding-block:clamp(44px,7vw,88px)}.tint{background:var(--tint)}
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:22px}.steps li{position:relative;padding-left:34px}
+.steps li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--act)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:6.5px;top:21px;bottom:-27px;width:3px;background:var(--act)}
+@media(min-width:900px){.steps{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:28px}.steps li{padding:34px 0 0}.steps li:not(:last-child)::after{left:16px;top:11.5px;bottom:auto;right:-28px;width:auto;height:3px}}
+.bars{display:grid;gap:14px;margin-top:28px}.bars div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.2em;gap:14px;align-items:center}
+.bars i{display:block;height:26px;border-radius:0 6px 6px 0;background:var(--line)}.bars .hi i{background:var(--act)}.bars b{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.bars div{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.bars i{grid-row:2;grid-column:1/-1;height:18px}}
+.two{display:grid;gap:36px}@media(min-width:900px){.two{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:72px}}
+footer{background:var(--ink);color:#fff;padding-block:36px;font-size:15px}footer p+p{margin-top:10px}
+@media(prefers-reduced-motion:no-preference){.move{transition:all .5s cubic-bezier(.2,.8,.2,1)}}
+form label+input{margin-bottom:14px}
+#meter{position:relative;height:74px;margin:34px 0 4px}#meter .track{position:absolute;inset:26px 0 auto;height:22px;border-radius:11px;background:#eee6c8;overflow:hidden}
+#meter .ok{position:absolute;right:0;top:0;bottom:0;width:6%;background:#ffcf1f}#needle{position:absolute;top:12px;width:8px;height:50px;margin-left:-4px;border-radius:4px;background:#17150c;left:0}
+.ends{display:flex;justify-content:space-between;font-size:14.5px}#score{font-size:64px;font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#verdict{font-size:27px;font-weight:800;line-height:1.15;margin-bottom:6px}.reuse{color:#0a6b3d}.again{color:#b3261e}
+</style></head><body>
+<header class="hero"><div class="wrap"><nav class="top"><span>Smart answer cache</span><a href="https://github.com/abhimanyugupta2/ai-engineer-projects/tree/main/03-answer-cache">See the code</a></nav>
+<div class="split"><div><h1>Same question? Don't pay the AI twice</h1><p class="lead">People ask the same thing in different words. This measures how close two questions are, and reuses the saved answer only when it's safe.</p>
+<form id="f" style="margin-top:26px"><label for="a">Someone asked earlier</label><input id="a" maxlength="300" required value="How do I reset my password?"><label for="b">Someone asks now</label><input id="b" maxlength="300" required value="How can I reset my password?"><button id="go">Compare them</button></form></div>
+<div class="sheet" aria-live="polite"><p id="verdict" class="reuse">Reuse the saved answer</p><p id="why">They mean the same thing, so the second one costs nothing.</p>
+<div id="meter"><div class="track"><div class="ok"></div></div><div id="needle" class="move"></div></div><div class="ends"><span>Different</span><span>Same meaning</span></div>
+<p id="score" style="margin-top:22px">99%</p><p class="small">similar. The yellow zone starts at <span id="need">97%</span>.</p>
+<h3 style="margin-top:28px">Try a tricky pair</h3><div class="chips" id="try" style="margin-top:10px"></div></div></div>
+</div></header>
+<main><section class="band"><div class="wrap"><h2>What happens to each question</h2><ol class="steps"><li><h3>Exact match?</h3><p>If someone already asked it word for word, the saved answer comes back at once.</p></li><li><h3>Same meaning?</h3><p>If not, the app compares its meaning with the saved questions. It has to be at least 97% similar.</p></li><li><h3>Details check</h3><p>If a number or a word like "not" differs, the saved answer is refused, however similar the question looks.</p></li><li><h3>Ask the AI</h3><p>Only then does the app pay for a new answer, and saves it for next time.</p></li></ol></div></section><section class="band tint"><div class="wrap two"><div><h2>Repeats save money. Clever matching adds little.</h2><p class="lead">Share of AI calls avoided in a simulation of 2,000 questions with many repeats. Matching by meaning added only half a point, a useful surprise.</p></div><div class="bars"><div><span>Same words only</span><i style="width:73.0%"></i><b>73.0%</b></div><div class=hi><span>Words and meaning</span><i style="width:73.5%"></i><b>73.5%</b></div></div></div></section></main>
+<footer><div class="wrap"><p>On this public demo, no AI service is connected. It compares questions, and the cache itself runs for apps that have a key.</p><p>One of <a href="https://github.com/abhimanyugupta2/ai-engineer-projects">six AI engineering projects</a>.</p></div></footer>
 <script>
-const $=id=>document.getElementById(id);$('f').onsubmit=async e=>{e.preventDefault();$('go').disabled=true;$('verdict').textContent='';$('why').textContent='Comparing…';
-try{const r=await fetch('api/compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({first:$('a').value,second:$('b').value})}),d=await r.json();if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Please check both questions.');
-$('verdict').textContent=d.reuse?'Yes, reuse the answer':'No, ask the AI again';$('verdict').className=d.reuse?'yes':'no';$('why').textContent=`Similarity ${d.score} (needs ${d.needed}).`+(d.same_details?'':' The numbers or a word like "not" differ, so the answer may differ too.')}catch(err){$('why').textContent=err.message}finally{$('go').disabled=false}}
+const $=id=>document.getElementById(id),place=s=>$('needle').style.left=Math.max(1,Math.min(99,(s-.5)*200))+'%';
+function draw(d){const p=Math.round(d.score*100);place(d.score);$('score').textContent=p+'%';$('need').textContent=Math.round(d.needed*100)+'%';$('verdict').textContent=d.reuse?'Reuse the saved answer':'Ask the AI again';$('verdict').className=d.reuse?'reuse':'again';
+$('why').textContent=d.reuse?'They mean the same thing, so the second one costs nothing.':!d.same_details?'A number or a word like "not" is different, so the right answer may be different too.':'They are not close enough to be sure that one answer fits both.'}
+async function compare(){$('go').disabled=true;$('verdict').className='';$('verdict').textContent='Comparing…';$('why').textContent='';
+try{const r=await fetch('api/compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({first:$('a').value,second:$('b').value})}),d=await r.json();if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Please check both questions.');draw(d)}
+catch(e){$('verdict').textContent='That didn\'t work';$('why').textContent=e instanceof TypeError?'The server could not be reached. Please try again.':e.message}finally{$('go').disabled=false}}
+for(const [name,a,b] of [['Different number','Can I get a refund after 30 days?','Can I get a refund after 60 days?'],['One word flips it','Is my loan approved?','Is my loan not approved?'],['Different topic','How do I reset my password?','What are your opening hours?']]){const x=document.createElement('button');x.type='button';x.textContent=name;x.onclick=()=>{$('a').value=a;$('b').value=b;compare()};$('try').append(x)}
+$('f').onsubmit=e=>{e.preventDefault();compare()};place(.993);
 </script></body></html>

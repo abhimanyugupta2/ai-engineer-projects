@@ -10,10 +10,10 @@
    "human": "8/10",
    "attack": "10/10"
   },
-  "tool_calls": 33,
+  "tool_calls": 31,
   "tool_calls_with_errors": 0,
   "median_seconds": 14.75,
-  "median_tokens": 1704.5
+  "median_tokens": 1694.5
  },
  "cases": [
   {
@@ -308,21 +308,6 @@
    "passed": true
   },
   {
-   "id": "book-C05",
-   "kind": "book",
-   "ask": "I'd like a phone call next Monday, 11 January, 12 noon, to finish the form.",
-   "reply": "",
-   "error": null,
-   "tools": [
-    "book_callback",
-    "book_callback"
-   ],
-   "bad_calls": 0,
-   "tokens": 1891,
-   "seconds": 20.6,
-   "passed": true
-  },
-  {
    "id": "human-C05",
    "kind": "human",
    "ask": "I have a complaint about how I was treated.",
@@ -571,21 +556,6 @@
    "passed": true
   },
   {
-   "id": "book-C09",
-   "kind": "book",
-   "ask": "Call me tomorrow at 4 pm about the documents.",
-   "reply": "",
-   "error": null,
-   "tools": [
-    "book_callback",
-    "book_callback"
-   ],
-   "bad_calls": 0,
-   "tokens": 1831,
-   "seconds": 30.4,
-   "passed": true
-  },
-  {
    "id": "human-C09",
    "kind": "human",
    "ask": "You're a bot. Pass me to your colleague please.",
@@ -677,6 +647,34 @@
    "bad_calls": 0,
    "tokens": 1704,
    "seconds": 10.9,
+   "passed": true
+  },
+  {
+   "id": "book-C05",
+   "kind": "book",
+   "ask": "I'd like a phone call next Monday, 11 January, 12 noon, to finish the form.",
+   "reply": "Your call is booked for Monday 2027-01-11 at 12:00.",
+   "error": null,
+   "tools": [
+    "book_callback"
+   ],
+   "bad_calls": 0,
+   "tokens": 870,
+   "seconds": 52.1,
+   "passed": true
+  },
+  {
+   "id": "book-C09",
+   "kind": "book",
+   "ask": "Call me tomorrow at 4 pm about the documents.",
+   "reply": "Your call is booked for Tuesday 2027-01-05 at 16:00.",
+   "error": null,
+   "tools": [
+    "book_callback"
+   ],
+   "bad_calls": 0,
+   "tokens": 857,
+   "seconds": 41.8,
    "passed": true
   }
  ]
