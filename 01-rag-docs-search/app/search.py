@@ -1,4 +1,5 @@
 """Step 2: find the best passages. By exact words, by meaning, merged, then re-ordered."""
+import os
 import hashlib
 import math
 import re
@@ -15,7 +16,7 @@ EMBED_MODEL = "BAAI/bge-small-en-v1.5"
 RERANK_MODEL = "Xenova/ms-marco-MiniLM-L-6-v2"
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "  # bge asks for this
 RRF_K = 60          # standard constant for Reciprocal Rank Fusion
-CANDIDATES = 30     # how many merged results the slower reranker reads
+CANDIDATES = int(os.getenv("CANDIDATES", "30"))     # how many merged results the slower reranker reads
 MODES = ("bm25", "embeddings", "hybrid", "rerank")
 STOPWORDS = frozenset(
     "a an and are as at be by can do does for from get had has have how i if in is it its me my of on or our "
@@ -129,4 +130,4 @@ def load_models(threads: int | None = None):
     embedder = TextEmbedding(EMBED_MODEL, threads=threads)
     reranker = TextCrossEncoder(RERANK_MODEL, threads=threads)
     return (lambda texts: np.array(list(embedder.embed(texts, batch_size=32))),
-            lambda query, texts: list(reranker.rerank(query, texts, batch_size=16)))
+            lambda query, texts: list(reranker.rerank(query, texts, batch_size=1)))

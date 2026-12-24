@@ -6,6 +6,29 @@ allowance. It needs a Google account with a bank card. Check today's limits at h
 
 GitHub builds and starts every package automatically. The Cloud Run steps themselves have not been tried yet.
 
+## No bank card? Use Render's free plan
+
+It gives each app 512 MB of memory and a tenth of a processor, and stops it after 15 quiet minutes, so the first visit
+after that takes about a minute. I measured the apps with a processor slowed to that level:
+
+| Project | Memory | Wait per use | Fits? |
+|---|---|---|---|
+| 3 Smart answer cache (compare page) | 289 MB | 0.2 s | Yes |
+| 4 Test builder | 328 MB | under 0.1 s | Yes |
+| 1 Handbook search with `CANDIDATES=10` | 397 MB | 5 s | Yes, but slow |
+| 5 Bank message topics | 1.5 GB | | No |
+
+Projects 2 and 6 were not measured. They also need an AI key, and project 6 a database. These steps have not been tried
+on Render itself.
+
+1. Sign up at https://render.com with your GitHub account.
+2. **New > Web Service**, then choose the `ai-engineer-projects` repository.
+3. Set **Root Directory** to the project's folder, such as `03-answer-cache`. Language: **Docker**. Instance type: **Free**.
+4. Under **Environment Variables** add `TRUST_PROXY` = `1`. For project 1, also add `CANDIDATES` = `10`.
+5. **Deploy**, wait for "Live", and open the address at the top of the page.
+
+The rest of this page is for Google Cloud.
+
 ## Once
 
 1. Create a project at https://console.cloud.google.com and turn on billing.
